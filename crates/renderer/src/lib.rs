@@ -2,4 +2,6 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-mod renderer;
+pub mod renderer;
+
+pub use renderer::Renderer;
