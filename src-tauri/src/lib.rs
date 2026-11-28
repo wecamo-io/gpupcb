@@ -28,6 +28,9 @@ use desktop::commands::{
 };
 
 #[cfg(not(target_arch = "wasm32"))]
+use desktop::{on_window_event_handler, setup_handler};
+
+#[cfg(not(target_arch = "wasm32"))]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -45,6 +48,8 @@ pub fn run() {
             get_standing_wave_ratio,
             get_s_parameters
         ])
+        .setup(setup_handler)
+        .on_window_event(on_window_event_handler)
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
