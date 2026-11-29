@@ -18,7 +18,16 @@ impl Renderer {
         width: u32,
         height: u32,
     ) -> anyhow::Result<Self> {
-        let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+        let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
+
+        // switching to DirectX from Vulkan on Windows
+        // solves issue with Renderer surface disappearing after resize
+        #[cfg(target_os = "windows")]
+        {
+            descriptor.backends = wgpu::Backends::DX12;
+        }
+
+        let instance = wgpu::Instance::new(descriptor.with_env());
 
         let surface = unsafe { instance.create_surface_unsafe(target)? };
 
