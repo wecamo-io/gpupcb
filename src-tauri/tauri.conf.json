@@ -10,10 +10,12 @@
     "frontendDist": "../dist"
   },
   "app": {
+    "macOSPrivateApi": true,
     "windows": [
       {
         "title": "GPUPCB",
-        "maximized": true
+        "maximized": true,
+        "transparent": true
       }
     ],
     "security": {
