@@ -2,10 +2,12 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { createEffect, createSignal } from "solid-js";
+import { isTauri } from "@tauri-apps/api/core";
+import { createEffect, createSignal, Show } from "solid-js";
 import "./App.css";
 import logo from "./assets/logo.svg";
 import ErrorDisplay from "./components/ErrorDisplay";
+import RendererCanvas from "./components/RendererCanvas";
 import Sidebar from "./components/Sidebar";
 import Tabs from "./components/Tabs";
 import { useDragContext } from "./context/drag";
@@ -75,6 +77,9 @@ function App() {
         <Tabs />
       </header>
       <main>
+        <Show when={!isTauri()}>
+          <RendererCanvas />
+        </Show>
         <Sidebar
           isOpen={isLeftSidebarOpen()}
           tabs={leftActiveTabs()}
