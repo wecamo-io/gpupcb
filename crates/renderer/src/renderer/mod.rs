@@ -18,6 +18,7 @@ impl Renderer {
         width: u32,
         height: u32,
     ) -> anyhow::Result<Self> {
+        #[allow(unused_mut)]
         let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
 
         // switching to DirectX from Vulkan on Windows
