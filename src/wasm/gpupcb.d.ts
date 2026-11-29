@@ -1,6 +1,15 @@
 /* tslint:disable */
 /* eslint-disable */
 
+export class CanvasRenderer {
+    private constructor();
+    free(): void;
+    [Symbol.dispose](): void;
+    draw(width: number, height: number): void;
+}
+
+export function create_renderer_with_wasm(canvas: HTMLCanvasElement, width: number, height: number): Promise<CanvasRenderer>;
+
 export function get_crosstalk_with_wasm(): number;
 
 export function get_differential_impedance_with_wasm(): number;
