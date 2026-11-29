@@ -1301,6 +1301,8 @@ dependencies = [
  "tauri-plugin-dialog",
  "tauri-plugin-fs",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
  "webkit2gtk",
  "wgpu",
 ]
@@ -2886,6 +2888,7 @@ name = "renderer"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "web-sys",
  "wgpu",
 ]
 
