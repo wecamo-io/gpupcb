@@ -22,6 +22,31 @@ impl Renderer {
 
         let surface = unsafe { instance.create_surface_unsafe(target)? };
 
+        Self::from_surface(instance, surface, width, height).await
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    pub async fn from_canvas(
+        canvas: web_sys::HtmlCanvasElement,
+        width: u32,
+        height: u32,
+    ) -> anyhow::Result<Self> {
+        let instance = wgpu::util::new_instance_with_webgpu_detection(
+            wgpu::InstanceDescriptor::new_without_display_handle(),
+        )
+        .await;
+
+        let surface = instance.create_surface(wgpu::SurfaceTarget::Canvas(canvas))?;
+
+        Self::from_surface(instance, surface, width, height).await
+    }
+
+    async fn from_surface(
+        instance: wgpu::Instance,
+        surface: wgpu::Surface<'static>,
+        width: u32,
+        height: u32,
+    ) -> anyhow::Result<Self> {
         let adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {
                 power_preference: wgpu::PowerPreference::default(),
@@ -31,15 +56,27 @@ impl Renderer {
             })
             .await?;
 
+        let required_limits = if adapter.get_info().backend == wgpu::Backend::Gl {
+            wgpu::Limits::downlevel_webgl2_defaults().using_resolution(adapter.limits())
+        } else {
+            wgpu::Limits::default()
+        };
+
         let (device, queue) = adapter
             .request_device(&wgpu::DeviceDescriptor {
                 label: Some("Renderer Device"),
+                required_limits,
                 ..Default::default()
             })
             .await?;
 
+        let max_size = device.limits().max_texture_dimension_2d;
         let config = surface
-            .get_default_config(&adapter, width.max(1), height.max(1))
+            .get_default_config(
+                &adapter,
+                width.clamp(1, max_size),
+                height.clamp(1, max_size),
+            )
             .ok_or_else(|| anyhow!("Surface is not supported by the adapter."))?;
 
         let is_surface_configured = width > 0 && height > 0;
@@ -62,8 +99,9 @@ impl Renderer {
             return;
         }
 
-        self.config.width = width;
-        self.config.height = height;
+        let max_size = self.device.limits().max_texture_dimension_2d;
+        self.config.width = width.min(max_size);
+        self.config.height = height.min(max_size);
 
         self.surface.configure(&self.device, &self.config);
         self.is_surface_configured = true;
