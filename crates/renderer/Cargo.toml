@@ -9,8 +9,7 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1.0.105"
-env_logger = "0.11.12"
-log = "0.4.35"
-pollster = "1.0.3"
 wgpu = "30.0.2"
-winit = "0.30.13"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu = { version = "30.0.2", features = ["webgpu", "webgl"] }
