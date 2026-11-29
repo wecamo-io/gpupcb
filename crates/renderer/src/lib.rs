@@ -4,4 +4,6 @@
 
 pub mod renderer;
 
+#[cfg(target_os = "linux")]
+pub use renderer::OffscreenRenderer;
 pub use renderer::Renderer;
