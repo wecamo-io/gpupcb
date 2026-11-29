@@ -2,7 +2,15 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { For, JSXElement, Show, createEffect, createSignal, onCleanup, onMount } from "solid-js";
+import {
+  For,
+  JSXElement,
+  Show,
+  createEffect,
+  createSignal,
+  onCleanup,
+  onMount,
+} from "solid-js";
 import { useDragContext } from "../context/drag";
 import { Sections, useTabContext } from "../context/tab";
 import ActiveTab from "./ActiveTab";
@@ -44,21 +52,19 @@ export default function Sidebar(props: {
   const [windowWidth, setWindowWidth] = createSignal(window.innerWidth);
 
   // calculate the maximum width on main window resize
-   onMount(() => {
-     const handleWindowResize = () => {
-       setWindowWidth(window.innerWidth);
-     };
+  onMount(() => {
+    const handleWindowResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
 
-     window.addEventListener("resize", handleWindowResize);
+    window.addEventListener("resize", handleWindowResize);
 
-     onCleanup(() => {
-       window.removeEventListener("resize", handleWindowResize);
-     });
-   });
+    onCleanup(() => {
+      window.removeEventListener("resize", handleWindowResize);
+    });
+  });
 
-   const calculatedWidth = () =>
-     Math.min(sidebarWidth(), windowWidth() / 2);
-
+  const calculatedWidth = () => Math.min(sidebarWidth(), windowWidth() / 2);
 
   const selectTab = (name: Sections) => {
     setSelectedTab(name);
@@ -168,50 +174,50 @@ export default function Sidebar(props: {
 
   return (
     <>
-    <aside
-      class={`${props.isOpen ? "open" : "closed"} ${props.isRight ? "right" : "left"} ${isResizing() && "resizing"}`}
-      style={{
-        width: `${calculatedWidth()}px`,
-        left: props.isRight
-          ? "auto"
-          : props.isOpen
-            ? "0"
-            : `-${calculatedWidth()}px`,
-        right: props.isRight
-          ? props.isOpen
-            ? "0"
-            : `-${calculatedWidth()}px`
-          : "auto",
-      }}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleOnDrop}
-    >
-      <div class="active-tabs">
-        <For each={TABS.filter((tab) => props.tabs.includes(tab.name))}>
-          {(tab) => (
-            <ActiveTab
-              tabName={tab.name}
-              isSelected={tab.name === selectedTab()}
-              tabs={props.tabs}
-              selectTab={selectTab}
-              closeTab={closeTab}
-            />
-          )}
-        </For>
-      </div>
+      <aside
+        class={`${props.isOpen ? "open" : "closed"} ${props.isRight ? "right" : "left"} ${isResizing() && "resizing"}`}
+        style={{
+          width: `${calculatedWidth()}px`,
+          left: props.isRight
+            ? "auto"
+            : props.isOpen
+              ? "0"
+              : `-${calculatedWidth()}px`,
+          right: props.isRight
+            ? props.isOpen
+              ? "0"
+              : `-${calculatedWidth()}px`
+            : "auto",
+        }}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleOnDrop}
+      >
+        <div class="active-tabs">
+          <For each={TABS.filter((tab) => props.tabs.includes(tab.name))}>
+            {(tab) => (
+              <ActiveTab
+                tabName={tab.name}
+                isSelected={tab.name === selectedTab()}
+                tabs={props.tabs}
+                selectTab={selectTab}
+                closeTab={closeTab}
+              />
+            )}
+          </For>
+        </div>
 
-      <Show when={selectedTab()}>
-        {(tab) => <>{TABS.find((t) => t.name === tab())?.content}</>}
-      </Show>
+        <Show when={selectedTab()}>
+          {(tab) => <>{TABS.find((t) => t.name === tab())?.content}</>}
+        </Show>
 
-      <div
-        class={`resize-handle ${props.isOpen && (props.isRight ? "right" : "left")}`}
-        onPointerDown={handleResizeStart}
-        onPointerMove={handleResize}
-        onPointerUp={handleResizeEnd}
-        onLostPointerCapture={handleResizeEnd}
-      />
+        <div
+          class={`resize-handle ${props.isOpen && (props.isRight ? "right" : "left")}`}
+          onPointerDown={handleResizeStart}
+          onPointerMove={handleResize}
+          onPointerUp={handleResizeEnd}
+          onLostPointerCapture={handleResizeEnd}
+        />
       </aside>
 
       <button
@@ -227,13 +233,17 @@ export default function Sidebar(props: {
               ? `${calculatedWidth()}px`
               : "0"
             : "auto",
-          transition: props.isRight ? (isResizing() ? "right 0s" : "right 0.1s") : (isResizing() ? "left 0s" : "left 0.1s")
+          transition: props.isRight
+            ? isResizing()
+              ? "right 0s"
+              : "right 0.1s"
+            : isResizing()
+              ? "left 0s"
+              : "left 0.1s",
         }}
         onClick={props.toggleSidebar}
       >
-        {props.isRight
-          ? props.isOpen ? "❯" : "❮"
-          : props.isOpen ? "❮" : "❯"}
+        {props.isRight ? (props.isOpen ? "❯" : "❮") : props.isOpen ? "❮" : "❯"}
       </button>
     </>
   );
