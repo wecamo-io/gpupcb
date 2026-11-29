@@ -76,7 +76,7 @@ function App() {
         </h1>
         <Tabs />
       </header>
-      <main>
+      <main class={isTauri() ? "native" : ""}>
         <Show when={!isTauri()}>
           <RendererCanvas />
         </Show>

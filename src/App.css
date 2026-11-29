@@ -68,6 +68,7 @@ main {
 }
 
 /* let the native surface behind the webview show through */
+/* for now it is required on desktop version */
 main.native {
   background-color: transparent;
 }
