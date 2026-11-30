@@ -9,10 +9,11 @@ mod wasm;
 
 #[cfg(target_arch = "wasm32")]
 pub use wasm::{
-    CanvasRenderer, create_renderer_with_wasm, get_crosstalk_with_wasm, get_differential_impedance_with_wasm,
-    get_effective_dielectric_constant_with_wasm, get_s_parameters_with_wasm, get_skew_with_wasm,
-    get_standing_wave_ratio_with_wasm, get_wave_impedance_with_wasm, load_hyperlynx_with_wasm,
-    set_frequency_with_wasm, set_timestep_with_wasm,
+    CanvasRenderer, create_renderer_with_wasm, get_crosstalk_with_wasm,
+    get_differential_impedance_with_wasm, get_effective_dielectric_constant_with_wasm,
+    get_s_parameters_with_wasm, get_skew_with_wasm, get_standing_wave_ratio_with_wasm,
+    get_wave_impedance_with_wasm, load_hyperlynx_with_wasm, set_frequency_with_wasm,
+    set_grid_density_with_wasm, set_timestep_with_wasm,
 };
 
 // DESKTOP
@@ -24,7 +25,7 @@ mod desktop;
 use desktop::commands::{
     get_crosstalk, get_differential_impedance, get_effective_dielectric_constant, get_s_parameters,
     get_skew, get_standing_wave_ratio, get_wave_impedance, load_hyperlynx_file, set_frequency,
-    set_time_step,
+    set_grid_density, set_time_step,
 };
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -46,7 +47,8 @@ pub fn run() {
             get_crosstalk,
             get_skew,
             get_standing_wave_ratio,
-            get_s_parameters
+            get_s_parameters,
+            set_grid_density
         ])
         .setup(setup_handler)
         .on_window_event(on_window_event_handler)
