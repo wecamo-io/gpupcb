@@ -7,7 +7,7 @@ use hyperlynx_parser::parser::{ReturnParseError, parse_hyperlynx};
 use std::fs;
 
 #[tauri::command]
-pub fn load_hyperlynx_file(path: String) -> Result<Board, ReturnParseError> {
+pub async fn load_hyperlynx_file(path: String) -> Result<Board, ReturnParseError> {
     if !path.to_lowercase().ends_with(".hyp") {
         return Err(ReturnParseError {
             line: 0,
@@ -17,12 +17,21 @@ pub fn load_hyperlynx_file(path: String) -> Result<Board, ReturnParseError> {
         });
     }
 
-    let bytes = fs::read(path).map_err(|e| ReturnParseError {
+    let bytes: Vec<u8> = tauri::async_runtime::spawn_blocking(move || {
+        fs::read(path).map_err(|e| ReturnParseError {
+            line: 0,
+            placement: format!("File read error: {e}"),
+            inner: String::from("FileSystemError"),
+            offset: 0,
+        })
+    })
+    .await
+    .map_err(|e| ReturnParseError {
         line: 0,
         placement: format!("File read error: {e}"),
         inner: String::from("FileSystemError"),
         offset: 0,
-    })?;
+    })??;
 
     parse_hyperlynx(&bytes)
 }
