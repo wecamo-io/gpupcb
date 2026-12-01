@@ -2,6 +2,12 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
+#file-loading {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
 #load-file {
   margin-top: 1rem;
   width: fit-content;
@@ -11,4 +17,28 @@
   align-self: center;
   border-radius: 0.5rem;
   padding: 0.5rem;
+}
+
+#hyperlynx-file {
+    display: none;
+    pointer-events: none;
+}
+
+label[for="hyperlynx-file"] {
+    min-height: 8rem;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--primary-border-color);
+}
+label[for="hyperlynx-file"]:hover {
+    cursor: pointer;
+}
+
+label[for="hyperlynx-file"] p {
+    color: var(--secondary-text-color);
+}
+
+label[for="hyperlynx-file"].is-being-dragged-over {
+    border-color: var(--primary-text-color);
+    background-color: rgb(from var(--primary-text-color) r g b / 25%);
 }

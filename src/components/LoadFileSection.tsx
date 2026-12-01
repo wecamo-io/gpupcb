@@ -10,6 +10,7 @@ import { Board } from "../types";
 import { parseHyperlynxInWorker } from "../workers/loadHypFile";
 import { BoardAccordion } from "./Accordion";
 import { HyperlynxParseError } from "./ErrorDisplay";
+import insertFileHere from "../assets/insertFileHere.svg";
 import "./LoadFileSection.css";
 
 export function LoadFileSection() {
@@ -87,7 +88,50 @@ export function LoadFileSection() {
   }
 
   return (
-    <section>
+    <section id="file-loading">
+      <label
+        for="hyperlynx-file"
+        onDragOver={
+          (e) => {
+            e.stopPropagation();
+            e.target.classList.add("is-being-dragged-over");
+          }
+        }
+        onDragLeave={
+          (e) => {
+            e.stopPropagation();
+            e.target.classList.remove("is-being-dragged-over");
+          }
+        }
+      >
+        <img
+          src={insertFileHere}
+          alt="Insert File Here"
+          width={48}
+          height={48}
+          onDragOver={
+            (e) => {
+              e.stopPropagation();
+              e.target.parentElement?.classList.add("is-being-dragged-over");
+            }
+          }
+        />
+        <p
+          onDragOver={
+            (e) => {
+              e.stopPropagation();
+              e.target.parentElement?.classList.add("is-being-dragged-over");
+            }
+          }
+        >
+        Click or drag the file here
+        </p>
+        </label>
+      <input
+        type="file"
+        name="hyperlynx-file"
+        id="hyperlynx-file"
+      />
       <button id="load-file" onClick={selectHyperlynxFile}>
         Open HyperLynx file
       </button>
