@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
-import { createSignal, Show } from "solid-js";
+import { createSignal, onCleanup, onMount, Show } from "solid-js";
 import insertFileHere from "../assets/insertFileHere.svg";
 import { useBoardContext } from "../context/board";
 import { Board } from "../types";
@@ -16,28 +17,121 @@ import "./LoadFileSection.css";
 export default function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
+  let dropZoneRef: HTMLLabelElement | undefined;
 
-  const handleDragging = (
-    e: DragEvent & {
-      currentTarget: HTMLElement;
-      target: Element;
-    },
-    value: boolean,
-  ) => {
-    e.stopPropagation();
-    setIsDragging(value);
-  };
+  // DRAGGING FUNCTIONS UTILS
 
   const isValidHyperlynxFile = (file: File): boolean => {
     return file.name.toLowerCase().endsWith(".hyp");
   };
 
-  const selectHyperlynxFile = async () => {
+  const extensionError = () =>
+    setError({
+      line: 0,
+      placement: "Invalid file extension. Please select a .hyp file.",
+      inner: "FileExtensionError",
+      offset: 0,
+    });
+
+  const handleDragging = (e: DragEvent, value: boolean) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(value);
+  };
+
+  // Desktop only
+  // File dragging in Tauri uses WebView
+  onMount(async () => {
+    if (!isTauri()) return;
+
+    const isOverDropZone = (position: { x: number; y: number }): boolean => {
+      if (!dropZoneRef) return false;
+
+      const rect = dropZoneRef.getBoundingClientRect();
+      const x = position.x / window.devicePixelRatio;
+      const y = position.y / window.devicePixelRatio;
+
+      return (
+        x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom
+      );
+    };
+
+    const unlisten = await getCurrentWebview().onDragDropEvent(
+      async (event) => {
+        const { payload } = event;
+
+        if (payload.type === "enter" || payload.type === "over") {
+          setIsDragging(isOverDropZone(payload.position));
+        } else if (payload.type === "leave") {
+          setIsDragging(false);
+        } else if (payload.type === "drop") {
+          if (!isOverDropZone(payload.position)) return;
+
+          setIsDragging(false);
+          setBoard(null);
+          setError(null);
+
+          const path = payload.paths[0];
+          if (!path) return;
+
+          if (!path.toLowerCase().endsWith(".hyp")) {
+            extensionError();
+            return;
+          }
+
+          try {
+            const result = await invoke<Board>("load_hyperlynx_file", { path });
+            setBoard(result);
+          } catch (error) {
+            setBoard(null);
+            setError(error as HyperlynxParseError);
+          }
+        }
+      },
+    );
+
+    onCleanup(unlisten);
+  });
+
+  // DRAGGING FUNCTIONS
+
+  const dropHyperlynxFile = async (e: DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    setIsDragging(false);
+    setBoard(null);
+    setError(null);
+
+    const file = e.dataTransfer?.files[0];
+
+    if (!file) return;
+
+    // Validate file extension
+    if (!isValidHyperlynxFile(file)) {
+      extensionError();
+      return;
+    }
+
+    try {
+      const content = await file.text();
+      const result = await parseHyperlynxInWorker(file.name, content);
+
+      setBoard(result);
+    } catch (error) {
+      setBoard(null);
+      setError(error as HyperlynxParseError);
+    }
+  };
+
+  const selectHyperlynxFile = async (e: MouseEvent) => {
+    e.preventDefault();
+
     setBoard(null);
     setError(null);
 
     try {
-      // desktop file loading
+      // desktop file selection
       if (isTauri()) {
         const path = await open({
           multiple: false,
@@ -57,7 +151,7 @@ export default function LoadFileSection() {
         });
 
         setBoard(result);
-        // browser file loading via WASM
+        // browser file selection via WASM
       } else {
         const input = document.createElement("input");
 
@@ -72,12 +166,7 @@ export default function LoadFileSection() {
             // Validate extension
             if (!isValidHyperlynxFile(file)) {
               setBoard(null);
-              setError({
-                line: 0,
-                placement: "Invalid file extension. Please select a .hyp file.",
-                inner: "FileExtensionError",
-                offset: 0,
-              });
+              extensionError();
               return;
             }
 
@@ -102,10 +191,13 @@ export default function LoadFileSection() {
   return (
     <section id="file-loading">
       <label
+        ref={dropZoneRef}
         class={isDragging() ? "is-being-dragged-over" : ""}
         for="hyperlynx-file"
         onDragOver={(e) => handleDragging(e, true)}
         onDragLeave={(e) => handleDragging(e, false)}
+        onClick={selectHyperlynxFile}
+        onDrop={dropHyperlynxFile}
       >
         <img
           src={insertFileHere}
