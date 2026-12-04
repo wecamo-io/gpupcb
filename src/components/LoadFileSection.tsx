@@ -13,7 +13,7 @@ import { BoardAccordion } from "./Accordion";
 import { HyperlynxParseError } from "./ErrorDisplay";
 import "./LoadFileSection.css";
 
-export function LoadFileSection() {
+export default function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
 
