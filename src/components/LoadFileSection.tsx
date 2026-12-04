@@ -17,22 +17,22 @@ export function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
 
-  function handleDragging(
+  const handleDragging = (
     e: DragEvent & {
       currentTarget: HTMLElement;
       target: Element;
     },
     value: boolean,
-  ) {
+  ) => {
     e.stopPropagation();
     setIsDragging(value);
-  }
+  };
 
-  function isValidHyperlynxFile(file: File): boolean {
+  const isValidHyperlynxFile = (file: File): boolean => {
     return file.name.toLowerCase().endsWith(".hyp");
-  }
+  };
 
-  async function selectHyperlynxFile() {
+  const selectHyperlynxFile = async () => {
     setBoard(null);
     setError(null);
 
@@ -97,7 +97,7 @@ export function LoadFileSection() {
       setBoard(null);
       setError(error as HyperlynxParseError);
     }
-  }
+  };
 
   return (
     <section id="file-loading">
