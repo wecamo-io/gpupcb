@@ -211,9 +211,6 @@ export default function LoadFileSection() {
         </p>
       </label>
       <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
-      <button id="load-file" onClick={selectHyperlynxFile}>
-        Open HyperLynx file
-      </button>
 
       <Show when={board()}>
         <BoardAccordion board={board} />
