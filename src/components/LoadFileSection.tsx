@@ -4,17 +4,29 @@
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
-import { Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
+import insertFileHere from "../assets/insertFileHere.svg";
 import { useBoardContext } from "../context/board";
 import { Board } from "../types";
 import { parseHyperlynxInWorker } from "../workers/loadHypFile";
 import { BoardAccordion } from "./Accordion";
 import { HyperlynxParseError } from "./ErrorDisplay";
-import insertFileHere from "../assets/insertFileHere.svg";
 import "./LoadFileSection.css";
 
 export function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
+  const [isDragging, setIsDragging] = createSignal<boolean>(false);
+
+  function handleDragging(
+    e: DragEvent & {
+      currentTarget: HTMLElement;
+      target: Element;
+    },
+    value: boolean,
+  ) {
+    e.stopPropagation();
+    setIsDragging(value);
+  }
 
   function isValidHyperlynxFile(file: File): boolean {
     return file.name.toLowerCase().endsWith(".hyp");
@@ -90,48 +102,23 @@ export function LoadFileSection() {
   return (
     <section id="file-loading">
       <label
+        class={isDragging() ? "is-being-dragged-over" : ""}
         for="hyperlynx-file"
-        onDragOver={
-          (e) => {
-            e.stopPropagation();
-            e.target.classList.add("is-being-dragged-over");
-          }
-        }
-        onDragLeave={
-          (e) => {
-            e.stopPropagation();
-            e.target.classList.remove("is-being-dragged-over");
-          }
-        }
+        onDragOver={(e) => handleDragging(e, true)}
+        onDragLeave={(e) => handleDragging(e, false)}
       >
         <img
           src={insertFileHere}
           alt="Insert File Here"
           width={48}
           height={48}
-          onDragOver={
-            (e) => {
-              e.stopPropagation();
-              e.target.parentElement?.classList.add("is-being-dragged-over");
-            }
-          }
+          onDragOver={(e) => handleDragging(e, true)}
         />
-        <p
-          onDragOver={
-            (e) => {
-              e.stopPropagation();
-              e.target.parentElement?.classList.add("is-being-dragged-over");
-            }
-          }
-        >
-        Click or drag the file here
+        <p onDragOver={(e) => handleDragging(e, true)}>
+          Click or drag the file here
         </p>
-        </label>
-      <input
-        type="file"
-        name="hyperlynx-file"
-        id="hyperlynx-file"
-      />
+      </label>
+      <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
       <button id="load-file" onClick={selectHyperlynxFile}>
         Open HyperLynx file
       </button>
