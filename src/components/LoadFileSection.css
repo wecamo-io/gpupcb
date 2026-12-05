@@ -34,15 +34,3 @@ label[for="hyperlynx-file"].is-being-dragged-over {
     border-color: var(--primary-text-color);
     background-color: rgb(from var(--primary-text-color) r g b / 25%);
 }
-
-.warning {
-    background: var(--warning-background);
-    border: 2px solid var(--warning-border-color);
-    color: var(--warning-text-color);
-    padding: 1rem;
-    border-radius: 0.5rem;
-    font-size: 14px;
-    text-align: left;
-    display: flex;
-    gap: 0.5rem;
-}

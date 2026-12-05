@@ -7,13 +7,13 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js";
 import insertFileHere from "../assets/insertFileHere.svg";
-import warningIcon from "../assets/warning.svg";
 import { useBoardContext } from "../context/board";
 import { Board } from "../types";
 import { parseHyperlynxInWorker } from "../workers/loadHypFile";
 import { BoardAccordion } from "./Accordion";
 import { HyperlynxParseError } from "./ErrorDisplay";
 import "./LoadFileSection.css";
+import Warning from "./Warning";
 
 export default function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
@@ -34,6 +34,13 @@ export default function LoadFileSection() {
       inner: "FileExtensionError",
       offset: 0,
     });
+
+  const clear = () => {
+    setIsDragging(false);
+    setBoard(null);
+    setWarning(false);
+    setError(null);
+  };
 
   const handleDragging = (e: DragEvent, value: boolean) => {
     e.preventDefault();
@@ -69,9 +76,7 @@ export default function LoadFileSection() {
         } else if (payload.type === "drop") {
           if (!isOverDropZone(payload.position)) return;
 
-          setIsDragging(false);
-          setBoard(null);
-          setError(null);
+          clear();
 
           const path = payload.paths[0];
           if (!path) return;
@@ -101,9 +106,7 @@ export default function LoadFileSection() {
     e.preventDefault();
     e.stopPropagation();
 
-    setIsDragging(false);
-    setBoard(null);
-    setError(null);
+    clear();
 
     const file = e.dataTransfer?.files[0];
 
@@ -129,8 +132,7 @@ export default function LoadFileSection() {
   const selectHyperlynxFile = async (e: MouseEvent) => {
     e.preventDefault();
 
-    setBoard(null);
-    setError(null);
+    clear();
 
     try {
       // desktop file selection
@@ -225,10 +227,10 @@ export default function LoadFileSection() {
       <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
 
       <Show when={warning()}>
-        <div class="warning">
-          <img src={warningIcon} alt="warning" height={16} width={16} />
-          <p>Unknow Material in one of the layers.</p>
-        </div>
+        <Warning
+          message="Unknow Material in one of the layers."
+          handleClose={() => setWarning(false)}
+        />
       </Show>
 
       <Show when={board()}>
