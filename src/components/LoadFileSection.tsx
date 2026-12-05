@@ -20,11 +20,13 @@ import { parseHyperlynxInWorker } from "../workers/loadHypFile";
 import { BoardAccordion } from "./Accordion";
 import { HyperlynxParseError } from "./ErrorDisplay";
 import "./LoadFileSection.css";
+import Loading from "./Loading";
 import Warning from "./Warning";
 
 export default function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
+  const [isLoading, setIsLoading] = createSignal<boolean>(false);
   const [warnings, setWarnings] = createSignal<string[]>([]);
   let dropZoneRef: HTMLLabelElement | undefined;
 
@@ -55,6 +57,7 @@ export default function LoadFileSection() {
     setBoard(null);
     setWarnings([]);
     setError(null);
+    setIsLoading(true);
   };
 
   const handleDragging = (e: DragEvent, value: boolean) => {
@@ -141,6 +144,8 @@ export default function LoadFileSection() {
     } catch (error) {
       setBoard(null);
       setError(error as HyperlynxParseError);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -204,6 +209,8 @@ export default function LoadFileSection() {
     } catch (error) {
       setBoard(null);
       setError(error as HyperlynxParseError);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -219,6 +226,10 @@ export default function LoadFileSection() {
 
   return (
     <section id="file-loading">
+      <Show when={isLoading()}>
+        <Loading />
+      </Show>
+
       <label
         ref={dropZoneRef}
         class={isDragging() ? "is-being-dragged-over" : ""}
