@@ -20,7 +20,9 @@ import type {
   Segment,
   UnroutedSegment,
   Via,
-} from "../types";
+} from "../../types";
+import "./BoardInfo.css";
+import InfoSection from "./sections/Info";
 
 const PAGE = 200;
 
@@ -286,14 +288,12 @@ function NetView(n: Net) {
   );
 }
 
-export function BoardAccordion(props: { board: Accessor<Board | null> }) {
+export function BoardInfo(props: { board: Accessor<Board | null> }) {
   return (
     <Show when={props.board()}>
       {(board) => (
         <div id="board-info">
-          <Section title="Info">
-            <Row f={{ version: board().version, units: board().units }} />
-          </Section>
+          <InfoSection board={board()} />
           <Group
             title="outline"
             items={board().outline}

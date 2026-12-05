@@ -17,7 +17,7 @@ import insertFileHere from "../assets/insertFileHere.svg";
 import { useBoardContext } from "../context/board";
 import { Board } from "../types";
 import { parseHyperlynxInWorker } from "../workers/loadHypFile";
-import { BoardAccordion } from "./Accordion";
+import { BoardInfo } from "./BoardInfo/BoardInfo";
 import { HyperlynxParseError } from "./ErrorDisplay";
 import "./LoadFileSection.css";
 import Loading from "./Loading";
@@ -264,7 +264,7 @@ export default function LoadFileSection() {
       </For>
 
       <Show when={board()}>
-        <BoardAccordion board={board} />
+        <BoardInfo board={board} />
       </Show>
     </section>
   );
