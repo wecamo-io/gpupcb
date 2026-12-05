@@ -15,32 +15,13 @@ aside.right {
 }
 
 aside.left {
-    border-right: 1px solid var(--primary-border-color);
+    border-right: 3px double var(--primary-border-color);
     transition: left 0.1s ease;
 }
 
 aside.right {
-    border-left: 1px solid var(--primary-border-color);
+    border-left: 3px double var(--primary-border-color);
     transition: right 0.1s ease;
-}
-
-aside.left::before,
-aside.right::before {
-    content: "";
-    height: 100%;
-    width: 1px;
-    position: absolute;
-    top: 0;
-    background-color: var(--primary-border-color);
-}
-
-
-aside.left::before {
-    right: 1px;
-}
-
-aside.right::before {
-    left: 1px;
 }
 
 aside.drag-over {
