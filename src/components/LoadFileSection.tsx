@@ -5,7 +5,14 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
-import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js";
+import {
+  createEffect,
+  createSignal,
+  For,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
 import insertFileHere from "../assets/insertFileHere.svg";
 import { useBoardContext } from "../context/board";
 import { Board } from "../types";
@@ -18,8 +25,16 @@ import Warning from "./Warning";
 export default function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
-  const [warning, setWarning] = createSignal<boolean>(false);
+  const [warnings, setWarnings] = createSignal<string[]>([]);
   let dropZoneRef: HTMLLabelElement | undefined;
+
+  const addWarning = (message: string) => {
+    setWarnings((prev) => [...prev, message]);
+  };
+
+  const removeWarning = (index: number) => {
+    setWarnings((prev) => prev.filter((_, i) => i !== index));
+  };
 
   // DRAGGING FUNCTIONS UTILS
 
@@ -38,7 +53,7 @@ export default function LoadFileSection() {
   const clear = () => {
     setIsDragging(false);
     setBoard(null);
-    setWarning(false);
+    setWarnings([]);
     setError(null);
   };
 
@@ -199,7 +214,7 @@ export default function LoadFileSection() {
       layer.material.valueOf().hasOwnProperty("UnknownMaterial"),
     );
 
-    setWarning(value);
+    if (value) addWarning("Unknow Material in one of the layers.");
   });
 
   return (
@@ -226,12 +241,14 @@ export default function LoadFileSection() {
       </label>
       <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
 
-      <Show when={warning()}>
-        <Warning
-          message="Unknow Material in one of the layers."
-          handleClose={() => setWarning(false)}
-        />
-      </Show>
+      <For each={warnings()}>
+        {(message, index) => (
+          <Warning
+            message={message}
+            handleClose={() => removeWarning(index())}
+          />
+        )}
+      </For>
 
       <Show when={board()}>
         <BoardAccordion board={board} />
