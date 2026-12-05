@@ -29,6 +29,10 @@
   --primary-border-color: #41464D;
   --secondary-border-color: #30353B;
   --error-border-color: #ef444459;
+  --warning-color: #F59E0B;
+  --warning-background: #F59E0B10;
+  --warning-border-color: #F59E0B60;
+  --warning-text-color: #FBBF24;
 }
 
 * {

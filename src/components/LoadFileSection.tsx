@@ -5,8 +5,9 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
-import { createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, onCleanup, onMount, Show } from "solid-js";
 import insertFileHere from "../assets/insertFileHere.svg";
+import warningIcon from "../assets/warning.svg";
 import { useBoardContext } from "../context/board";
 import { Board } from "../types";
 import { parseHyperlynxInWorker } from "../workers/loadHypFile";
@@ -17,6 +18,7 @@ import "./LoadFileSection.css";
 export default function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
+  const [warning, setWarning] = createSignal<boolean>(false);
   let dropZoneRef: HTMLLabelElement | undefined;
 
   // DRAGGING FUNCTIONS UTILS
@@ -188,6 +190,16 @@ export default function LoadFileSection() {
     }
   };
 
+  createEffect(() => {
+    if (!board()) return;
+
+    let value = board()!.stackup.some((layer) =>
+      layer.material.valueOf().hasOwnProperty("UnknownMaterial"),
+    );
+
+    setWarning(value);
+  });
+
   return (
     <section id="file-loading">
       <label
@@ -211,6 +223,13 @@ export default function LoadFileSection() {
         </p>
       </label>
       <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
+
+      <Show when={warning()}>
+        <div class="warning">
+          <img src={warningIcon} alt="warning" height={16} width={16} />
+          <p>Unknow Material in one of the layers.</p>
+        </div>
+      </Show>
 
       <Show when={board()}>
         <BoardAccordion board={board} />
