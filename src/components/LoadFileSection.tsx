@@ -44,13 +44,15 @@ export default function LoadFileSection() {
     return file.name.toLowerCase().endsWith(".hyp");
   };
 
-  const extensionError = () =>
+  const extensionError = () => {
     setError({
       line: 0,
       placement: "Invalid file extension. Please select a .hyp file.",
       inner: "FileExtensionError",
       offset: 0,
     });
+    setIsLoading(false);
+  };
 
   const clear = () => {
     setIsDragging(false);
