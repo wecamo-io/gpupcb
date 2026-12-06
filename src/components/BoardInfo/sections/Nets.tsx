@@ -5,10 +5,10 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Net } from "../../../types";
+import { createPagination } from "../shared/pagination";
+import ShowMore from "../shared/ShowMore";
 import "./Info.css";
 import "./Nets.css";
-
-const PAGE_SIZE = 128;
 
 function NetsItem(props: { name: string; value: string }) {
   return (
@@ -93,7 +93,6 @@ function Nets(props: { net: Net }) {
 export default function NetsSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
-  const [limit, setLimit] = createSignal(PAGE_SIZE);
   const [expanded, setExpanded] = createSignal<Set<number>>(new Set());
 
   const nets = () => props.board.nets ?? [];
@@ -103,7 +102,7 @@ export default function NetsSection(props: { board: Board }) {
       .map((net, index) => ({ net, number: index + 1 }))
       .filter(({ net }) => net.name.toLowerCase().includes(query));
   });
-  const visibleNets = () => filteredNets().slice(0, limit());
+  const pagination = createPagination(filteredNets);
 
   const hasShapes = (net: Net) =>
     net.polygons.length + net.polyvoids.length + net.polylines.length > 0;
@@ -171,7 +170,7 @@ export default function NetsSection(props: { board: Board }) {
                 value={search()}
                 onInput={(e) => {
                   setSearch(e.currentTarget.value);
-                  setLimit(PAGE_SIZE);
+                  pagination.reset();
                 }}
               />
 
@@ -199,7 +198,7 @@ export default function NetsSection(props: { board: Board }) {
                     </tr>
                   </thead>
                   <tbody>
-                    <For each={visibleNets()}>
+                    <For each={pagination.visible()}>
                       {({ net, number }) => (
                         <>
                           <tr
@@ -245,15 +244,10 @@ export default function NetsSection(props: { board: Board }) {
                   </tbody>
                 </table>
 
-                <Show when={filteredNets().length > limit()}>
-                  <button
-                    class="nets-more"
-                    type="button"
-                    onClick={() => setLimit(limit() + PAGE_SIZE)}
-                  >
-                    Show more ({filteredNets().length - limit()} left)
-                  </button>
-                </Show>
+                <ShowMore
+                  remaining={pagination.remaining()}
+                  onClick={pagination.showMore}
+                />
               </div>
             </>
           )}

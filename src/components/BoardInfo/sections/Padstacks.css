@@ -52,20 +52,3 @@
 .padstacks-table-nested th {
     position: static;
 }
-
-.padstacks-more {
-    width: 100%;
-    padding: 0.5rem;
-    border: none;
-    border-top: 1px solid var(--secondary-border-color);
-    border-radius: 0;
-    background: var(--secondary-background);
-    color: var(--secondary-text-color);
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.padstacks-more:hover {
-    color: var(--primary-text-color);
-}

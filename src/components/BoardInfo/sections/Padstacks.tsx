@@ -5,10 +5,10 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Padstack } from "../../../types";
+import { createPagination } from "../shared/pagination";
+import ShowMore from "../shared/ShowMore";
 import "./Info.css";
 import "./Padstacks.css";
-
-const PAGE_SIZE = 128;
 
 function PadstacksItem(props: { name: string; value: string }) {
   return (
@@ -48,11 +48,10 @@ function Pads(props: { padstack: Padstack }) {
 
 export default function PadstacksSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
-  const [limit, setLimit] = createSignal(PAGE_SIZE);
   const [expanded, setExpanded] = createSignal<Set<number>>(new Set());
 
   const padstacks = () => props.board.padstacks ?? [];
-  const visiblePadstacks = () => padstacks().slice(0, limit());
+  const pagination = createPagination(padstacks);
 
   const togglePadstack = (number: number) =>
     setExpanded((prev) => {
@@ -124,7 +123,7 @@ export default function PadstacksSection(props: { board: Board }) {
                     </tr>
                   </thead>
                   <tbody>
-                    <For each={visiblePadstacks()}>
+                    <For each={pagination.visible()}>
                       {(padstack) => (
                         <>
                           <tr
@@ -169,15 +168,10 @@ export default function PadstacksSection(props: { board: Board }) {
                   </tbody>
                 </table>
 
-                <Show when={padstacks().length > limit()}>
-                  <button
-                    class="padstacks-more"
-                    type="button"
-                    onClick={() => setLimit(limit() + PAGE_SIZE)}
-                  >
-                    Show more ({padstacks().length - limit()} left)
-                  </button>
-                </Show>
+                <ShowMore
+                  remaining={pagination.remaining()}
+                  onClick={pagination.showMore}
+                />
               </div>
             </>
           )}

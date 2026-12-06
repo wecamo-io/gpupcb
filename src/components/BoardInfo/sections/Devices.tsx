@@ -5,10 +5,10 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board } from "../../../types";
-import "./Info.css";
+import { createPagination } from "../shared/pagination";
+import ShowMore from "../shared/ShowMore";
 import "./Devices.css";
-
-const PAGE_SIZE = 128;
+import "./Info.css";
 
 function DevicesItem(props: { name: string; value: string }) {
   return (
@@ -22,7 +22,6 @@ function DevicesItem(props: { name: string; value: string }) {
 export default function DevicesSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
-  const [limit, setLimit] = createSignal(PAGE_SIZE);
 
   const devices = () => props.board.devices ?? [];
   const filteredDevices = createMemo(() => {
@@ -35,7 +34,7 @@ export default function DevicesSection(props: { board: Board }) {
           device.layer.toLowerCase().includes(query),
       );
   });
-  const visibleDevices = () => filteredDevices().slice(0, limit());
+  const pagination = createPagination(filteredDevices);
 
   const stats = createMemo(() => {
     if (devices().length === 0) return null;
@@ -92,7 +91,7 @@ export default function DevicesSection(props: { board: Board }) {
                 value={search()}
                 onInput={(e) => {
                   setSearch(e.currentTarget.value);
-                  setLimit(PAGE_SIZE);
+                  pagination.reset();
                 }}
               />
 
@@ -106,7 +105,7 @@ export default function DevicesSection(props: { board: Board }) {
                     </tr>
                   </thead>
                   <tbody>
-                    <For each={visibleDevices()}>
+                    <For each={pagination.visible()}>
                       {({ device, number }) => (
                         <tr>
                           <td>{number}</td>
@@ -118,15 +117,10 @@ export default function DevicesSection(props: { board: Board }) {
                   </tbody>
                 </table>
 
-                <Show when={filteredDevices().length > limit()}>
-                  <button
-                    class="devices-more"
-                    type="button"
-                    onClick={() => setLimit(limit() + PAGE_SIZE)}
-                  >
-                    Show more ({filteredDevices().length - limit()} left)
-                  </button>
-                </Show>
+                <ShowMore
+                  remaining={pagination.remaining()}
+                  onClick={pagination.showMore}
+                />
               </div>
             </>
           )}

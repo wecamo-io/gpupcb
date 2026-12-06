@@ -48,19 +48,3 @@
     margin-top: 0.5rem;
     color: var(--secondary-text-color);
 }
-
-.devices-more {
-    width: 100%;
-    padding: 0.5rem;
-    border: none;
-    border-top: 1px solid var(--secondary-border-color);
-    background: var(--secondary-background);
-    color: var(--secondary-text-color);
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.devices-more:hover {
-    color: var(--primary-text-color);
-}
