@@ -5,6 +5,8 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Net } from "../../../types";
+import { createExpansion } from "../shared/expansion";
+import ExpandableRow from "../shared/ExpandableRow";
 import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
@@ -85,7 +87,7 @@ function Nets(props: { net: Net }) {
 export default function NetsSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
-  const [expanded, setExpanded] = createSignal<Set<number>>(new Set());
+  const expansion = createExpansion();
 
   const nets = () => props.board.nets ?? [];
   const filteredNets = createMemo(() => {
@@ -98,13 +100,6 @@ export default function NetsSection(props: { board: Board }) {
 
   const hasShapes = (net: Net) =>
     net.polygons.length + net.polyvoids.length + net.polylines.length > 0;
-
-  const toggleNet = (number: number) =>
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (!next.delete(number)) next.add(number);
-      return next;
-    });
 
   const stats = createMemo(() => {
     if (nets().length === 0) return null;
@@ -192,45 +187,24 @@ export default function NetsSection(props: { board: Board }) {
                   <tbody>
                     <For each={pagination.visible()}>
                       {({ net, number }) => (
-                        <>
-                          <tr
-                            classList={{ "nets-row-clickable": hasShapes(net) }}
-                            onClick={() => hasShapes(net) && toggleNet(number)}
-                          >
-                            <td>
-                              <Show when={hasShapes(net)}>
-                                <img
-                                  src={arrowRight}
-                                  alt="expand"
-                                  height={10}
-                                  width={10}
-                                  style={{
-                                    rotate: expanded().has(number)
-                                      ? "90deg"
-                                      : "0deg",
-                                  }}
-                                />
-                              </Show>
-                            </td>
-                            <td>{number}</td>
-                            <td>{net.name}</td>
-                            <td>{net.pins.length}</td>
-                            <td>{net.vias.length}</td>
-                            <td>{net.segments.length}</td>
-                            <td>{net.unroutedSegments.length}</td>
-                            <td>{net.arcs.length}</td>
-                            <td>{net.polygons.length}</td>
-                            <td>{net.polyvoids.length}</td>
-                            <td>{net.polylines.length}</td>
-                          </tr>
-                          <Show when={expanded().has(number)}>
-                            <tr>
-                              <td class="nets-details" colSpan={11}>
-                                <Nets net={net} />
-                              </td>
-                            </tr>
-                          </Show>
-                        </>
+                        <ExpandableRow
+                          expandable={hasShapes(net)}
+                          expanded={expansion.isExpanded(number)}
+                          onToggle={() => expansion.toggle(number)}
+                          colSpan={11}
+                          details={<Nets net={net} />}
+                        >
+                          <td>{number}</td>
+                          <td>{net.name}</td>
+                          <td>{net.pins.length}</td>
+                          <td>{net.vias.length}</td>
+                          <td>{net.segments.length}</td>
+                          <td>{net.unroutedSegments.length}</td>
+                          <td>{net.arcs.length}</td>
+                          <td>{net.polygons.length}</td>
+                          <td>{net.polyvoids.length}</td>
+                          <td>{net.polylines.length}</td>
+                        </ExpandableRow>
                       )}
                     </For>
                   </tbody>

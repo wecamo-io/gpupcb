@@ -39,16 +39,6 @@
     color: var(--secondary-text-color);
 }
 
-.padstacks-row-clickable:hover {
-    cursor: pointer;
-    background: var(--secondary-background);
-}
-
-.padstacks-details {
-    padding: 0.5rem 0.5rem 0.75rem 2rem;
-    white-space: normal;
-}
-
 .padstacks-table-nested th {
     position: static;
 }

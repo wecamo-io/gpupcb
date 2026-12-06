@@ -1,0 +1,13 @@
+/* SPDX-FileCopyrightText: 2026 Wecamo <https://www.wecamo.io/> */
+/* */
+/* SPDX-License-Identifier: GPL 3.0 */
+
+.row-clickable:hover {
+    cursor: pointer;
+    background: var(--secondary-background);
+}
+
+.row-details {
+    padding: 0.5rem 0.5rem 0.75rem 2rem;
+    white-space: normal;
+}

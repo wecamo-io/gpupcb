@@ -5,6 +5,8 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Padstack } from "../../../types";
+import { createExpansion } from "../shared/expansion";
+import ExpandableRow from "../shared/ExpandableRow";
 import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
@@ -40,19 +42,10 @@ function Pads(props: { padstack: Padstack }) {
 
 export default function PadstacksSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
-  const [expanded, setExpanded] = createSignal<Set<number>>(new Set());
+  const expansion = createExpansion();
 
   const padstacks = () => props.board.padstacks ?? [];
   const pagination = createPagination(padstacks);
-
-  const togglePadstack = (number: number) =>
-    setExpanded((prev) => {
-      const next = new Set(prev);
-
-      if (!next.delete(number)) next.add(number);
-
-      return next;
-    });
 
   const stats = createMemo(() => {
     if (padstacks().length === 0) return null;
@@ -114,44 +107,17 @@ export default function PadstacksSection(props: { board: Board }) {
                   <tbody>
                     <For each={pagination.visible()}>
                       {(padstack) => (
-                        <>
-                          <tr
-                            classList={{
-                              "padstacks-row-clickable":
-                                padstack.pads.length > 0,
-                            }}
-                            onClick={() =>
-                              padstack.pads.length > 0 &&
-                              togglePadstack(padstack.id)
-                            }
-                          >
-                            <td>
-                              <Show when={padstack.pads.length > 0}>
-                                <img
-                                  src={arrowRight}
-                                  alt="expand"
-                                  height={10}
-                                  width={10}
-                                  style={{
-                                    rotate: expanded().has(padstack.id)
-                                      ? "90deg"
-                                      : "0deg",
-                                  }}
-                                />
-                              </Show>
-                            </td>
-                            <td>{padstack.id}</td>
-                            <td>{padstack.drill}</td>
-                            <td>{padstack.pads.length}</td>
-                          </tr>
-                          <Show when={expanded().has(padstack.id)}>
-                            <tr>
-                              <td class="padstacks-details" colSpan={4}>
-                                <Pads padstack={padstack} />
-                              </td>
-                            </tr>
-                          </Show>
-                        </>
+                        <ExpandableRow
+                          expandable={padstack.pads.length > 0}
+                          expanded={expansion.isExpanded(padstack.id)}
+                          onToggle={() => expansion.toggle(padstack.id)}
+                          colSpan={4}
+                          details={<Pads padstack={padstack} />}
+                        >
+                          <td>{padstack.id}</td>
+                          <td>{padstack.drill}</td>
+                          <td>{padstack.pads.length}</td>
+                        </ExpandableRow>
                       )}
                     </For>
                   </tbody>

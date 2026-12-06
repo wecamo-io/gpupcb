@@ -49,16 +49,6 @@
     color: var(--secondary-text-color);
 }
 
-.nets-row-clickable:hover {
-    cursor: pointer;
-    background: var(--secondary-background);
-}
-
-.nets-details {
-    padding: 0.5rem 0.5rem 0.75rem 2rem;
-    white-space: normal;
-}
-
 .nets-table-title {
     margin: 0.5rem 0 0.25rem;
     font-size: 10px;
