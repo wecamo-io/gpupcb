@@ -12,7 +12,6 @@ import type {
   Net,
   Pad,
   Padstack,
-  Perimeter,
   Pin,
   Polygon,
   Polyline,
@@ -23,6 +22,7 @@ import type {
 } from "../../types";
 import "./BoardInfo.css";
 import InfoSection from "./sections/Info";
+import OutlineSection from "./sections/Outline";
 
 const PAGE = 200;
 
@@ -74,10 +74,6 @@ function Group<T>(props: {
       </Show>
     </Section>
   );
-}
-
-function PerimeterView(p: Perimeter) {
-  return <Row f={{ x1: p.x1, y1: p.y1, x2: p.x2, y2: p.y2, type: p.type }} />;
 }
 
 function LayerView(l: Layer) {
@@ -294,11 +290,7 @@ export function BoardInfo(props: { board: Accessor<Board | null> }) {
       {(board) => (
         <div id="board-info">
           <InfoSection board={board()} />
-          <Group
-            title="outline"
-            items={board().outline}
-            render={PerimeterView}
-          />
+          <OutlineSection board={board()} />
           <Group title="stackup" items={board().stackup} render={LayerView} />
           <Group title="nets" items={board().nets} render={NetView} />
           <Group title="devices" items={board().devices} render={DeviceView} />
