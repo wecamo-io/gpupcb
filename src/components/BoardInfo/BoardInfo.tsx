@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { type Accessor, createSignal, For, type JSX, Show } from "solid-js";
-import type { Board, Device, Pad, Padstack } from "../../types";
+import type { Board, Pad, Padstack } from "../../types";
 import "./BoardInfo.css";
+import DevicesSection from "./sections/Devices";
 import InfoSection from "./sections/Info";
 import NetsSection from "./sections/Nets";
 import OutlineSection from "./sections/Outline";
@@ -62,10 +63,6 @@ function Group<T>(props: {
   );
 }
 
-function DeviceView(d: Device) {
-  return <Row f={{ reference: d.reference, layer: d.layer }} />;
-}
-
 function PadView(p: Pad) {
   return (
     <Row
@@ -99,7 +96,7 @@ export function BoardInfo(props: { board: Accessor<Board | null> }) {
           <OutlineSection board={board()} />
           <StackupSection board={board()} />
           <NetsSection board={board()} />
-          <Group title="devices" items={board().devices} render={DeviceView} />
+          <DevicesSection board={board()} />
           <Group
             title="padstacks"
             items={board().padstacks}
