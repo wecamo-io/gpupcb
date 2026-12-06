@@ -3,24 +3,10 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { type Accessor, createSignal, For, type JSX, Show } from "solid-js";
-import type {
-  Arc,
-  Board,
-  Curve,
-  Device,
-  Net,
-  Pad,
-  Padstack,
-  Pin,
-  Polygon,
-  Polyline,
-  Polyvoid,
-  Segment,
-  UnroutedSegment,
-  Via,
-} from "../../types";
+import type { Board, Device, Pad, Padstack } from "../../types";
 import "./BoardInfo.css";
 import InfoSection from "./sections/Info";
+import NetsSection from "./sections/Nets";
 import OutlineSection from "./sections/Outline";
 import StackupSection from "./sections/Stackup";
 
@@ -104,170 +90,6 @@ function PadstackView(ps: Padstack) {
   );
 }
 
-function PinView(p: Pin) {
-  return (
-    <Row
-      f={{
-        componentReference: p.componentReference,
-        x: p.x,
-        y: p.y,
-        padstackId: p.padstackId,
-      }}
-    />
-  );
-}
-
-function ViaView(v: Via) {
-  return <Row f={{ x: v.x, y: v.y, padstackId: v.padstackId }} />;
-}
-
-function SegmentView(s: Segment) {
-  return (
-    <Row
-      f={{
-        layer: s.layer,
-        x1: s.x1,
-        y1: s.y1,
-        x2: s.x2,
-        y2: s.y2,
-        width: s.width,
-      }}
-    />
-  );
-}
-
-function UnroutedSegmentView(us: UnroutedSegment) {
-  return (
-    <Row
-      f={{
-        layer1: us.layer1,
-        x1: us.x1,
-        y1: us.y1,
-        layer2: us.layer2,
-        x2: us.x2,
-        y2: us.y2,
-        z: us.z,
-        delay: us.delay,
-        resistance: us.resistance,
-      }}
-    />
-  );
-}
-
-function ArcView(a: Arc) {
-  return (
-    <Row
-      f={{
-        layer: a.layer,
-        x1: a.x1,
-        y1: a.y1,
-        x2: a.x2,
-        y2: a.y2,
-        xc: a.xc,
-        yc: a.yc,
-        radius: a.radius,
-        width: a.width,
-      }}
-    />
-  );
-}
-
-function CurveView(c: Curve) {
-  return (
-    <Row
-      f={{
-        x1: c.x1,
-        y1: c.y1,
-        x2: c.x2,
-        y2: c.y2,
-        xc: c.xc,
-        yc: c.yc,
-        radius: c.radius,
-      }}
-    />
-  );
-}
-
-function PolygonView(p: Polygon) {
-  return (
-    <Section
-      title={`Polygon #${p.id}  (${show(p.polygonType)}, ${show(p.layer)})`}
-    >
-      <Row
-        f={{
-          id: p.id,
-          polygonType: p.polygonType,
-          layer: p.layer,
-          x: p.x,
-          y: p.y,
-        }}
-      />
-      <Group
-        title="lines"
-        items={p.lines}
-        render={(l) => <Row f={{ x: l?.[0], y: l?.[1] }} />}
-      />
-      <Group title="curves" items={p.curves} render={CurveView} />
-    </Section>
-  );
-}
-
-function PolyvoidView(p: Polyvoid) {
-  return (
-    <Section title={`Polyvoid #${p.id}`}>
-      <Row f={{ id: p.id, x: p.x, y: p.y }} />
-      <Group
-        title="lines"
-        items={p.lines}
-        render={(l) => <Row f={{ x: l?.[0], y: l?.[1] }} />}
-      />
-      <Group title="curves" items={p.curves} render={CurveView} />
-    </Section>
-  );
-}
-
-function PolylineView(p: Polyline) {
-  return (
-    <Section title={`Polyline #${p.id}`}>
-      <Row
-        f={{
-          layer: p.layer,
-          width: p.width,
-          id: p.id,
-          x: p.x,
-          y: p.y,
-        }}
-      />
-      <Group
-        title="lines"
-        items={p.lines}
-        render={(l) => <Row f={{ x: l?.[0], y: l?.[1] }} />}
-      />
-      <Group title="curves" items={p.curves} render={CurveView} />
-    </Section>
-  );
-}
-
-function NetView(n: Net) {
-  return (
-    <Section title={n.name}>
-      <Row f={{ name: n.name }} />
-      <Group title="pins" items={n.pins} render={PinView} />
-      <Group title="vias" items={n.vias} render={ViaView} />
-      <Group title="segments" items={n.segments} render={SegmentView} />
-      <Group
-        title="unroutedSegments"
-        items={n.unroutedSegments}
-        render={UnroutedSegmentView}
-      />
-      <Group title="arcs" items={n.arcs} render={ArcView} />
-      <Group title="polygons" items={n.polygons} render={PolygonView} />
-      <Group title="polyvoids" items={n.polyvoids} render={PolyvoidView} />
-      <Group title="polylines" items={n.polylines} render={PolylineView} />
-    </Section>
-  );
-}
-
 export function BoardInfo(props: { board: Accessor<Board | null> }) {
   return (
     <Show when={props.board()}>
@@ -276,7 +98,7 @@ export function BoardInfo(props: { board: Accessor<Board | null> }) {
           <InfoSection board={board()} />
           <OutlineSection board={board()} />
           <StackupSection board={board()} />
-          <Group title="nets" items={board().nets} render={NetView} />
+          <NetsSection board={board()} />
           <Group title="devices" items={board().devices} render={DeviceView} />
           <Group
             title="padstacks"
