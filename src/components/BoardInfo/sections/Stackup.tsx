@@ -6,6 +6,7 @@ import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Layer } from "../../../types";
 import InfoItem from "../shared/InfoItem";
+import "../shared/Table.css";
 import "./Info.css";
 import "./Stackup.css";
 
@@ -75,7 +76,7 @@ export default function StackupSection(props: { board: Board }) {
       <div class="info-content">
         <Show
           when={stats()}
-          fallback={<p class="stackup-empty">No stackup defined.</p>}
+          fallback={<p class="board-empty">No stackup defined.</p>}
         >
           {(stackupStats) => (
             <>
@@ -114,8 +115,8 @@ export default function StackupSection(props: { board: Board }) {
                 </For>
               </div>
 
-              <div class="stackup-table-wrap">
-                <table class="stackup-table">
+              <div class="board-table-wrap">
+                <table class="board-table stackup-table">
                   <tr>
                     <For
                       each={[

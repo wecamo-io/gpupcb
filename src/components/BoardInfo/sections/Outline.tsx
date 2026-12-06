@@ -6,6 +6,7 @@ import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Perimeter } from "../../../types";
 import InfoItem from "../shared/InfoItem";
+import "../shared/Table.css";
 import "./Info.css";
 import "./Outline.css";
 
@@ -118,7 +119,7 @@ export default function OutlineSection(props: { board: Board }) {
       <div class="info-content">
         <Show
           when={stats()}
-          fallback={<p class="outline-empty">No outline defined.</p>}
+          fallback={<p class="board-empty">No outline defined.</p>}
         >
           {(outlineStats) => (
             <>
@@ -144,8 +145,8 @@ export default function OutlineSection(props: { board: Board }) {
                 }
               />
 
-              <div class="outline-table-wrap">
-                <table class="outline-table">
+              <div class="board-table-wrap">
+                <table class="board-table outline-table">
                   <tr>
                     <For each={["", "Type", "Start", "End", "Center"]}>
                       {(name) => <th>{name}</th>}

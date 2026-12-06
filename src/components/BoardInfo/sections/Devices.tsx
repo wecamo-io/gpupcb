@@ -9,6 +9,7 @@ import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
 import "./Devices.css";
+import "../shared/Table.css";
 import "./Info.css";
 
 export default function DevicesSection(props: { board: Board }) {
@@ -61,7 +62,7 @@ export default function DevicesSection(props: { board: Board }) {
       <div class="info-content">
         <Show
           when={stats()}
-          fallback={<p class="devices-empty">No devices defined.</p>}
+          fallback={<p class="board-empty">No devices defined.</p>}
         >
           {(devicesStats) => (
             <>
@@ -87,8 +88,8 @@ export default function DevicesSection(props: { board: Board }) {
                 }}
               />
 
-              <div class="devices-table-wrap">
-                <table class="devices-table">
+              <div class="board-table-wrap">
+                <table class="board-table">
                   <thead>
                     <tr>
                       <For each={["", "Reference", "Layer"]}>

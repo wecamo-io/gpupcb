@@ -5,17 +5,18 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Padstack } from "../../../types";
-import { createExpansion } from "../shared/expansion";
 import ExpandableRow from "../shared/ExpandableRow";
+import { createExpansion } from "../shared/expansion";
 import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
+import "../shared/Table.css";
 import "./Info.css";
 import "./Padstacks.css";
 
 function Pads(props: { padstack: Padstack }) {
   return (
-    <table class="padstacks-table padstacks-table-nested">
+    <table class="board-table board-table-nested">
       <thead>
         <tr>
           <For each={["Layer", "Shape", "Size X", "Size Y", "Angle"]}>
@@ -83,7 +84,7 @@ export default function PadstacksSection(props: { board: Board }) {
       <div class="info-content">
         <Show
           when={stats()}
-          fallback={<p class="padstacks-empty">No padstacks defined.</p>}
+          fallback={<p class="board-empty">No padstacks defined.</p>}
         >
           {(padstacksStats) => (
             <>
@@ -95,8 +96,8 @@ export default function PadstacksSection(props: { board: Board }) {
                 <InfoItem label="Pads" value={String(padstacksStats().pads)} />
               </div>
 
-              <div class="padstacks-table-wrap">
-                <table class="padstacks-table">
+              <div class="board-table-wrap">
+                <table class="board-table">
                   <thead>
                     <tr>
                       <For each={["", "ID", "Drill", "Pads"]}>

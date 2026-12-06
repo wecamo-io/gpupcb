@@ -10,6 +10,7 @@ import ExpandableRow from "../shared/ExpandableRow";
 import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
+import "../shared/Table.css";
 import "./Info.css";
 import "./Nets.css";
 
@@ -23,7 +24,7 @@ function Table(props: {
       <div class="nets-table-title">
         {props.title} ({props.rows.length})
       </div>
-      <table class="nets-table nets-table-nested">
+      <table class="board-table board-table-nested">
         <thead>
           <tr>
             <For each={props.columns}>{(name) => <th>{name}</th>}</For>
@@ -136,7 +137,7 @@ export default function NetsSection(props: { board: Board }) {
       <div class="info-content">
         <Show
           when={stats()}
-          fallback={<p class="nets-empty">No nets defined.</p>}
+          fallback={<p class="board-empty">No nets defined.</p>}
         >
           {(netsStats) => (
             <>
@@ -161,8 +162,8 @@ export default function NetsSection(props: { board: Board }) {
                 }}
               />
 
-              <div class="nets-table-wrap">
-                <table class="nets-table">
+              <div class="board-table-wrap">
+                <table class="board-table">
                   <thead>
                     <tr>
                       <For
