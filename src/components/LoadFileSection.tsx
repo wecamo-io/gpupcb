@@ -27,6 +27,7 @@ export default function LoadFileSection() {
   const { board, setBoard, setError } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
   const [isLoading, setIsLoading] = createSignal<boolean>(false);
+  const [fileName, setFileName] = createSignal<string | null>(null);
   const [warnings, setWarnings] = createSignal<string[]>([]);
   let dropZoneRef: HTMLLabelElement | undefined;
 
@@ -54,9 +55,13 @@ export default function LoadFileSection() {
     setIsLoading(false);
   };
 
+  const getFileName = (path: string): string =>
+    path.split(/[\\/]/).pop() ?? path;
+
   const clear = () => {
     setIsDragging(false);
     setBoard(null);
+    setFileName(null);
     setWarnings([]);
     setError(null);
     setIsLoading(true);
@@ -99,7 +104,10 @@ export default function LoadFileSection() {
           clear();
 
           const path = payload.paths[0];
-          if (!path) return;
+          if (!path) {
+            setIsLoading(false);
+            return;
+          }
 
           if (!path.toLowerCase().endsWith(".hyp")) {
             extensionError();
@@ -109,9 +117,12 @@ export default function LoadFileSection() {
           try {
             const result = await invoke<Board>("load_hyperlynx_file", { path });
             setBoard(result);
+            setFileName(getFileName(path));
           } catch (error) {
             setBoard(null);
             setError(error as HyperlynxParseError);
+          } finally {
+            setIsLoading(false);
           }
         }
       },
@@ -143,6 +154,7 @@ export default function LoadFileSection() {
       const result = await parseHyperlynxInWorker(file.name, content);
 
       setBoard(result);
+      setFileName(file.name);
     } catch (error) {
       setBoard(null);
       setError(error as HyperlynxParseError);
@@ -177,6 +189,7 @@ export default function LoadFileSection() {
         });
 
         setBoard(result);
+        setFileName(getFileName(path));
         // browser file selection via WASM
       } else {
         const input = document.createElement("input");
@@ -200,6 +213,7 @@ export default function LoadFileSection() {
             const result = await parseHyperlynxInWorker(file.name, content);
 
             setBoard(result);
+            setFileName(file.name);
           } catch (error) {
             setBoard(null);
             setError(error as HyperlynxParseError);
@@ -249,7 +263,7 @@ export default function LoadFileSection() {
           onDragOver={(e) => handleDragging(e, true)}
         />
         <p onDragOver={(e) => handleDragging(e, true)}>
-          Click or drag the file here
+          {fileName() ?? "Click or drag the file here"}
         </p>
       </label>
       <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
