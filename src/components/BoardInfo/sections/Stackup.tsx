@@ -2,17 +2,14 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { createMemo, createSignal, For, Show } from "solid-js";
-import arrowRight from "../../../assets/arrow-right.svg";
+import { createMemo, For, Show } from "solid-js";
 import type { Board, Layer } from "../../../types";
+import Expandable from "../shared/Expandable";
 import InfoItem from "../shared/InfoItem";
 import "../shared/Table.css";
-import "./Info.css";
 import "./Stackup.css";
 
 export default function StackupSection(props: { board: Board }) {
-  const [isOpen, setIsOpen] = createSignal(false);
-
   const stackup = () => props.board.stackup ?? [];
   const fmt = (n: number) => n.toFixed(4);
   const unit = () => (props.board.units === "metric" ? "mm" : "in");
@@ -51,107 +48,85 @@ export default function StackupSection(props: { board: Board }) {
   });
 
   return (
-    <details
-      class="info-section"
-      onToggle={(e) => setIsOpen(e.currentTarget.open)}
+    <Expandable
+      title="Stackup"
+      hint={
+        <Show when={stats()} fallback="empty">
+          {(stackupStats) =>
+            `${stackupStats().layers} layers · ${fmt(stackupStats().thickness)} ${unit()}`
+          }
+        </Show>
+      }
     >
-      <summary class="info-summary">
-        <img
-          src={arrowRight}
-          alt="arrow-right"
-          height={12}
-          width={12}
-          style={{ rotate: isOpen() ? "90deg" : "0deg" }}
-        />
-        <span class="info-title">Stackup</span>
-        <span class="info-hint">
-          <Show when={stats()} fallback="empty">
-            {(stackupStats) =>
-              `${stackupStats().layers} layers · ${fmt(stackupStats().thickness)} ${unit()}`
-            }
-          </Show>
-        </span>
-      </summary>
+      <Show
+        when={stats()}
+        fallback={<p class="board-empty">No stackup defined.</p>}
+      >
+        {(stackupStats) => (
+          <>
+            <div class="info-grid">
+              <InfoItem label="Layers" value={String(stackupStats().layers)} />
+              <InfoItem label="Signal" value={String(stackupStats().signal)} />
+              <InfoItem label="Plane" value={String(stackupStats().plane)} />
+              <InfoItem
+                label="Dielectric"
+                value={String(stackupStats().dielectric)}
+              />
+              <InfoItem
+                label="Total thickness"
+                value={`${fmt(stackupStats().thickness)} ${unit()}`}
+              />
+            </div>
 
-      <div class="info-content">
-        <Show
-          when={stats()}
-          fallback={<p class="board-empty">No stackup defined.</p>}
-        >
-          {(stackupStats) => (
-            <>
-              <div class="info-grid">
-                <InfoItem
-                  label="Layers"
-                  value={String(stackupStats().layers)}
-                />
-                <InfoItem
-                  label="Signal"
-                  value={String(stackupStats().signal)}
-                />
-                <InfoItem label="Plane" value={String(stackupStats().plane)} />
-                <InfoItem
-                  label="Dielectric"
-                  value={String(stackupStats().dielectric)}
-                />
-                <InfoItem
-                  label="Total thickness"
-                  value={`${fmt(stackupStats().thickness)} ${unit()}`}
-                />
-              </div>
+            <div class="stackup-preview">
+              <For each={stackup()}>
+                {(layer) => (
+                  <div class={`stackup-bar stackup-bar-${getLayerKind(layer)}`}>
+                    <span>{layer.layerName}</span>
+                    <span>
+                      {fmt(layer.thickness)} {unit()}
+                    </span>
+                  </div>
+                )}
+              </For>
+            </div>
 
-              <div class="stackup-preview">
+            <div class="board-table-wrap">
+              <table class="board-table stackup-table">
+                <tr>
+                  <For
+                    each={[
+                      "",
+                      "Name",
+                      "Type",
+                      "Material",
+                      "Thickness",
+                      "Properties",
+                    ]}
+                  >
+                    {(name) => <th>{name}</th>}
+                  </For>
+                </tr>
+
                 <For each={stackup()}>
-                  {(layer) => (
-                    <div
-                      class={`stackup-bar stackup-bar-${getLayerKind(layer)}`}
-                    >
-                      <span>{layer.layerName}</span>
-                      <span>
+                  {(layer, index) => (
+                    <tr>
+                      <td>{index() + 1}</td>
+                      <td>{layer.layerName}</td>
+                      <td class="stackup-kind">{getLayerKind(layer)}</td>
+                      <td>{getMaterial(layer)}</td>
+                      <td>
                         {fmt(layer.thickness)} {unit()}
-                      </span>
-                    </div>
+                      </td>
+                      <td>{getProperties(layer)}</td>
+                    </tr>
                   )}
                 </For>
-              </div>
-
-              <div class="board-table-wrap">
-                <table class="board-table stackup-table">
-                  <tr>
-                    <For
-                      each={[
-                        "",
-                        "Name",
-                        "Type",
-                        "Material",
-                        "Thickness",
-                        "Properties",
-                      ]}
-                    >
-                      {(name) => <th>{name}</th>}
-                    </For>
-                  </tr>
-
-                  <For each={stackup()}>
-                    {(layer, index) => (
-                      <tr>
-                        <td>{index() + 1}</td>
-                        <td>{layer.layerName}</td>
-                        <td class="stackup-kind">{getLayerKind(layer)}</td>
-                        <td>{getMaterial(layer)}</td>
-                        <td>
-                          {fmt(layer.thickness)} {unit()}
-                        </td>
-                        <td>{getProperties(layer)}</td>
-                      </tr>
-                    )}
-                  </For>
-                </table>
-              </div>
-            </>
-          )}
-        </Show>
-      </div>
-    </details>
+              </table>
+            </div>
+          </>
+        )}
+      </Show>
+    </Expandable>
   );
 }

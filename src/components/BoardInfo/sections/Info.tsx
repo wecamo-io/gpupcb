@@ -2,39 +2,25 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { createSignal } from "solid-js";
-import arrowRight from "../../../assets/arrow-right.svg";
 import { Board } from "../../../types";
+import Expandable from "../shared/Expandable";
 import InfoItem from "../shared/InfoItem";
 import "./Info.css";
 
 export default function InfoSection(props: { board: Board }) {
-  const [isOpen, setIsOpen] = createSignal<boolean>(false);
-
   return (
-    <details
-      class="info-section"
-      onToggle={(e) => setIsOpen(e.currentTarget.open)}
-    >
-      <summary class="info-summary">
-        <img
-          src={arrowRight}
-          alt="arrow-right"
-          height={12}
-          width={12}
-          style={{ rotate: isOpen() ? "90deg" : "0deg" }}
-        />
-        <span class="info-title">Info</span>
-        <span class="info-hint">
+    <Expandable
+      title="Info"
+      hint={
+        <>
           V{props.board.version} · {props.board.units}
-        </span>
-      </summary>
-      <div class="info-content">
-        <div class="info-grid">
-          <InfoItem label="HyperLynx version" value={props.board.version} />
-          <InfoItem label="Units" value={props.board.units} />
-        </div>
+        </>
+      }
+    >
+      <div class="info-grid">
+        <InfoItem label="HyperLynx version" value={props.board.version} />
+        <InfoItem label="Units" value={props.board.units} />
       </div>
-    </details>
+    </Expandable>
   );
 }

@@ -3,15 +3,14 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { createMemo, createSignal, For, Show } from "solid-js";
-import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Net } from "../../../types";
-import { createExpansion } from "../shared/expansion";
+import Expandable from "../shared/Expandable";
 import ExpandableRow from "../shared/ExpandableRow";
+import { createExpansion } from "../shared/expansion";
 import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
 import "../shared/Table.css";
-import "./Info.css";
 import "./Nets.css";
 
 function Table(props: {
@@ -86,7 +85,6 @@ function Nets(props: { net: Net }) {
 }
 
 export default function NetsSection(props: { board: Board }) {
-  const [isOpen, setIsOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
   const expansion = createExpansion();
 
@@ -114,112 +112,95 @@ export default function NetsSection(props: { board: Board }) {
   });
 
   return (
-    <details
-      class="info-section"
-      onToggle={(e) => setIsOpen(e.currentTarget.open)}
-    >
-      <summary class="info-summary">
-        <img
-          src={arrowRight}
-          alt="arrow-right"
-          height={12}
-          width={12}
-          style={{ rotate: isOpen() ? "90deg" : "0deg" }}
-        />
-        <span class="info-title">Nets</span>
-        <span class="info-hint">
-          <Show when={stats()} fallback="empty">
-            {(netsStats) => `${netsStats().nets} nets`}
-          </Show>
-        </span>
-      </summary>
-
-      <div class="info-content">
-        <Show
-          when={stats()}
-          fallback={<p class="board-empty">No nets defined.</p>}
-        >
-          {(netsStats) => (
-            <>
-              <div class="info-grid">
-                <InfoItem label="Nets" value={String(netsStats().nets)} />
-                <InfoItem label="Pins" value={String(netsStats().pins)} />
-                <InfoItem label="Vias" value={String(netsStats().vias)} />
-                <InfoItem
-                  label="Segments"
-                  value={String(netsStats().segments)}
-                />
-              </div>
-
-              <input
-                class="nets-search"
-                type="search"
-                placeholder="Search nets"
-                value={search()}
-                onInput={(e) => {
-                  setSearch(e.currentTarget.value);
-                  pagination.reset();
-                }}
-              />
-
-              <div class="board-table-wrap">
-                <table class="board-table">
-                  <thead>
-                    <tr>
-                      <For
-                        each={[
-                          "",
-                          "",
-                          "Name",
-                          "Pins",
-                          "Vias",
-                          "Segments",
-                          "Unrouted",
-                          "Arcs",
-                          "Polygons",
-                          "Polyvoids",
-                          "Polylines",
-                        ]}
-                      >
-                        {(name) => <th>{name}</th>}
-                      </For>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <For each={pagination.visible()}>
-                      {({ net, number }) => (
-                        <ExpandableRow
-                          expandable={hasShapes(net)}
-                          expanded={expansion.isExpanded(number)}
-                          onToggle={() => expansion.toggle(number)}
-                          colSpan={11}
-                          details={<Nets net={net} />}
-                        >
-                          <td>{number}</td>
-                          <td>{net.name}</td>
-                          <td>{net.pins.length}</td>
-                          <td>{net.vias.length}</td>
-                          <td>{net.segments.length}</td>
-                          <td>{net.unroutedSegments.length}</td>
-                          <td>{net.arcs.length}</td>
-                          <td>{net.polygons.length}</td>
-                          <td>{net.polyvoids.length}</td>
-                          <td>{net.polylines.length}</td>
-                        </ExpandableRow>
-                      )}
-                    </For>
-                  </tbody>
-                </table>
-
-                <ShowMore
-                  remaining={pagination.remaining()}
-                  onClick={pagination.showMore}
-                />
-              </div>
-            </>
-          )}
+    <Expandable
+      title="Nets"
+      hint={
+        <Show when={stats()} fallback="empty">
+          {(netsStats) => `${netsStats().nets} nets`}
         </Show>
-      </div>
-    </details>
+      }
+    >
+      <Show
+        when={stats()}
+        fallback={<p class="board-empty">No nets defined.</p>}
+      >
+        {(netsStats) => (
+          <>
+            <div class="info-grid">
+              <InfoItem label="Nets" value={String(netsStats().nets)} />
+              <InfoItem label="Pins" value={String(netsStats().pins)} />
+              <InfoItem label="Vias" value={String(netsStats().vias)} />
+              <InfoItem label="Segments" value={String(netsStats().segments)} />
+            </div>
+
+            <input
+              class="nets-search"
+              type="search"
+              placeholder="Search nets"
+              value={search()}
+              onInput={(e) => {
+                setSearch(e.currentTarget.value);
+                pagination.reset();
+              }}
+            />
+
+            <div class="board-table-wrap">
+              <table class="board-table">
+                <thead>
+                  <tr>
+                    <For
+                      each={[
+                        "",
+                        "",
+                        "Name",
+                        "Pins",
+                        "Vias",
+                        "Segments",
+                        "Unrouted",
+                        "Arcs",
+                        "Polygons",
+                        "Polyvoids",
+                        "Polylines",
+                      ]}
+                    >
+                      {(name) => <th>{name}</th>}
+                    </For>
+                  </tr>
+                </thead>
+                <tbody>
+                  <For each={pagination.visible()}>
+                    {({ net, number }) => (
+                      <ExpandableRow
+                        expandable={hasShapes(net)}
+                        expanded={expansion.isExpanded(number)}
+                        onToggle={() => expansion.toggle(number)}
+                        colSpan={11}
+                        details={<Nets net={net} />}
+                      >
+                        <td>{number}</td>
+                        <td>{net.name}</td>
+                        <td>{net.pins.length}</td>
+                        <td>{net.vias.length}</td>
+                        <td>{net.segments.length}</td>
+                        <td>{net.unroutedSegments.length}</td>
+                        <td>{net.arcs.length}</td>
+                        <td>{net.polygons.length}</td>
+                        <td>{net.polyvoids.length}</td>
+                        <td>{net.polylines.length}</td>
+                      </ExpandableRow>
+                    )}
+                  </For>
+                </tbody>
+              </table>
+
+              <ShowMore
+                remaining={pagination.remaining()}
+                onClick={pagination.showMore}
+              />
+            </div>
+          </>
+        )}
+      </Show>
+    </Expandable>
   );
 }

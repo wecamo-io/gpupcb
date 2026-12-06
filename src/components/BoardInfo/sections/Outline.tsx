@@ -2,12 +2,11 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
-import arrowRight from "../../../assets/arrow-right.svg";
+import { createEffect, createMemo, For, Show } from "solid-js";
 import type { Board, Perimeter } from "../../../types";
+import Expandable from "../shared/Expandable";
 import InfoItem from "../shared/InfoItem";
 import "../shared/Table.css";
-import "./Info.css";
 import "./Outline.css";
 
 const CANVAS_WIDTH = 600;
@@ -15,8 +14,6 @@ const CANVAS_HEIGHT = 256;
 const MARGIN = 8;
 
 export default function OutlineSection(props: { board: Board }) {
-  const [isOpen, setIsOpen] = createSignal(false);
-
   const outline = () => props.board.outline ?? [];
   const fmt = (n: number) => n.toFixed(4);
   const unit = () => (props.board.units === "metric" ? "mm" : "in");
@@ -94,90 +91,76 @@ export default function OutlineSection(props: { board: Board }) {
   });
 
   return (
-    <details
-      class="info-section"
-      onToggle={(e) => setIsOpen(e.currentTarget.open)}
-    >
-      <summary class="info-summary">
-        <img
-          src={arrowRight}
-          alt="arrow-right"
-          height={12}
-          width={12}
-          style={{ rotate: isOpen() ? "90deg" : "0deg" }}
-        />
-        <span class="info-title">Outline</span>
-        <span class="info-hint">
-          <Show when={stats()} fallback="empty">
-            {(outlineStats) =>
-              `${fmt(outlineStats().width)} × ${fmt(outlineStats().height)} ${unit()}`
-            }
-          </Show>
-        </span>
-      </summary>
-
-      <div class="info-content">
-        <Show
-          when={stats()}
-          fallback={<p class="board-empty">No outline defined.</p>}
-        >
-          {(outlineStats) => (
-            <>
-              <div class="info-grid">
-                <InfoItem
-                  label="Width"
-                  value={`${fmt(outlineStats().width)} ${unit()}`}
-                />
-                <InfoItem
-                  label="Height"
-                  value={`${fmt(outlineStats().height)} ${unit()}`}
-                />
-              </div>
-
-              <canvas
-                class="outline-preview"
-                width={CANVAS_WIDTH}
-                height={CANVAS_HEIGHT}
-                ref={(canvas) =>
-                  createEffect(() =>
-                    drawOutline(canvas, outline(), outlineStats()),
-                  )
-                }
-              />
-
-              <div class="board-table-wrap">
-                <table class="board-table outline-table">
-                  <tr>
-                    <For each={["", "Type", "Start", "End", "Center"]}>
-                      {(name) => <th>{name}</th>}
-                    </For>
-                  </tr>
-
-                  <For each={outline()}>
-                    {(perimeter, index) => (
-                      <tr>
-                        <td>{index() + 1}</td>
-                        <td>{perimeter.type === "segment" ? "Line" : "Arc"}</td>
-                        <td>
-                          {fmt(perimeter.x1)}, {fmt(perimeter.y1)}
-                        </td>
-                        <td>
-                          {fmt(perimeter.x2)}, {fmt(perimeter.y2)}
-                        </td>
-                        <td>
-                          {perimeter.type === "segment"
-                            ? "—"
-                            : `${fmt(perimeter.type.arc.xc)}, ${fmt(perimeter.type.arc.yc)}`}
-                        </td>
-                      </tr>
-                    )}
-                  </For>
-                </table>
-              </div>
-            </>
-          )}
+    <Expandable
+      title="Outline"
+      hint={
+        <Show when={stats()} fallback="empty">
+          {(outlineStats) =>
+            `${fmt(outlineStats().width)} × ${fmt(outlineStats().height)} ${unit()}`
+          }
         </Show>
-      </div>
-    </details>
+      }
+    >
+      <Show
+        when={stats()}
+        fallback={<p class="board-empty">No outline defined.</p>}
+      >
+        {(outlineStats) => (
+          <>
+            <div class="info-grid">
+              <InfoItem
+                label="Width"
+                value={`${fmt(outlineStats().width)} ${unit()}`}
+              />
+              <InfoItem
+                label="Height"
+                value={`${fmt(outlineStats().height)} ${unit()}`}
+              />
+            </div>
+
+            <canvas
+              class="outline-preview"
+              width={CANVAS_WIDTH}
+              height={CANVAS_HEIGHT}
+              ref={(canvas) =>
+                createEffect(() =>
+                  drawOutline(canvas, outline(), outlineStats()),
+                )
+              }
+            />
+
+            <div class="board-table-wrap">
+              <table class="board-table outline-table">
+                <tr>
+                  <For each={["", "Type", "Start", "End", "Center"]}>
+                    {(name) => <th>{name}</th>}
+                  </For>
+                </tr>
+
+                <For each={outline()}>
+                  {(perimeter, index) => (
+                    <tr>
+                      <td>{index() + 1}</td>
+                      <td>{perimeter.type === "segment" ? "Line" : "Arc"}</td>
+                      <td>
+                        {fmt(perimeter.x1)}, {fmt(perimeter.y1)}
+                      </td>
+                      <td>
+                        {fmt(perimeter.x2)}, {fmt(perimeter.y2)}
+                      </td>
+                      <td>
+                        {perimeter.type === "segment"
+                          ? "—"
+                          : `${fmt(perimeter.type.arc.xc)}, ${fmt(perimeter.type.arc.yc)}`}
+                      </td>
+                    </tr>
+                  )}
+                </For>
+              </table>
+            </div>
+          </>
+        )}
+      </Show>
+    </Expandable>
   );
 }

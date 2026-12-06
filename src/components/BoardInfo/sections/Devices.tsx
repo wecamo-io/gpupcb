@@ -3,17 +3,15 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { createMemo, createSignal, For, Show } from "solid-js";
-import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board } from "../../../types";
+import Expandable from "../shared/Expandable";
 import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
-import "./Devices.css";
 import "../shared/Table.css";
-import "./Info.css";
+import "./Devices.css";
 
 export default function DevicesSection(props: { board: Board }) {
-  const [isOpen, setIsOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
 
   const devices = () => props.board.devices ?? [];
@@ -39,86 +37,69 @@ export default function DevicesSection(props: { board: Board }) {
   });
 
   return (
-    <details
-      class="info-section"
-      onToggle={(e) => setIsOpen(e.currentTarget.open)}
-    >
-      <summary class="info-summary">
-        <img
-          src={arrowRight}
-          alt="arrow-right"
-          height={12}
-          width={12}
-          style={{ rotate: isOpen() ? "90deg" : "0deg" }}
-        />
-        <span class="info-title">Devices</span>
-        <span class="info-hint">
-          <Show when={stats()} fallback="empty">
-            {(devicesStats) => `${devicesStats().devices} devices`}
-          </Show>
-        </span>
-      </summary>
-
-      <div class="info-content">
-        <Show
-          when={stats()}
-          fallback={<p class="board-empty">No devices defined.</p>}
-        >
-          {(devicesStats) => (
-            <>
-              <div class="info-grid">
-                <InfoItem
-                  label="Devices"
-                  value={String(devicesStats().devices)}
-                />
-                <InfoItem
-                  label="Layers"
-                  value={String(devicesStats().layers)}
-                />
-              </div>
-
-              <input
-                class="devices-search"
-                type="search"
-                placeholder="Search devices"
-                value={search()}
-                onInput={(e) => {
-                  setSearch(e.currentTarget.value);
-                  pagination.reset();
-                }}
-              />
-
-              <div class="board-table-wrap">
-                <table class="board-table">
-                  <thead>
-                    <tr>
-                      <For each={["", "Reference", "Layer"]}>
-                        {(name) => <th>{name}</th>}
-                      </For>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <For each={pagination.visible()}>
-                      {({ device, number }) => (
-                        <tr>
-                          <td>{number}</td>
-                          <td>{device.reference}</td>
-                          <td>{device.layer}</td>
-                        </tr>
-                      )}
-                    </For>
-                  </tbody>
-                </table>
-
-                <ShowMore
-                  remaining={pagination.remaining()}
-                  onClick={pagination.showMore}
-                />
-              </div>
-            </>
-          )}
+    <Expandable
+      title="Devices"
+      hint={
+        <Show when={stats()} fallback="empty">
+          {(devicesStats) => `${devicesStats().devices} devices`}
         </Show>
-      </div>
-    </details>
+      }
+    >
+      <Show
+        when={stats()}
+        fallback={<p class="board-empty">No devices defined.</p>}
+      >
+        {(devicesStats) => (
+          <>
+            <div class="info-grid">
+              <InfoItem
+                label="Devices"
+                value={String(devicesStats().devices)}
+              />
+              <InfoItem label="Layers" value={String(devicesStats().layers)} />
+            </div>
+
+            <input
+              class="devices-search"
+              type="search"
+              placeholder="Search devices"
+              value={search()}
+              onInput={(e) => {
+                setSearch(e.currentTarget.value);
+                pagination.reset();
+              }}
+            />
+
+            <div class="board-table-wrap">
+              <table class="board-table">
+                <thead>
+                  <tr>
+                    <For each={["", "Reference", "Layer"]}>
+                      {(name) => <th>{name}</th>}
+                    </For>
+                  </tr>
+                </thead>
+                <tbody>
+                  <For each={pagination.visible()}>
+                    {({ device, number }) => (
+                      <tr>
+                        <td>{number}</td>
+                        <td>{device.reference}</td>
+                        <td>{device.layer}</td>
+                      </tr>
+                    )}
+                  </For>
+                </tbody>
+              </table>
+
+              <ShowMore
+                remaining={pagination.remaining()}
+                onClick={pagination.showMore}
+              />
+            </div>
+          </>
+        )}
+      </Show>
+    </Expandable>
   );
 }
