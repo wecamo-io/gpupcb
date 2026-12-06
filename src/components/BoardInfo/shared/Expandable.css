@@ -31,6 +31,9 @@
 }
 
 .info-hint {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
     margin-left: auto;
     font-size: 0.75rem;
     color: var(--secondary-text-color);

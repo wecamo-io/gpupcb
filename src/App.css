@@ -9,30 +9,30 @@
     font-weight: 400;
     letter-spacing: 0.01em;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
 
-  color: var(--primary-text-color);
+    color: var(--primary-text-color);
 
-  /* variables */
-  --header-height: 5rem;
-  --footer-height: 2rem;
-  --logo-color: #FF5500;
-  --primary-background: #191B1E;
-  --secondary-background: #24272B;
-  --error-background: #ef444412;
-  --primary-text-color: #E6E8EB;
-  --secondary-text-color: #A0A6AE;
-  --primary-border-color: #41464D;
-  --secondary-border-color: #30353B;
-  --error-border-color: #ef444459;
-  --warning-color: #F59E0B;
-  --warning-background: #F59E0B10;
-  --warning-border-color: #F59E0B60;
-  --warning-text-color: #FBBF24;
+    /* variables */
+    --header-height: 5rem;
+    --footer-height: 2rem;
+    --logo-color: #ff5500;
+    --primary-background: #191b1e;
+    --secondary-background: #24272b;
+    --error-background: #ef444412;
+    --primary-text-color: #e6e8eb;
+    --secondary-text-color: #a0a6ae;
+    --primary-border-color: #41464d;
+    --secondary-border-color: #30353b;
+    --error-border-color: #ef444459;
+    --warning-color: #f59e0b;
+    --warning-background: #f59e0b10;
+    --warning-border-color: #f59e0b60;
+    --warning-text-color: #fbbf24;
 }
 
 * {
@@ -44,7 +44,9 @@
     scrollbar-width: thin;
 }
 
-html, body, #root {
+html,
+body,
+#root {
     height: 100%;
 }
 
@@ -65,16 +67,16 @@ header {
 }
 
 main {
-  display: flex;
-  justify-content: space-between;
-  height: calc(100% - var(--header-height) - var(--footer-height));
-  background-color: black;
+    display: flex;
+    justify-content: space-between;
+    height: calc(100% - var(--header-height) - var(--footer-height));
+    background-color: black;
 }
 
 /* let the native surface behind the webview show through */
 /* for now it is required on desktop version */
 main.native {
-  background-color: transparent;
+    background-color: transparent;
 }
 
 footer {
@@ -93,14 +95,6 @@ footer > a {
     text-decoration: none;
 }
 
-#board-info {
-    height: calc(100% - var(--header-height) - var(--footer-height));
-    overflow-y: auto;
-    padding: 1rem;
-    text-align: left;
-}
-
-
 h1 {
     letter-spacing: 1rem;
     width: 16rem;
@@ -113,15 +107,11 @@ h1 {
 }
 
 h1 > img {
-    filter:
-      contrast(1.5)
-      saturate(1.5)
-      drop-shadow(0 0 2px #FF550080)
-      drop-shadow(0 0 8px #FF550040)
-      drop-shadow(0 0 16px #FF550026);
+    filter: contrast(1.5) saturate(1.5) drop-shadow(0 0 2px #ff550080)
+        drop-shadow(0 0 8px #ff550040) drop-shadow(0 0 16px #ff550026);
 }
 
 button:hover {
-  cursor: pointer;
-  background-color: #4e4e4e;
+    cursor: pointer;
+    background-color: #4e4e4e;
 }
