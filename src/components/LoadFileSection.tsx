@@ -5,14 +5,7 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
-import {
-  createEffect,
-  createSignal,
-  For,
-  onCleanup,
-  onMount,
-  Show,
-} from "solid-js";
+import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import insertFileHere from "../assets/insertFileHere.svg";
 import { useBoardContext } from "../context/board";
 import { Board } from "../types";
@@ -24,20 +17,19 @@ import Loading from "./Loading";
 import Warning from "./Warning";
 
 export default function LoadFileSection() {
-  const { board, setBoard, setError } = useBoardContext();
+  const {
+    board,
+    setBoard,
+    setError,
+    fileName,
+    setFileName,
+    warnings,
+    removeWarning,
+    clearWarnings,
+  } = useBoardContext();
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
   const [isLoading, setIsLoading] = createSignal<boolean>(false);
-  const [fileName, setFileName] = createSignal<string | null>(null);
-  const [warnings, setWarnings] = createSignal<string[]>([]);
   let dropZoneRef: HTMLLabelElement | undefined;
-
-  const addWarning = (message: string) => {
-    setWarnings((prev) => [...prev, message]);
-  };
-
-  const removeWarning = (index: number) => {
-    setWarnings((prev) => prev.filter((_, i) => i !== index));
-  };
 
   // DRAGGING FUNCTIONS UTILS
 
@@ -62,7 +54,7 @@ export default function LoadFileSection() {
     setIsDragging(false);
     setBoard(null);
     setFileName(null);
-    setWarnings([]);
+    clearWarnings();
     setError(null);
     setIsLoading(true);
   };
@@ -229,16 +221,6 @@ export default function LoadFileSection() {
       setIsLoading(false);
     }
   };
-
-  createEffect(() => {
-    if (!board()) return;
-
-    let value = board()!.stackup.some((layer) =>
-      layer.material.valueOf().hasOwnProperty("UnknownMaterial"),
-    );
-
-    if (value) addWarning("Unknow Material in one of the layers.");
-  });
 
   return (
     <section id="file-loading">
