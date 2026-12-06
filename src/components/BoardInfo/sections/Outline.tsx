@@ -5,21 +5,13 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Perimeter } from "../../../types";
+import InfoItem from "../shared/InfoItem";
 import "./Info.css";
 import "./Outline.css";
 
 const CANVAS_WIDTH = 600;
 const CANVAS_HEIGHT = 256;
 const MARGIN = 8;
-
-function OutlineItem(props: { name: string; value: string }) {
-  return (
-    <div class="info-item">
-      <span class="info-label">{props.name}</span>
-      <span class="info-value">{props.value}</span>
-    </div>
-  );
-}
 
 export default function OutlineSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
@@ -131,12 +123,12 @@ export default function OutlineSection(props: { board: Board }) {
           {(outlineStats) => (
             <>
               <div class="info-grid">
-                <OutlineItem
-                  name="Width"
+                <InfoItem
+                  label="Width"
                   value={`${fmt(outlineStats().width)} ${unit()}`}
                 />
-                <OutlineItem
-                  name="Height"
+                <InfoItem
+                  label="Height"
                   value={`${fmt(outlineStats().height)} ${unit()}`}
                 />
               </div>

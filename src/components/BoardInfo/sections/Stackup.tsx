@@ -5,17 +5,9 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Layer } from "../../../types";
+import InfoItem from "../shared/InfoItem";
 import "./Info.css";
 import "./Stackup.css";
-
-function StackupItem(props: { name: string; value: string }) {
-  return (
-    <div class="info-item">
-      <span class="info-label">{props.name}</span>
-      <span class="info-value">{props.value}</span>
-    </div>
-  );
-}
 
 export default function StackupSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
@@ -88,24 +80,21 @@ export default function StackupSection(props: { board: Board }) {
           {(stackupStats) => (
             <>
               <div class="info-grid">
-                <StackupItem
-                  name="Layers"
+                <InfoItem
+                  label="Layers"
                   value={String(stackupStats().layers)}
                 />
-                <StackupItem
-                  name="Signal"
+                <InfoItem
+                  label="Signal"
                   value={String(stackupStats().signal)}
                 />
-                <StackupItem
-                  name="Plane"
-                  value={String(stackupStats().plane)}
-                />
-                <StackupItem
-                  name="Dielectric"
+                <InfoItem label="Plane" value={String(stackupStats().plane)} />
+                <InfoItem
+                  label="Dielectric"
                   value={String(stackupStats().dielectric)}
                 />
-                <StackupItem
-                  name="Total thickness"
+                <InfoItem
+                  label="Total thickness"
                   value={`${fmt(stackupStats().thickness)} ${unit()}`}
                 />
               </div>

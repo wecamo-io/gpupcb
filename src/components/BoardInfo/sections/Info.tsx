@@ -5,16 +5,8 @@
 import { createSignal } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import { Board } from "../../../types";
+import InfoItem from "../shared/InfoItem";
 import "./Info.css";
-
-function InfoItem(props: { label: string; value: string }) {
-  return (
-    <div class="info-item">
-      <span class="info-label">{props.label}</span>
-      <span class="info-value">{props.value}</span>
-    </div>
-  );
-}
 
 export default function InfoSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal<boolean>(false);

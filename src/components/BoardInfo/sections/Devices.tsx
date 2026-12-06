@@ -5,19 +5,11 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board } from "../../../types";
+import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
 import "./Devices.css";
 import "./Info.css";
-
-function DevicesItem(props: { name: string; value: string }) {
-  return (
-    <div class="info-item">
-      <span class="info-label">{props.name}</span>
-      <span class="info-value">{props.value}</span>
-    </div>
-  );
-}
 
 export default function DevicesSection(props: { board: Board }) {
   const [isOpen, setIsOpen] = createSignal(false);
@@ -74,12 +66,12 @@ export default function DevicesSection(props: { board: Board }) {
           {(devicesStats) => (
             <>
               <div class="info-grid">
-                <DevicesItem
-                  name="Devices"
+                <InfoItem
+                  label="Devices"
                   value={String(devicesStats().devices)}
                 />
-                <DevicesItem
-                  name="Layers"
+                <InfoItem
+                  label="Layers"
                   value={String(devicesStats().layers)}
                 />
               </div>

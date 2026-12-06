@@ -5,19 +5,11 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Net } from "../../../types";
+import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
 import "./Info.css";
 import "./Nets.css";
-
-function NetsItem(props: { name: string; value: string }) {
-  return (
-    <div class="info-item">
-      <span class="info-label">{props.name}</span>
-      <span class="info-value">{props.value}</span>
-    </div>
-  );
-}
 
 function Table(props: {
   title: string;
@@ -154,11 +146,11 @@ export default function NetsSection(props: { board: Board }) {
           {(netsStats) => (
             <>
               <div class="info-grid">
-                <NetsItem name="Nets" value={String(netsStats().nets)} />
-                <NetsItem name="Pins" value={String(netsStats().pins)} />
-                <NetsItem name="Vias" value={String(netsStats().vias)} />
-                <NetsItem
-                  name="Segments"
+                <InfoItem label="Nets" value={String(netsStats().nets)} />
+                <InfoItem label="Pins" value={String(netsStats().pins)} />
+                <InfoItem label="Vias" value={String(netsStats().vias)} />
+                <InfoItem
+                  label="Segments"
                   value={String(netsStats().segments)}
                 />
               </div>

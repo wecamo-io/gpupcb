@@ -5,19 +5,11 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import arrowRight from "../../../assets/arrow-right.svg";
 import type { Board, Padstack } from "../../../types";
+import InfoItem from "../shared/InfoItem";
 import { createPagination } from "../shared/pagination";
 import ShowMore from "../shared/ShowMore";
 import "./Info.css";
 import "./Padstacks.css";
-
-function PadstacksItem(props: { name: string; value: string }) {
-  return (
-    <div class="info-item">
-      <span class="info-label">{props.name}</span>
-      <span class="info-value">{props.value}</span>
-    </div>
-  );
-}
 
 function Pads(props: { padstack: Padstack }) {
   return (
@@ -103,14 +95,11 @@ export default function PadstacksSection(props: { board: Board }) {
           {(padstacksStats) => (
             <>
               <div class="info-grid">
-                <PadstacksItem
-                  name="Padstacks"
+                <InfoItem
+                  label="Padstacks"
                   value={String(padstacksStats().padstacks)}
                 />
-                <PadstacksItem
-                  name="Pads"
-                  value={String(padstacksStats().pads)}
-                />
+                <InfoItem label="Pads" value={String(padstacksStats().pads)} />
               </div>
 
               <div class="padstacks-table-wrap">
