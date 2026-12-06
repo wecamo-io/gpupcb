@@ -1,0 +1,71 @@
+/* SPDX-FileCopyrightText: 2026 Wecamo <https://www.wecamo.io/> */
+/* */
+/* SPDX-License-Identifier: GPL 3.0 */
+
+.padstacks-table-wrap {
+    max-height: 16rem;
+    overflow: auto;
+    margin-top: 0.5rem;
+    border: 1px solid var(--secondary-border-color);
+}
+
+.padstacks-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+.padstacks-table th,
+.padstacks-table td {
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--secondary-border-color);
+    white-space: nowrap;
+}
+
+.padstacks-table th {
+    position: sticky;
+    top: 0;
+    background: var(--secondary-background);
+    color: var(--secondary-text-color);
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.padstacks-empty {
+    margin: 0;
+    margin-top: 0.5rem;
+    color: var(--secondary-text-color);
+}
+
+.padstacks-row-clickable:hover {
+    cursor: pointer;
+    background: var(--secondary-background);
+}
+
+.padstacks-details {
+    padding: 0.5rem 0.5rem 0.75rem 2rem;
+    white-space: normal;
+}
+
+.padstacks-table-nested th {
+    position: static;
+}
+
+.padstacks-more {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    border-top: 1px solid var(--secondary-border-color);
+    border-radius: 0;
+    background: var(--secondary-background);
+    color: var(--secondary-text-color);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.padstacks-more:hover {
+    color: var(--primary-text-color);
+}
