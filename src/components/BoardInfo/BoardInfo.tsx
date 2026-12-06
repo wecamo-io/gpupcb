@@ -8,7 +8,6 @@ import type {
   Board,
   Curve,
   Device,
-  Layer,
   Net,
   Pad,
   Padstack,
@@ -23,6 +22,7 @@ import type {
 import "./BoardInfo.css";
 import InfoSection from "./sections/Info";
 import OutlineSection from "./sections/Outline";
+import StackupSection from "./sections/Stackup";
 
 const PAGE = 200;
 
@@ -72,22 +72,6 @@ function Group<T>(props: {
           Show more ({items().length - limit()} left)
         </button>
       </Show>
-    </Section>
-  );
-}
-
-function LayerView(l: Layer) {
-  const kind = Object.keys(l.layerType ?? {})[0];
-  return (
-    <Section title={`${show(l.layerName)}  (${show(kind)})`}>
-      <Row
-        f={{
-          layerName: l.layerName,
-          layerType: l.layerType,
-          thickness: l.thickness,
-          material: l.material,
-        }}
-      />
     </Section>
   );
 }
@@ -291,7 +275,7 @@ export function BoardInfo(props: { board: Accessor<Board | null> }) {
         <div id="board-info">
           <InfoSection board={board()} />
           <OutlineSection board={board()} />
-          <Group title="stackup" items={board().stackup} render={LayerView} />
+          <StackupSection board={board()} />
           <Group title="nets" items={board().nets} render={NetView} />
           <Group title="devices" items={board().devices} render={DeviceView} />
           <Group
