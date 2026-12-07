@@ -2,7 +2,13 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { createContext, createSignal, ParentProps, useContext } from "solid-js";
+import {
+  createContext,
+  createEffect,
+  createSignal,
+  ParentProps,
+  useContext,
+} from "solid-js";
 import { HyperlynxParseError } from "../components/ErrorDisplay";
 import { Board } from "../types";
 
@@ -10,7 +16,35 @@ export const makeBoardContext = () => {
   const [board, setBoard] = createSignal<Board | null>(null);
   const [error, setError] = createSignal<HyperlynxParseError | null>(null);
 
+  const [fileName, setFileName] = createSignal<string | null>(null);
+  const [warnings, setWarnings] = createSignal<string[]>([]);
+
+  const clearWarnings = () => setWarnings([]);
+
+  const removeWarning = (index: number) => {
+    setWarnings((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const addWarning = (message: string) => {
+    setWarnings((prev) => [...prev, message]);
+  };
+
+  createEffect(() => {
+    if (!board()) return;
+
+    let value = board()!.stackup.some((layer) =>
+      layer.material.valueOf().hasOwnProperty("UnknownMaterial"),
+    );
+
+    if (value) addWarning("Unknow Material in one of the layers.");
+  });
+
   return {
+    fileName,
+    setFileName,
+    warnings,
+    removeWarning,
+    clearWarnings,
     board,
     setBoard,
     error,

@@ -1,0 +1,50 @@
+/* SPDX-FileCopyrightText: 2026 Wecamo <https://www.wecamo.io/> */
+/* */
+/* SPDX-License-Identifier: GPL 3.0 */
+
+.info-section {
+    border: 1px solid var(--primary-border-color);
+    border-radius: 0.25rem;
+    background: var(--primary-background);
+    overflow: hidden;
+}
+
+.info-section[open],
+.info-section:hover {
+    border-color: var(--secondary-text-color);
+}
+
+.info-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+}
+
+.info-summary:hover {
+    background: rgb(from var(--primary-text-color) r g b / 5%);
+}
+
+.info-title {
+    font-weight: 600;
+}
+
+.info-hint {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--secondary-text-color);
+    text-transform: capitalize;
+}
+
+.info-section[open] .info-hint {
+    opacity: 0;
+}
+
+.info-content {
+    padding: 0 0.8rem 0.8rem;
+    border-top: 1px solid var(--secondary-border-color);
+}

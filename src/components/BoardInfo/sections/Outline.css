@@ -1,0 +1,18 @@
+/* SPDX-FileCopyrightText: 2026 Wecamo <https://www.wecamo.io/> */
+/* */
+/* SPDX-License-Identifier: GPL 3.0 */
+
+.outline-preview {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    box-sizing: border-box;
+    border: 1px solid var(--secondary-border-color);
+    background: var(--secondary-background);
+    color: var(--primary-text-color);
+}
+
+.board-table.outline-table {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}

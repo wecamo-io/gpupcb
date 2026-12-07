@@ -17,7 +17,7 @@ import ActiveTab from "./ActiveTab";
 import { ControlPanelSection } from "./ControlPanelSection";
 import { FDFDSection } from "./FDFDSection";
 import { FDTDSection } from "./FDTDSection";
-import { LoadFileSection } from "./LoadFileSection";
+import LoadFileSection from "./LoadFileSection";
 import { ParametersSection } from "./ParametersSection";
 import "./Sidebar.css";
 
