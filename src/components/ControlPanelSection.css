@@ -87,6 +87,18 @@
     color: var(--primary-text-color);
 }
 
+.panel-button[aria-pressed="true"] {
+    border-color: var(--logo-color);
+    color: var(--primary-text-color);
+}
+
+.panel-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+}
+
 details.panel-card[open],
 details.panel-card:hover {
     border-color: var(--secondary-text-color);

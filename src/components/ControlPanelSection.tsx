@@ -9,6 +9,12 @@ import { Entrypoint, Method, useBoardContext } from "../context/board";
 import { set_grid_density_with_wasm } from "../wasm/gpupcb";
 import "./ControlPanelSection.css";
 
+enum Visualization {
+  PoyntingVector = "Poynting vector map",
+  CurrentDensity = "Current density",
+  PowerDissipation = "Power dissipation",
+}
+
 const PAGE_SIZE = 128;
 const METHODS = Object.values(Method);
 
@@ -66,6 +72,9 @@ function InfoItem(props: { label: string; value: string }) {
 export function ControlPanelSection() {
   const [density, setDensity] = createSignal<number>(0);
   const [message, setMessage] = createSignal<string>("");
+  const [visualization, setVisualization] = createSignal<Visualization | null>(
+    null,
+  );
   const [search, setSearch] = createSignal("");
   const { board, entrypoints, isEntrypoint, toggleEntrypoint } =
     useBoardContext();
@@ -144,6 +153,29 @@ export function ControlPanelSection() {
         >
           Click to test communication
         </button>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-summary">
+          <span class="panel-title">Visualization</span>
+          <span class="panel-hint">{visualization() ?? "not set"}</span>
+        </div>
+        <div class="panel-content">
+          <div class="panel-options">
+            <For each={Object.values(Visualization)}>
+              {(option) => (
+                <button
+                  type="button"
+                  class="panel-button"
+                  aria-pressed={visualization() === option}
+                  onClick={() => setVisualization(option)}
+                >
+                  {option}
+                </button>
+              )}
+            </For>
+          </div>
+        </div>
       </div>
 
       <div class="panel-card">
