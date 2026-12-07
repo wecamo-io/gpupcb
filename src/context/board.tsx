@@ -6,15 +6,48 @@ import {
   createContext,
   createEffect,
   createSignal,
+  on,
   ParentProps,
   useContext,
 } from "solid-js";
 import { HyperlynxParseError } from "../components/ErrorDisplay";
-import { Board } from "../types";
+import { Board, Pin } from "../types";
+
+type Entrypoints = Record<Method, Entrypoint[]>;
+
+export enum Method {
+  FDTD = "FDTD",
+  FDFD = "FDFD",
+}
+
+export interface Entrypoint {
+  net: string;
+  pin: Pin;
+}
+
+const noEntrypoints = (): Entrypoints => ({
+  [Method.FDTD]: [],
+  [Method.FDFD]: [],
+});
 
 export const makeBoardContext = () => {
   const [board, setBoard] = createSignal<Board | null>(null);
   const [error, setError] = createSignal<HyperlynxParseError | null>(null);
+  const [entrypoints, setEntrypoints] =
+    createSignal<Entrypoints>(noEntrypoints());
+
+  const isEntrypoint = (method: Method, pin: Pin) =>
+    entrypoints()[method].some((entrypoint) => entrypoint.pin === pin);
+
+  const toggleEntrypoint = (method: Method, entrypoint: Entrypoint) =>
+    setEntrypoints((prev) => ({
+      ...prev,
+      [method]: isEntrypoint(method, entrypoint.pin)
+        ? prev[method].filter((e) => e.pin !== entrypoint.pin)
+        : [...prev[method], entrypoint],
+    }));
+
+  createEffect(on(board, () => setEntrypoints(noEntrypoints())));
 
   const [fileName, setFileName] = createSignal<string | null>(null);
   const [warnings, setWarnings] = createSignal<string[]>([]);
@@ -49,6 +82,9 @@ export const makeBoardContext = () => {
     setBoard,
     error,
     setError,
+    entrypoints,
+    isEntrypoint,
+    toggleEntrypoint,
   };
 };
 
