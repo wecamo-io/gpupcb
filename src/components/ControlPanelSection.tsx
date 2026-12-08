@@ -5,21 +5,30 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createMemo, createSignal, For, JSXElement } from "solid-js";
 import { Entrypoint, Method, useBoardContext } from "../context/board";
-import { set_grid_density_with_wasm } from "../wasm/gpupcb";
+import {
+  set_grid_density_with_wasm,
+  set_visualization_with_wasm,
+} from "../wasm/gpupcb";
 import "./ControlPanelSection.css";
 import Expandable from "./shared/Expandable";
 import InfoItem from "./shared/InfoItem";
 import ShowMore from "./shared/ShowMore";
 import "./shared/Table.css";
 
+// values to match the Visualization enum in Rust backend
 enum Visualization {
-  PoyntingVector = "Poynting vector map",
-  CurrentDensity = "Current density",
-  PowerDissipation = "Power dissipation",
+  PoyntingVector = "PoyntingVector",
+  CurrentDensity = "CurrentDensity",
+  PowerDissipation = "PowerDissipation",
 }
 
-const PAGE_SIZE = 128;
+const VISUALIZATION_LABELS: Record<Visualization, string> = {
+  [Visualization.PoyntingVector]: "Poynting vector map",
+  [Visualization.CurrentDensity]: "Current density",
+  [Visualization.PowerDissipation]: "Power dissipation",
+};
 const METHODS = Object.values(Method);
+const PAGE_SIZE = 128;
 
 function PanelCard(props: {
   title: string;
@@ -57,8 +66,17 @@ export function ControlPanelSection() {
     setDensity(result);
   };
 
-  const handleSetVisualization = (visualization: Visualization) =>
-    setVisualization((prev) => (prev === visualization ? null : visualization));
+  const handleSetVisualization = async (option: Visualization) => {
+    const value = visualization() === option ? null : option;
+
+    const result = isTauri()
+      ? await invoke<Visualization | null>("set_visualization", {
+          value,
+        })
+      : (set_visualization_with_wasm(value) as Visualization | null);
+
+    setVisualization(result);
+  };
 
   const nets = createMemo(() => {
     const matches = (text: string): boolean =>
@@ -130,7 +148,9 @@ export function ControlPanelSection() {
 
       <PanelCard
         title="Visualization"
-        hint={visualization() ?? "not set"}
+        hint={
+          visualization() ? VISUALIZATION_LABELS[visualization()!] : "not set"
+        }
         class={board() ? "" : "board-empty"}
       >
         <div class="panel-content">
@@ -143,7 +163,7 @@ export function ControlPanelSection() {
                   aria-pressed={visualization() === option}
                   onClick={() => handleSetVisualization(option)}
                 >
-                  {option}
+                  {VISUALIZATION_LABELS[option]}
                 </button>
               )}
             </For>
