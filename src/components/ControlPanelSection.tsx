@@ -3,11 +3,14 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { createMemo, createSignal, For, type JSX, Show } from "solid-js";
-import arrowRight from "../assets/arrow-right.svg";
+import { createMemo, createSignal, For, JSXElement, Show } from "solid-js";
 import { Entrypoint, Method, useBoardContext } from "../context/board";
 import { set_grid_density_with_wasm } from "../wasm/gpupcb";
 import "./ControlPanelSection.css";
+import Expandable from "./shared/Expandable";
+import ShowMore from "./shared/ShowMore";
+import InfoItem from "./shared/InfoItem";
+import "./shared/Table.css";
 
 enum Visualization {
   PoyntingVector = "Poynting vector map",
@@ -18,53 +21,18 @@ enum Visualization {
 const PAGE_SIZE = 128;
 const METHODS = Object.values(Method);
 
-function ShowMore(props: { remaining: number; onClick: () => void }) {
-  return (
-    <Show when={props.remaining > 0}>
-      <button class="show-more" type="button" onClick={() => props.onClick()}>
-        Show more ({props.remaining} left)
-      </button>
-    </Show>
-  );
-}
-
-function Expandable(props: {
+function PanelCard(props: {
   title: string;
-  hint?: JSX.Element;
-  onOpen?: () => void;
-  children: JSX.Element;
+  hint: string;
+  children?: JSXElement;
 }) {
-  const [isOpen, setIsOpen] = createSignal(false);
-
   return (
-    <details
-      class="panel-card"
-      onToggle={(e) => {
-        setIsOpen(e.currentTarget.open);
-        if (e.currentTarget.open) props.onOpen?.();
-      }}
-    >
-      <summary class="panel-summary">
-        <img
-          src={arrowRight}
-          alt="arrow-right"
-          height={12}
-          width={12}
-          style={{ rotate: isOpen() ? "90deg" : "0deg" }}
-        />
+    <div class="panel-card">
+      <div class="panel-summary">
         <span class="panel-title">{props.title}</span>
         <span class="panel-hint">{props.hint}</span>
-      </summary>
-      <div class="panel-content">{props.children}</div>
-    </details>
-  );
-}
-
-function InfoItem(props: { label: string; value: string }) {
-  return (
-    <div class="info-item">
-      <span class="info-label">{props.label}</span>
-      <span class="info-value">{props.value}</span>
+      </div>
+      {props.children}
     </div>
   );
 }
@@ -138,11 +106,7 @@ export function ControlPanelSection() {
 
   return (
     <section id="control-panel">
-      <div class="panel-card">
-        <div class="panel-summary">
-          <span class="panel-title">Grid density</span>
-          <span class="panel-hint">{message() || "not set"}</span>
-        </div>
+      <PanelCard title="Grid density" hint={message() || "not set"}>
         <div class="info-grid">
           <InfoItem label="Density" value={String(density())} />
         </div>
@@ -153,13 +117,9 @@ export function ControlPanelSection() {
         >
           Click to test communication
         </button>
-      </div>
+      </PanelCard>
 
-      <div class="panel-card">
-        <div class="panel-summary">
-          <span class="panel-title">Visualization</span>
-          <span class="panel-hint">{visualization() ?? "not set"}</span>
-        </div>
+      <PanelCard title="Visualization" hint={visualization() ?? "not set"}>
         <div class="panel-content">
           <div class="panel-options">
             <For each={Object.values(Visualization)}>
@@ -176,13 +136,9 @@ export function ControlPanelSection() {
             </For>
           </div>
         </div>
-      </div>
+      </PanelCard>
 
-      <div class="panel-card">
-        <div class="panel-summary">
-          <span class="panel-title">Entrypoints</span>
-          <span class="panel-hint">{entrypointsHint()}</span>
-        </div>
+      <PanelCard title="Entrypoints" hint={entrypointsHint()}>
         <div class="panel-content">
           <Show
             when={board()}
@@ -195,10 +151,10 @@ export function ControlPanelSection() {
             <div class="info-grid">
               <For each={METHODS}>
                 {(method) => (
-                  <div class="info-item">
-                    <span class="info-label">
-                      {method} · {entrypoints()[method].length}
-                    </span>
+                  <InfoItem
+                    label={`${method} · ${entrypoints()[method].length}`}
+                    value=""
+                  >
                     <div class="entrypoint-list">
                       <For
                         each={entrypoints()[method]}
@@ -218,7 +174,7 @@ export function ControlPanelSection() {
                         )}
                       </For>
                     </div>
-                  </div>
+                  </InfoItem>
                 )}
               </For>
             </div>
@@ -240,68 +196,61 @@ export function ControlPanelSection() {
                 fallback={<p class="board-empty">No pins match</p>}
               >
                 {(net) => {
-                  const [opened, setOpened] = createSignal(false);
                   const pins = createPagination(() => net.pins);
 
                   return (
                     <Expandable
                       title={net.name}
                       hint={`${net.pins.length} pins`}
-                      onOpen={() => setOpened(true)}
                     >
-                      <Show when={opened()}>
-                        <div class="board-table-wrap">
-                          <table class="board-table">
-                            <thead>
-                              <tr>
-                                <th>Pin</th>
-                                <For each={METHODS}>
-                                  {(method) => (
-                                    <th class="checkbox-cell">{method}</th>
-                                  )}
-                                </For>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <For each={pins.visible()}>
-                                {(pin) => {
-                                  const entrypoint = { net: net.name, pin };
-
-                                  return (
-                                    <tr>
-                                      <td>{pinLabel(entrypoint)}</td>
-                                      <For each={METHODS}>
-                                        {(method) => (
-                                          <td class="checkbox-cell">
-                                            <input
-                                              class="panel-checkbox"
-                                              type="checkbox"
-                                              checked={isEntrypoint(
-                                                method,
-                                                pin,
-                                              )}
-                                              onChange={() =>
-                                                toggleEntrypoint(
-                                                  method,
-                                                  entrypoint,
-                                                )
-                                              }
-                                            />
-                                          </td>
-                                        )}
-                                      </For>
-                                    </tr>
-                                  );
-                                }}
+                      <div class="board-table-wrap">
+                        <table class="board-table">
+                          <thead>
+                            <tr>
+                              <th>Pin</th>
+                              <For each={METHODS}>
+                                {(method) => (
+                                  <th class="checkbox-cell">{method}</th>
+                                )}
                               </For>
-                            </tbody>
-                          </table>
-                          <ShowMore
-                            remaining={pins.remaining()}
-                            onClick={pins.showMore}
-                          />
-                        </div>
-                      </Show>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <For each={pins.visible()}>
+                              {(pin) => {
+                                const entrypoint = { net: net.name, pin };
+
+                                return (
+                                  <tr>
+                                    <td>{pinLabel(entrypoint)}</td>
+                                    <For each={METHODS}>
+                                      {(method) => (
+                                        <td class="checkbox-cell">
+                                          <input
+                                            class="panel-checkbox"
+                                            type="checkbox"
+                                            checked={isEntrypoint(method, pin)}
+                                            onChange={() =>
+                                              toggleEntrypoint(
+                                                method,
+                                                entrypoint,
+                                              )
+                                            }
+                                          />
+                                        </td>
+                                      )}
+                                    </For>
+                                  </tr>
+                                );
+                              }}
+                            </For>
+                          </tbody>
+                        </table>
+                        <ShowMore
+                          remaining={pins.remaining()}
+                          onClick={pins.showMore}
+                        />
+                      </div>
                     </Expandable>
                   );
                 }}
@@ -313,7 +262,7 @@ export function ControlPanelSection() {
             </div>
           </Show>
         </div>
-      </div>
+      </PanelCard>
     </section>
   );
 }
