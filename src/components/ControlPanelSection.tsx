@@ -99,17 +99,18 @@ export function ControlPanelSection() {
 
   return (
     <section id="control-panel">
-      <PanelCard title="Grid density" hint="">
-        <div class="info-grid">
-          <InfoItem label="Density" value={String(density())} />
+      <PanelCard title="Grid density" hint={String(density())}>
+        <InfoItem label="Density" value="" />
+        <div class="grid-density-options">
+          <For each={["Small", "Medium", "Large"]}>
+            {(option) => (
+              <button type="button" class="panel-button grid-setting">
+                <span>{option} </span>
+                <span class="grid-values">Value × Value × Value</span>
+              </button>
+            )}
+          </For>
         </div>
-        <button
-          type="button"
-          class="panel-button"
-          onClick={handleSetGridDensity}
-        >
-          Click to test communication
-        </button>
       </PanelCard>
 
       <PanelCard title="Visualization" hint={visualization() ?? "not set"}>
@@ -120,7 +121,6 @@ export function ControlPanelSection() {
                 <button
                   type="button"
                   class="panel-button"
-                  aria-pressed={visualization() === option}
                   onClick={() => handleSetVisualization(option)}
                 >
                   {option}

@@ -72,6 +72,23 @@
     text-transform: capitalize;
 }
 
+.grid-density-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+}
+
+.panel-button.grid-setting {
+    color: var(--primary-text-color);
+    text-align: left;
+}
+
+.grid-values {
+    color: var(--secondary-text-color);
+    font-size: 10px;
+}
+
 .panel-button {
     padding: 0.5rem;
     width: 100%;
