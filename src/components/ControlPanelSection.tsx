@@ -115,6 +115,7 @@ export function ControlPanelSection() {
             {(option, index) => (
               <button
                 class="panel-button grid-setting"
+                aria-pressed={density() === index() + 1}
                 onClick={() => handleSetGridDensity(index() + 1)}
               >
                 <span>{option} </span>
@@ -139,6 +140,7 @@ export function ControlPanelSection() {
                 <button
                   type="button"
                   class="panel-button"
+                  aria-pressed={visualization() === option}
                   onClick={() => handleSetVisualization(option)}
                 >
                   {option}
