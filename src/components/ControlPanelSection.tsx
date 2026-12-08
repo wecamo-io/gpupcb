@@ -63,6 +63,9 @@ export function ControlPanelSection() {
     }
   };
 
+  const handleSetVisualization = (visualization: Visualization) =>
+    setVisualization((prev) => (prev === visualization ? null : visualization));
+
   const nets = createMemo(() => {
     const matches = (text: string): boolean =>
       text.toLowerCase().includes(query);
@@ -128,7 +131,7 @@ export function ControlPanelSection() {
                   type="button"
                   class="panel-button"
                   aria-pressed={visualization() === option}
-                  onClick={() => setVisualization(option)}
+                  onClick={() => handleSetVisualization(option)}
                 >
                   {option}
                 </button>
