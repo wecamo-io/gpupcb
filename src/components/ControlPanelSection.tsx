@@ -90,15 +90,12 @@ export function ControlPanelSection() {
   const pinLabel = ({ pin }: Entrypoint): string =>
     `${pin.componentReference} (${pin.x}, ${pin.y})`;
 
-  const entrypointsHint = (): string => {
-    if (board()) {
-      return METHODS.map(
-        (method) => `${entrypoints()[method].length} ${method}`,
-      ).join(" · ");
-    } else {
-      return "no board";
-    }
-  };
+  const entrypointsHint = (): string =>
+    board()
+      ? METHODS.map(
+          (method) => `${entrypoints()[method].length} ${method}`,
+        ).join(" · ")
+      : "no board";
 
   return (
     <section id="control-panel">
