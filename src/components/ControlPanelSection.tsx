@@ -39,7 +39,6 @@ function PanelCard(props: {
 
 export function ControlPanelSection() {
   const [density, setDensity] = createSignal<number>(0);
-  const [message, setMessage] = createSignal<string>("");
   const [visualization, setVisualization] = createSignal<Visualization | null>(
     null,
   );
@@ -48,19 +47,13 @@ export function ControlPanelSection() {
     useBoardContext();
 
   const handleSetGridDensity = async () => {
-    if (isTauri()) {
-      const result = await invoke<number>("set_grid_density", {
-        value: 1,
-      });
+    const result = isTauri()
+      ? await invoke<number>("set_grid_density", {
+          value: 1,
+        })
+      : set_grid_density_with_wasm(2);
 
-      setDensity(result);
-      setMessage("Communication via Tauri IPC works");
-    } else {
-      const result = set_grid_density_with_wasm(2);
-
-      setDensity(result);
-      setMessage("Communication via WASM works");
-    }
+    setDensity(result);
   };
 
   const handleSetVisualization = (visualization: Visualization) =>
@@ -109,7 +102,7 @@ export function ControlPanelSection() {
 
   return (
     <section id="control-panel">
-      <PanelCard title="Grid density" hint={message() || "not set"}>
+      <PanelCard title="Grid density" hint="">
         <div class="info-grid">
           <InfoItem label="Density" value={String(density())} />
         </div>
