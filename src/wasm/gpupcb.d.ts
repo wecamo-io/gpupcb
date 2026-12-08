@@ -31,3 +31,5 @@ export function set_frequency_with_wasm(value: number): number;
 export function set_grid_density_with_wasm(value: number): number;
 
 export function set_timestep_with_wasm(value: number): number;
+
+export function set_visualization_with_wasm(value: any): any;

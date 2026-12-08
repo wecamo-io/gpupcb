@@ -9,7 +9,7 @@ mod hyperlynx;
 mod parameters;
 mod renderer;
 
-pub use control_panel::set_grid_density_with_wasm;
+pub use control_panel::{set_grid_density_with_wasm, set_visualization_with_wasm};
 pub use fdfd::set_frequency_with_wasm;
 pub use fdtd::set_timestep_with_wasm;
 pub use hyperlynx::load_hyperlynx_with_wasm;

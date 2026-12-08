@@ -15,11 +15,12 @@ export const load_hyperlynx_with_wasm: (a: number, b: number, c: number, d: numb
 export const set_frequency_with_wasm: (a: number) => number;
 export const set_grid_density_with_wasm: (a: number) => number;
 export const set_timestep_with_wasm: (a: number) => number;
-export const __wasm_bindgen_func_elem_6120: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_6143: (a: number, b: number, c: any, d: any) => void;
-export const __wasm_bindgen_func_elem_885: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_885_16: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_885_17: (a: number, b: number, c: number, d: any) => void;
+export const set_visualization_with_wasm: (a: number, b: any) => void;
+export const __wasm_bindgen_func_elem_6150: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_6173: (a: number, b: number, c: any, d: any) => void;
+export const __wasm_bindgen_func_elem_915: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_915_17: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_915_18: (a: number, b: number, c: number, d: any) => void;
 export const __wbindgen_export: (a: number, b: number) => number;
 export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
 export const __wbindgen_export3: (a: number, b: number, c: number) => void;

@@ -2,7 +2,23 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub enum Visualization {
+    PoyntingVector,
+    CurrentDensity,
+    PowerDissipation,
+}
+
 #[tauri::command]
 pub fn set_grid_density(value: f64) -> f64 {
+    value
+}
+
+// None of Option<T> enum will turn visualization map off in the future
+#[tauri::command]
+pub fn set_visualization(value: Option<Visualization>) -> Option<Visualization> {
     value
 }
