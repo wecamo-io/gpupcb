@@ -105,7 +105,6 @@ export function ControlPanelSection() {
   return (
     <section id="control-panel">
       <PanelCard title="Grid density" hint={densityHint()}>
-        <InfoItem label="Density" value="" />
         <div class="grid-density-options">
           <For each={["Small", "Medium", "Large"]}>
             {(option, index) => (
