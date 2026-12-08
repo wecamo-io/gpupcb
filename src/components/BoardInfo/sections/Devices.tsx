@@ -4,11 +4,11 @@
 
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { Board } from "../../../types";
-import Expandable from "../shared/Expandable";
-import InfoItem from "../shared/InfoItem";
-import { createPagination } from "../shared/pagination";
-import ShowMore from "../shared/ShowMore";
-import "../shared/Table.css";
+import Expandable from "../../shared/Expandable";
+import InfoItem from "../../shared/InfoItem";
+import { createPagination } from "../../shared/pagination";
+import ShowMore from "../../shared/ShowMore";
+import "../../shared/Table.css";
 import "./Devices.css";
 
 export default function DevicesSection(props: { board: Board }) {

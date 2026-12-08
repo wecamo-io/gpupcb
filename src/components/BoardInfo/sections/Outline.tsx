@@ -4,9 +4,9 @@
 
 import { createEffect, createMemo, For, Show } from "solid-js";
 import type { Board, Perimeter } from "../../../types";
-import Expandable from "../shared/Expandable";
-import InfoItem from "../shared/InfoItem";
-import "../shared/Table.css";
+import Expandable from "../../shared/Expandable";
+import InfoItem from "../../shared/InfoItem";
+import "../../shared/Table.css";
 import "./Outline.css";
 
 const CANVAS_WIDTH = 600;

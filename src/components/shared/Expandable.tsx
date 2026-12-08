@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { createSignal, type JSX } from "solid-js";
-import arrowRight from "../../../assets/arrow-right.svg";
+import arrowRight from "../../assets/arrow-right.svg"
 import "./Expandable.css";
 
 export default function Expandable(props: {

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { Board } from "../../../types";
-import Expandable from "../shared/Expandable";
-import InfoItem from "../shared/InfoItem";
+import Expandable from "../../shared/Expandable";
+import InfoItem from "../../shared/InfoItem";
 import "./Info.css";
 
 export default function InfoSection(props: { board: Board }) {
