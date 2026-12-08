@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { createMemo, createSignal, For, JSXElement, Show } from "solid-js";
+import { createMemo, createSignal, For, JSXElement } from "solid-js";
 import { Entrypoint, Method, useBoardContext } from "../context/board";
 import { set_grid_density_with_wasm } from "../wasm/gpupcb";
 import "./ControlPanelSection.css";
@@ -25,9 +25,10 @@ function PanelCard(props: {
   title: string;
   hint: string;
   children?: JSXElement;
+  class?: string;
 }) {
   return (
-    <div class="panel-card">
+    <div class={`panel-card ${props.class}`}>
       <div class="panel-summary">
         <span class="panel-title">{props.title}</span>
         <span class="panel-hint">{props.hint}</span>
@@ -104,7 +105,11 @@ export function ControlPanelSection() {
 
   return (
     <section id="control-panel">
-      <PanelCard title="Grid density" hint={densityHint()}>
+      <PanelCard
+        title="Grid Density"
+        hint={densityHint()}
+        class={board() ? "" : "board-empty"}
+      >
         <div class="grid-density-options">
           <For each={["Small", "Medium", "Large"]}>
             {(option, index) => (
@@ -122,7 +127,11 @@ export function ControlPanelSection() {
         </div>
       </PanelCard>
 
-      <PanelCard title="Visualization" hint={visualization() ?? "not set"}>
+      <PanelCard
+        title="Visualization"
+        hint={visualization() ?? "not set"}
+        class={board() ? "" : "board-empty"}
+      >
         <div class="panel-content">
           <div class="panel-options">
             <For each={Object.values(Visualization)}>
@@ -140,129 +149,118 @@ export function ControlPanelSection() {
         </div>
       </PanelCard>
 
-      <PanelCard title="Entrypoints" hint={entrypointsHint()}>
+      <PanelCard
+        title="Entrypoints"
+        hint={entrypointsHint()}
+        class={board() ? "" : "board-empty"}
+      >
         <div class="panel-content">
-          <Show
-            when={board()}
-            fallback={
-              <p class="board-empty">
-                Load a HyperLynx file to select entrypoints
-              </p>
-            }
-          >
-            <div class="info-grid">
-              <For each={METHODS}>
-                {(method) => (
-                  <InfoItem
-                    label={`${method} · ${entrypoints()[method].length}`}
-                    value=""
-                  >
-                    <div class="entrypoint-list">
-                      <For
-                        each={entrypoints()[method]}
-                        fallback={
-                          <span class="entrypoint-empty">No pins selected</span>
-                        }
-                      >
-                        {(entrypoint) => (
-                          <button
-                            type="button"
-                            class="entrypoint-chip"
-                            title="Remove"
-                            onClick={() => toggleEntrypoint(method, entrypoint)}
-                          >
-                            {entrypoint.net}: {pinLabel(entrypoint)} ×
-                          </button>
-                        )}
-                      </For>
-                    </div>
-                  </InfoItem>
-                )}
-              </For>
-            </div>
-
-            <input
-              class="panel-search"
-              type="search"
-              placeholder="Search nets or components"
-              value={search()}
-              onInput={(e) => {
-                setSearch(e.currentTarget.value);
-                pagination.reset();
-              }}
-            />
-
-            <div class="entrypoint-nets">
-              <For
-                each={pagination.visible()}
-                fallback={<p class="board-empty">No pins match</p>}
-              >
-                {(net) => {
-                  const pins = createPagination(() => net.pins);
-
-                  return (
-                    <Expandable
-                      title={net.name}
-                      hint={`${net.pins.length} pins`}
+          <div class="info-grid">
+            <For each={METHODS}>
+              {(method) => (
+                <InfoItem
+                  label={`${method} · ${entrypoints()[method].length}`}
+                  value=""
+                >
+                  <div class="entrypoint-list">
+                    <For
+                      each={entrypoints()[method]}
+                      fallback={
+                        <span class="entrypoint-empty">No pins selected</span>
+                      }
                     >
-                      <div class="board-table-wrap">
-                        <table class="board-table">
-                          <thead>
-                            <tr>
-                              <th>Pin</th>
-                              <For each={METHODS}>
-                                {(method) => (
-                                  <th class="checkbox-cell">{method}</th>
-                                )}
-                              </For>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <For each={pins.visible()}>
-                              {(pin) => {
-                                const entrypoint = { net: net.name, pin };
+                      {(entrypoint) => (
+                        <button
+                          type="button"
+                          class="entrypoint-chip"
+                          title="Remove"
+                          onClick={() => toggleEntrypoint(method, entrypoint)}
+                        >
+                          {entrypoint.net}: {pinLabel(entrypoint)} ×
+                        </button>
+                      )}
+                    </For>
+                  </div>
+                </InfoItem>
+              )}
+            </For>
+          </div>
 
-                                return (
-                                  <tr>
-                                    <td>{pinLabel(entrypoint)}</td>
-                                    <For each={METHODS}>
-                                      {(method) => (
-                                        <td class="checkbox-cell">
-                                          <input
-                                            class="panel-checkbox"
-                                            type="checkbox"
-                                            checked={isEntrypoint(method, pin)}
-                                            onChange={() =>
-                                              toggleEntrypoint(
-                                                method,
-                                                entrypoint,
-                                              )
-                                            }
-                                          />
-                                        </td>
-                                      )}
-                                    </For>
-                                  </tr>
-                                );
-                              }}
+          <input
+            class="panel-search"
+            type="search"
+            placeholder="Search nets or components"
+            value={search()}
+            onInput={(e) => {
+              setSearch(e.currentTarget.value);
+              pagination.reset();
+            }}
+          />
+
+          <div class="entrypoint-nets">
+            <For
+              each={pagination.visible()}
+              fallback={<p class="board-empty">No pins match</p>}
+            >
+              {(net) => {
+                const pins = createPagination(() => net.pins);
+
+                return (
+                  <Expandable title={net.name} hint={`${net.pins.length} pins`}>
+                    <div class="board-table-wrap">
+                      <table class="board-table">
+                        <thead>
+                          <tr>
+                            <th>Pin</th>
+                            <For each={METHODS}>
+                              {(method) => (
+                                <th class="checkbox-cell">{method}</th>
+                              )}
                             </For>
-                          </tbody>
-                        </table>
-                        <ShowMore
-                          remaining={pins.remaining()}
-                          onClick={pins.showMore}
-                        />
-                      </div>
-                    </Expandable>
-                  );
-                }}
-              </For>
-              <ShowMore
-                remaining={pagination.remaining()}
-                onClick={pagination.showMore}
-              />
-            </div>
-          </Show>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <For each={pins.visible()}>
+                            {(pin) => {
+                              const entrypoint = { net: net.name, pin };
+
+                              return (
+                                <tr>
+                                  <td>{pinLabel(entrypoint)}</td>
+                                  <For each={METHODS}>
+                                    {(method) => (
+                                      <td class="checkbox-cell">
+                                        <input
+                                          class="panel-checkbox"
+                                          type="checkbox"
+                                          checked={isEntrypoint(method, pin)}
+                                          onChange={() =>
+                                            toggleEntrypoint(method, entrypoint)
+                                          }
+                                        />
+                                      </td>
+                                    )}
+                                  </For>
+                                </tr>
+                              );
+                            }}
+                          </For>
+                        </tbody>
+                      </table>
+                      <ShowMore
+                        remaining={pins.remaining()}
+                        onClick={pins.showMore}
+                      />
+                    </div>
+                  </Expandable>
+                );
+              }}
+            </For>
+            <ShowMore
+              remaining={pagination.remaining()}
+              onClick={pagination.showMore}
+            />
+          </div>
         </div>
       </PanelCard>
     </section>
