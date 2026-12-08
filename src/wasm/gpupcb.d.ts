@@ -8,6 +8,8 @@ export class CanvasRenderer {
     draw(width: number, height: number): void;
 }
 
+export function add_simulation_entrypoint_with_wasm(method: any, entrypoint: any): any;
+
 export function create_renderer_with_wasm(canvas: HTMLCanvasElement, width: number, height: number): Promise<CanvasRenderer>;
 
 export function get_crosstalk_with_wasm(): number;

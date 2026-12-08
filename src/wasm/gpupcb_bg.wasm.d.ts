@@ -2,6 +2,7 @@
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
 export const __wbg_canvasrenderer_free: (a: number, b: number) => void;
+export const add_simulation_entrypoint_with_wasm: (a: number, b: any, c: any) => void;
 export const canvasrenderer_draw: (a: number, b: number, c: number, d: number) => void;
 export const create_renderer_with_wasm: (a: any, b: number, c: number) => any;
 export const get_crosstalk_with_wasm: (a: number) => void;
@@ -16,11 +17,11 @@ export const set_frequency_with_wasm: (a: number) => number;
 export const set_grid_density_with_wasm: (a: number) => number;
 export const set_timestep_with_wasm: (a: number) => number;
 export const set_visualization_with_wasm: (a: number, b: any) => void;
-export const __wasm_bindgen_func_elem_6150: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_6173: (a: number, b: number, c: any, d: any) => void;
-export const __wasm_bindgen_func_elem_915: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_915_17: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_915_18: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_6169: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_6192: (a: number, b: number, c: any, d: any) => void;
+export const __wasm_bindgen_func_elem_934: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_934_18: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_934_19: (a: number, b: number, c: number, d: any) => void;
 export const __wbindgen_export: (a: number, b: number) => number;
 export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
 export const __wbindgen_export3: (a: number, b: number, c: number) => void;
