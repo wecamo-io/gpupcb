@@ -8,8 +8,8 @@ import { Entrypoint, Method, useBoardContext } from "../context/board";
 import { set_grid_density_with_wasm } from "../wasm/gpupcb";
 import "./ControlPanelSection.css";
 import Expandable from "./shared/Expandable";
-import ShowMore from "./shared/ShowMore";
 import InfoItem from "./shared/InfoItem";
+import ShowMore from "./shared/ShowMore";
 import "./shared/Table.css";
 
 enum Visualization {
@@ -46,12 +46,12 @@ export function ControlPanelSection() {
   const { board, entrypoints, isEntrypoint, toggleEntrypoint } =
     useBoardContext();
 
-  const handleSetGridDensity = async () => {
+  const handleSetGridDensity = async (value: number) => {
     const result = isTauri()
       ? await invoke<number>("set_grid_density", {
-          value: 1,
+          value,
         })
-      : set_grid_density_with_wasm(2);
+      : set_grid_density_with_wasm(value);
 
     setDensity(result);
   };
@@ -97,16 +97,26 @@ export function ControlPanelSection() {
         ).join(" · ")
       : "no board";
 
+  const densityHint = (): string =>
+    density() === 0
+      ? "no board"
+      : [density(), density(), density()].join(" × ");
+
   return (
     <section id="control-panel">
-      <PanelCard title="Grid density" hint={String(density())}>
+      <PanelCard title="Grid density" hint={densityHint()}>
         <InfoItem label="Density" value="" />
         <div class="grid-density-options">
           <For each={["Small", "Medium", "Large"]}>
-            {(option) => (
-              <button type="button" class="panel-button grid-setting">
+            {(option, index) => (
+              <button
+                class="panel-button grid-setting"
+                onClick={() => handleSetGridDensity(index() + 1)}
+              >
                 <span>{option} </span>
-                <span class="grid-values">Value × Value × Value</span>
+                <span class="grid-values">
+                  {[index() + 1, index() + 1, index() + 1].join(" × ")}
+                </span>
               </button>
             )}
           </For>
