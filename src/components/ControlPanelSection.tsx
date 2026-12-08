@@ -6,6 +6,7 @@ import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createMemo, createSignal, For, JSXElement } from "solid-js";
 import { Entrypoint, Method, useBoardContext } from "../context/board";
 import {
+  add_simulation_entrypoint_with_wasm,
   set_grid_density_with_wasm,
   set_visualization_with_wasm,
 } from "../wasm/gpupcb";
@@ -53,8 +54,13 @@ export function ControlPanelSection() {
     null,
   );
   const [search, setSearch] = createSignal("");
-  const { board, entrypoints, isEntrypoint, toggleEntrypoint } =
-    useBoardContext();
+  const {
+    board,
+    entrypoints,
+    isEntrypoint,
+    addSimulationEntrypoint,
+    removeSimulationEntrypoint,
+  } = useBoardContext();
 
   const handleSetGridDensity = async (value: number) => {
     const result = isTauri()
@@ -77,6 +83,25 @@ export function ControlPanelSection() {
 
     setVisualization(result);
   };
+
+  const handleAddSimulationEntrypoint = async (
+    method: Method,
+    entrypoint: Entrypoint,
+  ) => {
+    const result = isTauri()
+      ? await invoke<Entrypoint>("add_simulation_entrypoint", {
+          method,
+          entrypoint,
+        })
+      : (add_simulation_entrypoint_with_wasm(method, entrypoint) as Entrypoint);
+
+    addSimulationEntrypoint(method, result);
+  };
+
+  const handleToggleEntrypoint = (method: Method, entrypoint: Entrypoint) =>
+    isEntrypoint(method, entrypoint.pin)
+      ? removeSimulationEntrypoint(method, entrypoint)
+      : handleAddSimulationEntrypoint(method, entrypoint);
 
   const nets = createMemo(() => {
     const matches = (text: string): boolean =>
@@ -196,7 +221,9 @@ export function ControlPanelSection() {
                           type="button"
                           class="entrypoint-chip"
                           title="Remove"
-                          onClick={() => toggleEntrypoint(method, entrypoint)}
+                          onClick={() =>
+                            removeSimulationEntrypoint(method, entrypoint)
+                          }
                         >
                           {entrypoint.net}: {pinLabel(entrypoint)} ×
                         </button>
@@ -257,7 +284,10 @@ export function ControlPanelSection() {
                                           type="checkbox"
                                           checked={isEntrypoint(method, pin)}
                                           onChange={() =>
-                                            toggleEntrypoint(method, entrypoint)
+                                            handleToggleEntrypoint(
+                                              method,
+                                              entrypoint,
+                                            )
                                           }
                                         />
                                       </td>

@@ -36,16 +36,35 @@ export const makeBoardContext = () => {
   const [entrypoints, setEntrypoints] =
     createSignal<Entrypoints>(noEntrypoints());
 
-  const isEntrypoint = (method: Method, pin: Pin) =>
-    entrypoints()[method].some((entrypoint) => entrypoint.pin === pin);
+  // object returned from Rust backend is not same object here anymore
+  // so it requires this weird looking check
+  const isSamePin = (a: Pin, b: Pin) =>
+    a.componentReference === b.componentReference &&
+    a.padstackId === b.padstackId &&
+    a.x === b.x &&
+    a.y === b.y;
 
-  const toggleEntrypoint = (method: Method, entrypoint: Entrypoint) =>
+  const isEntrypoint = (method: Method, pin: Pin) =>
+    entrypoints()[method].some((entrypoint) => isSamePin(entrypoint.pin, pin));
+
+  const addSimulationEntrypoint = (method: Method, entrypoint: Entrypoint) => {
+    if (isEntrypoint(method, entrypoint.pin)) return;
+
     setEntrypoints((prev) => ({
       ...prev,
-      [method]: isEntrypoint(method, entrypoint.pin)
-        ? prev[method].filter((e) => e.pin !== entrypoint.pin)
-        : [...prev[method], entrypoint],
+      [method]: [...prev[method], entrypoint],
     }));
+  };
+
+  const removeSimulationEntrypoint = (
+    method: Method,
+    entrypoint: Entrypoint,
+  ) => {
+    setEntrypoints((prev) => ({
+      ...prev,
+      [method]: prev[method].filter((e) => !isSamePin(e.pin, entrypoint.pin)),
+    }));
+  };
 
   createEffect(on(board, () => setEntrypoints(noEntrypoints())));
 
@@ -84,7 +103,8 @@ export const makeBoardContext = () => {
     setError,
     entrypoints,
     isEntrypoint,
-    toggleEntrypoint,
+    addSimulationEntrypoint,
+    removeSimulationEntrypoint,
   };
 };
 
