@@ -9,12 +9,14 @@ import { Method, useSimulationContext } from "../context/simulation";
 import { set_frequency_with_wasm } from "../wasm/gpupcb";
 import "./FDFDSection.css";
 import Card from "./shared/Card";
+import InfoItem from "./shared/InfoItem";
 
 const MIN: number = 1;
 const MAX: number = 100;
 
 export function FDFDSection() {
   const [frequency, setFrequency] = createSignal<number>(0);
+  const [isRunning, setIsRunning] = createSignal<boolean>(false);
   const { board } = useBoardContext();
   const { selectedMethod } = useSimulationContext();
 
@@ -40,32 +42,53 @@ export function FDFDSection() {
 
   return (
     <section class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}>
-      <Card title="Frequency" hint="">
-        <div class="fdfd-value-setting">
-          <input
-            type="number"
-            id="frequency-number"
-            min={MIN}
-            max={MAX}
-            onInput={(e) => setFrequency(Number(e.target.value))}
-            onBlur={(e) => forwardFrequency(e.currentTarget)}
-            value={frequency()}
-            disabled={isDisabled()}
-          />
-          <div class="fdfd-range-values">
-            <span>{MIN} Hz</span>
-            <span>{MAX} Hz</span>
-          </div>
-          <input
-            type="range"
-            id="frequency-range"
-            min={MIN}
-            max={MAX}
-            onInput={(e) => forwardFrequency(e.currentTarget)}
-            value={frequency()}
-            disabled={isDisabled()}
-          />
+      <Card
+        title="FDFD Simulation Runner"
+        hint={isRunning() ? "Simulation Running" : "Start Simulation"}
+      >
+        <div class="simulation-runner">
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(false)}
+            disabled={isDisabled() || !isRunning()}
+          >
+            X
+          </button>
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(true)}
+            disabled={isDisabled() || isRunning()}
+          >
+            ▶
+          </button>
         </div>
+        <InfoItem label="Frequency" value="">
+          <div class="fdfd-value-setting">
+            <input
+              type="number"
+              id="frequency-number"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => setFrequency(Number(e.target.value))}
+              onBlur={(e) => forwardFrequency(e.currentTarget)}
+              value={frequency()}
+              disabled={isDisabled()}
+            />
+            <div class="fdfd-range-values">
+              <span>{MIN} Hz</span>
+              <span>{MAX} Hz</span>
+            </div>
+            <input
+              type="range"
+              id="frequency-range"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => forwardFrequency(e.currentTarget)}
+              value={frequency()}
+              disabled={isDisabled()}
+            />
+          </div>
+        </InfoItem>
       </Card>
     </section>
   );

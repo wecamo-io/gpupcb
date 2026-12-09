@@ -10,6 +10,10 @@
     pointer-events: none;
 }
 
+.fdfd-panel > * {
+    padding: 1rem;
+}
+
 .fdfd-value-setting {
     align-items: center;
     padding: 0 1rem 1rem;
@@ -64,7 +68,7 @@ input#frequency-range::after {
     content: "";
     height: 150%;
     width: 1px;
-    background: var(--secondary-border-color);
+    background: var(--primary-background);
     position: absolute;
     z-index: 0;
 }
@@ -84,13 +88,13 @@ input#frequency-range:focus-visible {
 input#frequency-range::-webkit-slider-runnable-track {
     height: var(--track-height);
     border-radius: 2px;
-    background: var(--secondary-background);
+    background: var(--primary-background);
 }
 
 input#frequency-range::-moz-range-track {
     height: var(--track-height);
     border-radius: 2px;
-    background: var(--secondary-background);
+    background: var(--primary-background);
 }
 
 input#frequency-range::-webkit-slider-thumb {
@@ -130,4 +134,28 @@ input#frequency-range:active::-moz-range-thumb {
     justify-content: space-between;
     color: var(--secondary-text-color);
     font-size: 13px;
+}
+
+.simulation-runner {
+    width: 100%;
+    display: flex;
+    justify-content: end;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+}
+
+.runner-button {
+    background: var(--secondary-background);
+    color: var(--primary-text-color);
+    border: 1px solid var(--primary-border-color);
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.runner-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.runner-button:disabled:hover {
+    background: var(--secondary-background);
 }
