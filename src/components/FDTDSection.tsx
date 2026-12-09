@@ -6,7 +6,7 @@ import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createSignal } from "solid-js";
 import { set_timestep_with_wasm } from "../wasm/gpupcb";
 import "./FDTDSection.css";
-import InfoItem from "./shared/InfoItem";
+import Card from "./shared/Card";
 
 const MIN: number = 1;
 const MAX: number = 100;
@@ -36,28 +36,30 @@ export function FDTDSection() {
 
   return (
     <section id="fdtd-panel">
-      <InfoItem label="Timestep" value="">
-        <input
-          type="number"
-          id="timestep-number"
-          min={MIN}
-          max={MAX}
-          onInput={handleSetTimeStep}
-          value={timestep()}
-        />
-        <div class="fdtd-range-values">
-          <span>{MIN} &Delta;t</span>
-          <span>{MAX} &Delta;t</span>
+      <Card title="Timestep" hint="">
+        <div class="fdtd-value-setting">
+          <input
+            type="number"
+            id="timestep-number"
+            min={MIN}
+            max={MAX}
+            onInput={handleSetTimeStep}
+            value={timestep()}
+          />
+          <div class="fdtd-range-values">
+            <span>{MIN} &Delta;t</span>
+            <span>{MAX} &Delta;t</span>
+          </div>
+          <input
+            type="range"
+            id="timestep-range"
+            min={MIN}
+            max={MAX}
+            onInput={handleSetTimeStep}
+            value={timestep()}
+          />
         </div>
-        <input
-          type="range"
-          id="timestep-range"
-          min={MIN}
-          max={MAX}
-          onInput={handleSetTimeStep}
-          value={timestep()}
-        />
-      </InfoItem>
+      </Card>
     </section>
   );
 }

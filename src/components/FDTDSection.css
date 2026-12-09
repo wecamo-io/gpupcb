@@ -6,8 +6,9 @@
     padding: 2rem;
 }
 
-#fdtd-panel > * {
+.fdtd-value-setting {
     align-items: center;
+    padding: 1rem;
 }
 
 input#timestep-number {
@@ -16,6 +17,7 @@ input#timestep-number {
     border: 1px solid var(--secondary-border-color);
     background: none;
     color: var(--primary-text-color);
+    font: inherit;
     font-size: 1rem;
 }
 
@@ -58,7 +60,7 @@ input#timestep-range::after {
     content: "";
     height: 150%;
     width: 1px;
-    background-color: var(--secondary-text-color);
+    background: var(--secondary-border-color);
     position: absolute;
     z-index: 0;
 }
@@ -78,13 +80,13 @@ input#timestep-range:focus-visible {
 input#timestep-range::-webkit-slider-runnable-track {
     height: var(--track-height);
     border-radius: 2px;
-    background: var(--primary-background);
+    background: var(--secondary-background);
 }
 
 input#timestep-range::-moz-range-track {
     height: var(--track-height);
     border-radius: 2px;
-    background: var(--primary-background);
+    background: var(--secondary-background);
 }
 
 input#timestep-range::-webkit-slider-thumb {
