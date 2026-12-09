@@ -8,6 +8,9 @@ import { set_timestep_with_wasm } from "../wasm/gpupcb";
 import "./FDTDSection.css";
 import InfoItem from "./shared/InfoItem";
 
+const MIN: number = 1;
+const MAX: number = 100;
+
 export function FDTDSection() {
   const [timestep, setTimestep] = createSignal<number>(0);
 
@@ -17,6 +20,11 @@ export function FDTDSection() {
       target: HTMLInputElement;
     },
   ) => {
+    const value: number = Number(e.target.value);
+
+    if (value > MAX) setTimestep(MAX);
+    else if (value < MIN) setTimestep(MIN);
+
     const result = isTauri()
       ? await invoke<number>("set_time_step", {
           value: Number(e.target.value),
@@ -27,15 +35,25 @@ export function FDTDSection() {
   };
 
   return (
-    <InfoItem label="Timestep" value={String(timestep())}>
-      <input
-        type="range"
-        min={0}
-        max={100}
-        onInput={handleSetTimeStep}
-        value={timestep()}
-      />
-      <span>{timestep()}</span>
-    </InfoItem>
+    <section id="fdtd-panel">
+      <InfoItem label="Timestep" value="">
+        <input
+          type="number"
+          id="timestep-number"
+          min={MIN}
+          max={MAX}
+          onInput={handleSetTimeStep}
+          value={timestep()}
+        />
+        <input
+          type="range"
+          id="timestep-range"
+          min={MIN}
+          max={MAX}
+          onInput={handleSetTimeStep}
+          value={timestep()}
+        />
+      </InfoItem>
+    </section>
   );
 }
