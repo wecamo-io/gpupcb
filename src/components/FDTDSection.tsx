@@ -14,22 +14,19 @@ const MAX: number = 100;
 export function FDTDSection() {
   const [timestep, setTimestep] = createSignal<number>(0);
 
-  const handleSetTimeStep = async (
-    e: InputEvent & {
-      currentTarget: HTMLInputElement;
-      target: HTMLInputElement;
-    },
-  ) => {
-    const value: number = Number(e.target.value);
+  const forwardTimestep = async (input: HTMLInputElement) => {
+    const value = Number(input.value);
+    // isNan check in case user types non-number value
+    const clamped = Number.isNaN(value)
+      ? MIN
+      : Math.min(MAX, Math.max(MIN, value));
+    setTimestep(clamped);
 
-    if (value > MAX) setTimestep(MAX);
-    else if (value < MIN) setTimestep(MIN);
+    input.value = String(clamped);
 
     const result = isTauri()
-      ? await invoke<number>("set_time_step", {
-          value: Number(e.target.value),
-        })
-      : set_timestep_with_wasm(Number(e.target.value));
+      ? await invoke<number>("set_time_step", { value: clamped })
+      : set_timestep_with_wasm(clamped);
 
     setTimestep(result);
   };
@@ -43,7 +40,8 @@ export function FDTDSection() {
             id="timestep-number"
             min={MIN}
             max={MAX}
-            onInput={handleSetTimeStep}
+            onInput={(e) => setTimestep(Number(e.target.value))}
+            onBlur={(e) => forwardTimestep(e.currentTarget)}
             value={timestep()}
           />
           <div class="fdtd-range-values">
@@ -55,7 +53,7 @@ export function FDTDSection() {
             id="timestep-range"
             min={MIN}
             max={MAX}
-            onInput={handleSetTimeStep}
+            onInput={(e) => forwardTimestep(e.currentTarget)}
             value={timestep()}
           />
         </div>
