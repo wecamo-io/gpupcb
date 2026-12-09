@@ -12,13 +12,9 @@ import {
 } from "solid-js";
 import { HyperlynxParseError } from "../components/ErrorDisplay";
 import { Board, Pin } from "../types";
+import { Method } from "./simulation";
 
 type Entrypoints = Record<Method, Entrypoint[]>;
-
-export enum Method {
-  FDTD = "FDTD",
-  FDFD = "FDFD",
-}
 
 export interface Entrypoint {
   net: string;

@@ -4,14 +4,23 @@
 
 import { createContext, createSignal, ParentProps, useContext } from "solid-js";
 
-export type Method = "fdtd" | "fdfd";
+export enum Method {
+  FDTD = "FDTD",
+  FDFD = "FDFD",
+}
 
 export const makeSimulationContext = () => {
   const [selectedMethod, setSelectedMethod] = createSignal<Method | null>(null);
 
+  const handleSetSelectedMethod = (method: Method) => {
+    const value = selectedMethod() === method ? null : method;
+
+    setSelectedMethod(value);
+  };
+
   return {
     selectedMethod,
-    setSelectedMethod,
+    handleSetSelectedMethod,
   };
 };
 

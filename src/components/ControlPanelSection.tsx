@@ -4,7 +4,8 @@
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createMemo, createSignal, For } from "solid-js";
-import { Entrypoint, Method, useBoardContext } from "../context/board";
+import { Entrypoint, useBoardContext } from "../context/board";
+import { Method, useSimulationContext } from "../context/simulation";
 import {
   add_simulation_entrypoint_with_wasm,
   set_grid_density_with_wasm,
@@ -45,6 +46,7 @@ export function ControlPanelSection() {
     addSimulationEntrypoint,
     removeSimulationEntrypoint,
   } = useBoardContext();
+  const { selectedMethod, handleSetSelectedMethod } = useSimulationContext();
 
   const handleSetGridDensity = async (value: number) => {
     const result = isTauri()
@@ -152,6 +154,29 @@ export function ControlPanelSection() {
               </button>
             )}
           </For>
+        </div>
+      </Card>
+
+      <Card
+        title="Method"
+        hint={selectedMethod() ?? "not set"}
+        class={board() ? "" : "board-empty"}
+      >
+        <div class="panel-content">
+          <div class="panel-options">
+            <For each={METHODS}>
+              {(method) => (
+                <button
+                  type="button"
+                  class="panel-button"
+                  aria-pressed={selectedMethod() === method}
+                  onClick={() => handleSetSelectedMethod(method)}
+                >
+                  {method}
+                </button>
+              )}
+            </For>
+          </div>
         </div>
       </Card>
 

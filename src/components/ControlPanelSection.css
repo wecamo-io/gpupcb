@@ -87,6 +87,7 @@
     grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
     gap: 0.5rem;
     padding-top: 0.5rem;
+    font-size: 2rem;
 }
 
 details.panel-card[open],
