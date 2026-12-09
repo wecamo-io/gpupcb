@@ -16,12 +16,15 @@ import {
 import "./ParametersSection.css";
 import Card from "./shared/Card";
 import InfoItem from "./shared/InfoItem";
+import "./shared/Table.css";
+
+type SParameter = [number, number];
 
 interface SParameters {
-  s11: [number, number];
-  s21: [number, number];
-  s12: [number, number];
-  s22: [number, number];
+  s11: SParameter;
+  s21: SParameter;
+  s12: SParameter;
+  s22: SParameter;
 }
 
 interface SimulationResults {
@@ -39,6 +42,15 @@ export function ParametersSection() {
     null,
   );
   const [error, setError] = createSignal<string | null>(null);
+
+  function formatComplex(value: SParameter | undefined): string {
+    if (!value) return "---";
+
+    const [real, imaginary] = value;
+    const sign = imaginary < 0 ? "-" : "+";
+
+    return `${real.toFixed(3)} ${sign} ${Math.abs(imaginary).toFixed(3)}i`;
+  }
 
   const getSimulationParameters = async (): Promise<SimulationResults> => {
     if (isTauri()) {
@@ -115,20 +127,62 @@ export function ParametersSection() {
   return (
     <section class="parameters">
       <Card title="Transmission Lines" hint="">
-        <InfoItem label="Wave Impedance" value=""></InfoItem>
-        <InfoItem label="Differential Impedance" value=""></InfoItem>
-        <InfoItem label="Effective Dielectric Constant" value=""></InfoItem>
+        <InfoItem
+          label="Wave Impedance"
+          value={parameters()?.waveImpedance.toString() ?? "---"}
+        ></InfoItem>
+        <InfoItem
+          label="Differential Impedance"
+          value={parameters()?.differentialImpedance.toString() ?? "---"}
+        ></InfoItem>
+        <InfoItem
+          label="Effective Dielectric Constant"
+          value={parameters()?.effectiveDielectricConstant.toString() ?? "---"}
+        ></InfoItem>
       </Card>
-      <Card title="Electromagnetic Compatibility" hint="">
-        <InfoItem label="Crosstalk" value=""></InfoItem>
+      <Card title="Electromagnetic Compatibility (EMC)" hint="">
+        <InfoItem
+          label="Crosstalk"
+          value={parameters()?.crosstalk.toString() ?? "---"}
+        ></InfoItem>
       </Card>
-      <Card title="High Speed Signal Integrity" hint="">
-        <InfoItem label="Skew" value=""></InfoItem>
-        <InfoItem label="Standing Wave Ratio" value=""></InfoItem>
-        <InfoItem label="S Parameters" value=""></InfoItem>
+      <Card title="High Speed Signal Integrity (SI)" hint="">
+        <InfoItem
+          label="Skew"
+          value={parameters()?.skew.toString() ?? "---"}
+        ></InfoItem>
+        <InfoItem
+          label="Standing Wave Ratio (SWR)"
+          value={parameters()?.standingWaveRatio.toString() ?? "---"}
+        ></InfoItem>
+        <InfoItem label="S Parameters" value="">
+          <div class="board-table-wrap">
+            <table class="board-table board-table-nested">
+              <thead>
+                <tr>
+                  <th>S11</th>
+                  <th>S21</th>
+                  <th>S12</th>
+                  <th>S22</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{formatComplex(parameters()?.sParameters.s11)}</td>
+                  <td>{formatComplex(parameters()?.sParameters.s21)}</td>
+                  <td>{formatComplex(parameters()?.sParameters.s12)}</td>
+                  <td>{formatComplex(parameters()?.sParameters.s22)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </InfoItem>
       </Card>
-      <Card title="Power Integrity" hint="">
-        <InfoItem label="Power-Supply Rejection Ratio" value=""></InfoItem>
+      <Card title="Power Integrity (PI)" hint="">
+        <InfoItem
+          label="Power-Supply Rejection Ratio (PSRR)"
+          value=""
+        ></InfoItem>
       </Card>
     </section>
   );
