@@ -4,6 +4,7 @@
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createSignal } from "solid-js";
+import { useBoardContext } from "../context/board";
 import { set_frequency_with_wasm } from "../wasm/gpupcb";
 import "./FDFDSection.css";
 import Card from "./shared/Card";
@@ -13,6 +14,7 @@ const MAX: number = 100;
 
 export function FDFDSection() {
   const [frequency, setFrequency] = createSignal<number>(0);
+  const { board } = useBoardContext();
 
   const forwardFrequency = async (input: HTMLInputElement) => {
     const value = Number(input.value);
@@ -32,7 +34,7 @@ export function FDFDSection() {
   };
 
   return (
-    <section class="fdfd-panel">
+    <section class={`fdfd-panel ${!!board() ? "" : "no-board"}`}>
       <Card title="Frequency" hint="">
         <div class="fdfd-value-setting">
           <input
@@ -43,6 +45,7 @@ export function FDFDSection() {
             onInput={(e) => setFrequency(Number(e.target.value))}
             onBlur={(e) => forwardFrequency(e.currentTarget)}
             value={frequency()}
+            disabled={!board()}
           />
           <div class="fdfd-range-values">
             <span>{MIN} Hz</span>
@@ -55,6 +58,7 @@ export function FDFDSection() {
             max={MAX}
             onInput={(e) => forwardFrequency(e.currentTarget)}
             value={frequency()}
+            disabled={!board()}
           />
         </div>
       </Card>

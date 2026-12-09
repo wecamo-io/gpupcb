@@ -5,6 +5,10 @@
 .fdfd-panel {
     padding: 2rem;
 }
+.fdfd-panel.no-board {
+    opacity: 50%;
+    pointer-events: none;
+}
 
 .fdfd-value-setting {
     align-items: center;
