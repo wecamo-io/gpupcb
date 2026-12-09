@@ -45,14 +45,20 @@ export function ParametersSection() {
   const [error, setError] = createSignal<string | null>(null);
   const { board } = useBoardContext();
 
-  function formatComplex(value: SParameter | undefined): string {
+  const formatValue = (value: number | undefined, unit?: string): string => {
+    if (value === undefined) return "---";
+
+    return unit ? `${value} ${unit}` : `${value}`;
+  };
+
+  const formatComplex = (value: SParameter | undefined): string => {
     if (!value) return "---";
 
     const [real, imaginary] = value;
     const sign = imaginary < 0 ? "-" : "+";
 
     return `${real.toFixed(3)} ${sign} ${Math.abs(imaginary).toFixed(3)}i`;
-  }
+  };
 
   const getSimulationParameters = async (): Promise<SimulationResults> => {
     if (isTauri()) {
@@ -139,31 +145,33 @@ export function ParametersSection() {
       <Card title="Transmission Lines" hint="">
         <InfoItem
           label="Wave Impedance"
-          value={parameters()?.waveImpedance.toString() ?? "---"}
+          value={formatValue(parameters()?.waveImpedance, "\u03A9")}
         ></InfoItem>
         <InfoItem
           label="Differential Impedance"
-          value={parameters()?.differentialImpedance.toString() ?? "---"}
+          value={formatValue(parameters()?.differentialImpedance, "\u03A9")}
         ></InfoItem>
         <InfoItem
           label="Effective Dielectric Constant"
-          value={parameters()?.effectiveDielectricConstant.toString() ?? "---"}
+          value={formatValue(parameters()?.effectiveDielectricConstant)}
         ></InfoItem>
       </Card>
+
       <Card title="Electromagnetic Compatibility (EMC)" hint="">
         <InfoItem
           label="Crosstalk"
-          value={parameters()?.crosstalk.toString() ?? "---"}
+          value={formatValue(parameters()?.crosstalk, "dB")}
         ></InfoItem>
       </Card>
+
       <Card title="High Speed Signal Integrity (SI)" hint="">
         <InfoItem
           label="Skew"
-          value={parameters()?.skew.toString() ?? "---"}
+          value={formatValue(parameters()?.skew, "ps")}
         ></InfoItem>
         <InfoItem
           label="Standing Wave Ratio (SWR)"
-          value={parameters()?.standingWaveRatio.toString() ?? "---"}
+          value={formatValue(parameters()?.standingWaveRatio)}
         ></InfoItem>
         <InfoItem label="S Parameters" value="">
           <div class="board-table-wrap">
@@ -188,10 +196,11 @@ export function ParametersSection() {
           </div>
         </InfoItem>
       </Card>
+
       <Card title="Power Integrity (PI)" hint="">
         <InfoItem
           label="Power-Supply Rejection Ratio (PSRR)"
-          value=""
+          value="---"
         ></InfoItem>
       </Card>
     </section>

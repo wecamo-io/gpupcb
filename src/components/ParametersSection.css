@@ -8,3 +8,11 @@
     gap: 1.5rem;
     padding: 2rem;
 }
+
+.parameters > .panel-card > .info-item {
+    text-align: left;
+}
+
+.parameters > .panel-card > .info-item > .info-value {
+    text-transform: none;
+}
