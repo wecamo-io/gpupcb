@@ -18,6 +18,8 @@ export function get_differential_impedance_with_wasm(): number;
 
 export function get_effective_dielectric_constant_with_wasm(): number;
 
+export function get_psrr_with_wasm(): number;
+
 export function get_s_parameters_with_wasm(): any;
 
 export function get_skew_with_wasm(): number;
