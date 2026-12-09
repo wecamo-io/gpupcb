@@ -5,6 +5,7 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createSignal } from "solid-js";
 import { useBoardContext } from "../context/board";
+import { Method, useSimulationContext } from "../context/simulation";
 import { set_timestep_with_wasm } from "../wasm/gpupcb";
 import "./FDTDSection.css";
 import Card from "./shared/Card";
@@ -15,6 +16,10 @@ const MAX: number = 100;
 export function FDTDSection() {
   const [timestep, setTimestep] = createSignal<number>(0);
   const { board } = useBoardContext();
+  const { selectedMethod } = useSimulationContext();
+
+  const isDisabled = (): boolean =>
+    !board() || selectedMethod() !== Method.FDTD;
 
   const forwardTimestep = async (input: HTMLInputElement) => {
     const value = Number(input.value);
@@ -34,7 +39,7 @@ export function FDTDSection() {
   };
 
   return (
-    <section class={`fdtd-panel ${!!board() ? "" : "no-board"}`}>
+    <section class={`fdtd-panel ${isDisabled() ? "no-board" : ""}`}>
       <Card title="Timestep" hint="">
         <div class="fdtd-value-setting">
           <input
@@ -45,7 +50,7 @@ export function FDTDSection() {
             onInput={(e) => setTimestep(Number(e.target.value))}
             onBlur={(e) => forwardTimestep(e.currentTarget)}
             value={timestep()}
-            disabled={!board()}
+            disabled={isDisabled()}
           />
           <div class="fdtd-range-values">
             <span>{MIN} &Delta;t</span>
@@ -58,7 +63,7 @@ export function FDTDSection() {
             max={MAX}
             onInput={(e) => forwardTimestep(e.currentTarget)}
             value={timestep()}
-            disabled={!board()}
+            disabled={isDisabled()}
           />
         </div>
       </Card>
