@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { createSignal } from "solid-js";
+import { createEffect, createSignal, on } from "solid-js";
+import { useBoardContext } from "../context/board";
 import {
   get_crosstalk_with_wasm,
   get_differential_impedance_with_wasm,
@@ -42,6 +43,7 @@ export function ParametersSection() {
     null,
   );
   const [error, setError] = createSignal<string | null>(null);
+  const { board } = useBoardContext();
 
   function formatComplex(value: SParameter | undefined): string {
     if (!value) return "---";
@@ -123,6 +125,14 @@ export function ParametersSection() {
       setError(String(err));
     }
   }
+
+  createEffect(
+    on(board, (value) => {
+      if (!value) return;
+
+      onSimulationFinished();
+    }),
+  );
 
   return (
     <section class="parameters">
