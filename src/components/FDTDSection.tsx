@@ -9,12 +9,14 @@ import { Method, useSimulationContext } from "../context/simulation";
 import { set_timestep_with_wasm } from "../wasm/gpupcb";
 import "./FDTDSection.css";
 import Card from "./shared/Card";
+import InfoItem from "./shared/InfoItem";
 
 const MIN: number = 1;
 const MAX: number = 100;
 
 export function FDTDSection() {
   const [timestep, setTimestep] = createSignal<number>(0);
+  const [isRunning, setIsRunning] = createSignal<boolean>(false);
   const { board } = useBoardContext();
   const { selectedMethod } = useSimulationContext();
 
@@ -40,32 +42,53 @@ export function FDTDSection() {
 
   return (
     <section class={`fdtd-panel ${isDisabled() ? "no-board" : ""}`}>
-      <Card title="Timestep" hint="">
-        <div class="fdtd-value-setting">
-          <input
-            type="number"
-            id="timestep-number"
-            min={MIN}
-            max={MAX}
-            onInput={(e) => setTimestep(Number(e.target.value))}
-            onBlur={(e) => forwardTimestep(e.currentTarget)}
-            value={timestep()}
-            disabled={isDisabled()}
-          />
-          <div class="fdtd-range-values">
-            <span>{MIN} &Delta;t</span>
-            <span>{MAX} &Delta;t</span>
-          </div>
-          <input
-            type="range"
-            id="timestep-range"
-            min={MIN}
-            max={MAX}
-            onInput={(e) => forwardTimestep(e.currentTarget)}
-            value={timestep()}
-            disabled={isDisabled()}
-          />
+      <Card
+        title="FDTD Simulation Runner"
+        hint={isRunning() ? "Simulation Running" : "Start Simulation"}
+      >
+        <div class="simulation-runner">
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(false)}
+            disabled={isDisabled() || !isRunning()}
+          >
+            X
+          </button>
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(true)}
+            disabled={isDisabled() || isRunning()}
+          >
+            ▶
+          </button>
         </div>
+        <InfoItem label="Timestep" value="">
+          <div class="fdtd-value-setting">
+            <input
+              type="number"
+              id="timestep-number"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => setTimestep(Number(e.target.value))}
+              onBlur={(e) => forwardTimestep(e.currentTarget)}
+              value={timestep()}
+              disabled={isDisabled()}
+            />
+            <div class="fdtd-range-values">
+              <span>{MIN} &Delta;t</span>
+              <span>{MAX} &Delta;t</span>
+            </div>
+            <input
+              type="range"
+              id="timestep-range"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => forwardTimestep(e.currentTarget)}
+              value={timestep()}
+              disabled={isDisabled()}
+            />
+          </div>
+        </InfoItem>
       </Card>
     </section>
   );
