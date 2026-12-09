@@ -2,8 +2,12 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
-#fdtd-panel {
+.fdtd-panel {
     padding: 2rem;
+}
+.fdtd-panel.no-board {
+    opacity: 50%;
+    pointer-events: none;
 }
 
 .fdtd-value-setting {
