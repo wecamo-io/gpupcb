@@ -45,6 +45,10 @@ export function FDTDSection() {
           onInput={handleSetTimeStep}
           value={timestep()}
         />
+        <div class="fdtd-range-values">
+          <span>{MIN} &Delta;t</span>
+          <span>{MAX} &Delta;t</span>
+        </div>
         <input
           type="range"
           id="timestep-range"
