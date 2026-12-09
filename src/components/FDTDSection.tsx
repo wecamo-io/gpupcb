@@ -8,33 +8,21 @@ import { set_timestep_with_wasm } from "../wasm/gpupcb";
 import "./FDTDSection.css";
 
 export function FDTDSection() {
-  const [state, setState] = createSignal<number>(0);
-  const [message, setMessage] = createSignal<string>("");
+  const [timestep, setTimestep] = createSignal<number>(0);
 
   const handleSetTimeStep = async () => {
-    if (isTauri()) {
-      const result = await invoke<number>("set_time_step", {
-        value: 1,
-      });
+    const result = isTauri()
+      ? await invoke<number>("set_time_step", {
+          value: 1,
+        })
+      : set_timestep_with_wasm(2);
 
-      setState(result);
-      setMessage("Communication via Tauri IPC works");
-    } else {
-      const result = set_timestep_with_wasm(2);
-
-      setState(result);
-      setMessage("Communication via WASM works");
-    }
+    setTimestep(result);
   };
 
   return (
     <section>
       <h2>FDTD</h2>
-      <button id="timestep-button" onClick={handleSetTimeStep}>
-        Click to test communication
-      </button>
-      <div>{state()}</div>
-      <div>{message()}</div>
     </section>
   );
 }
