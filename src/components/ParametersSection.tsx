@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { createSignal, Show } from "solid-js";
+import { createSignal } from "solid-js";
 import {
   get_crosstalk_with_wasm,
   get_differential_impedance_with_wasm,
@@ -14,6 +14,8 @@ import {
   get_wave_impedance_with_wasm,
 } from "../wasm/gpupcb";
 import "./ParametersSection.css";
+import Card from "./shared/Card";
+import InfoItem from "./shared/InfoItem";
 
 interface SParameters {
   s11: [number, number];
@@ -37,7 +39,6 @@ export function ParametersSection() {
     null,
   );
   const [error, setError] = createSignal<string | null>(null);
-  const [message, setMessage] = createSignal<string>("");
 
   const getSimulationParameters = async (): Promise<SimulationResults> => {
     if (isTauri()) {
@@ -58,8 +59,6 @@ export function ParametersSection() {
         invoke<number>("get_standing_wave_ratio"),
         invoke<SimulationResults["sParameters"]>("get_s_parameters"),
       ]);
-
-      setMessage("Communication via Tauri IPC works");
 
       return {
         waveImpedance,
@@ -89,8 +88,6 @@ export function ParametersSection() {
         get_s_parameters_with_wasm(),
       ]);
 
-      setMessage("Communication via WASM works");
-
       return {
         waveImpedance,
         differentialImpedance,
@@ -116,26 +113,23 @@ export function ParametersSection() {
   }
 
   return (
-    <section>
-      <h2>Parameters</h2>
-      <button id="parameters-button" onClick={onSimulationFinished}>
-        Click to test communication
-      </button>
-      <div>
-        <Show when={parameters()}>
-          <div>{parameters()?.waveImpedance}</div>
-          <div>{parameters()?.differentialImpedance}</div>
-          <div>{parameters()?.effectiveDielectricConstant}</div>
-          <div>{parameters()?.crosstalk}</div>
-          <div>{parameters()?.skew}</div>
-          <div>{parameters()?.standingWaveRatio}</div>
-          <div>{JSON.stringify(parameters()?.sParameters)}</div>
-        </Show>
-        <Show when={error()}>
-          <div>{error()}</div>
-        </Show>
-        <div>{message()}</div>
-      </div>
+    <section class="parameters">
+      <Card title="Transmission Lines" hint="">
+        <InfoItem label="Wave Impedance" value=""></InfoItem>
+        <InfoItem label="Differential Impedance" value=""></InfoItem>
+        <InfoItem label="Effective Dielectric Constant" value=""></InfoItem>
+      </Card>
+      <Card title="Electromagnetic Compatibility" hint="">
+        <InfoItem label="Crosstalk" value=""></InfoItem>
+      </Card>
+      <Card title="High Speed Signal Integrity" hint="">
+        <InfoItem label="Skew" value=""></InfoItem>
+        <InfoItem label="Standing Wave Ratio" value=""></InfoItem>
+        <InfoItem label="S Parameters" value=""></InfoItem>
+      </Card>
+      <Card title="Power Integrity" hint="">
+        <InfoItem label="Power-Supply Rejection Ratio" value=""></InfoItem>
+      </Card>
     </section>
   );
 }
