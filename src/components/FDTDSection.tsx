@@ -6,23 +6,36 @@ import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createSignal } from "solid-js";
 import { set_timestep_with_wasm } from "../wasm/gpupcb";
 import "./FDTDSection.css";
+import InfoItem from "./shared/InfoItem";
 
 export function FDTDSection() {
   const [timestep, setTimestep] = createSignal<number>(0);
 
-  const handleSetTimeStep = async () => {
+  const handleSetTimeStep = async (
+    e: InputEvent & {
+      currentTarget: HTMLInputElement;
+      target: HTMLInputElement;
+    },
+  ) => {
     const result = isTauri()
       ? await invoke<number>("set_time_step", {
-          value: 1,
+          value: Number(e.target.value),
         })
-      : set_timestep_with_wasm(2);
+      : set_timestep_with_wasm(Number(e.target.value));
 
     setTimestep(result);
   };
 
   return (
-    <section>
-      <h2>FDTD</h2>
-    </section>
+    <InfoItem label="Timestep" value={String(timestep())}>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        onInput={handleSetTimeStep}
+        value={timestep()}
+      />
+      <span>{timestep()}</span>
+    </InfoItem>
   );
 }
