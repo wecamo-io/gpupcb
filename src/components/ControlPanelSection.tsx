@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { createMemo, createSignal, For, JSXElement } from "solid-js";
+import { createMemo, createSignal, For } from "solid-js";
 import { Entrypoint, Method, useBoardContext } from "../context/board";
 import {
   add_simulation_entrypoint_with_wasm,
@@ -11,6 +11,7 @@ import {
   set_visualization_with_wasm,
 } from "../wasm/gpupcb";
 import "./ControlPanelSection.css";
+import Card from "./shared/Card";
 import Expandable from "./shared/Expandable";
 import InfoItem from "./shared/InfoItem";
 import ShowMore from "./shared/ShowMore";
@@ -30,23 +31,6 @@ const VISUALIZATION_LABELS: Record<Visualization, string> = {
 };
 const METHODS = Object.values(Method);
 const PAGE_SIZE = 128;
-
-function PanelCard(props: {
-  title: string;
-  hint: string;
-  children?: JSXElement;
-  class?: string;
-}) {
-  return (
-    <div class={`panel-card ${props.class}`}>
-      <div class="panel-summary">
-        <span class="panel-title">{props.title}</span>
-        <span class="panel-hint">{props.hint}</span>
-      </div>
-      {props.children}
-    </div>
-  );
-}
 
 export function ControlPanelSection() {
   const [density, setDensity] = createSignal<number>(0);
@@ -148,7 +132,7 @@ export function ControlPanelSection() {
 
   return (
     <section id="control-panel">
-      <PanelCard
+      <Card
         title="Grid Density"
         hint={densityHint()}
         class={board() ? "" : "board-empty"}
@@ -169,9 +153,9 @@ export function ControlPanelSection() {
             )}
           </For>
         </div>
-      </PanelCard>
+      </Card>
 
-      <PanelCard
+      <Card
         title="Visualization"
         hint={
           visualization() ? VISUALIZATION_LABELS[visualization()!] : "not set"
@@ -194,9 +178,9 @@ export function ControlPanelSection() {
             </For>
           </div>
         </div>
-      </PanelCard>
+      </Card>
 
-      <PanelCard
+      <Card
         title="Entrypoints"
         hint={entrypointsHint()}
         class={board() ? "" : "board-empty"}
@@ -314,7 +298,7 @@ export function ControlPanelSection() {
             />
           </div>
         </div>
-      </PanelCard>
+      </Card>
     </section>
   );
 }
