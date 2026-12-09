@@ -9,6 +9,10 @@
     padding: 2rem;
 }
 
+.parameters.no-board {
+    opacity: 50%;
+}
+
 .parameters > .panel-card > .info-item {
     text-align: left;
 }

@@ -149,8 +149,8 @@ export function ParametersSection() {
   );
 
   return (
-    <section class="parameters">
-      <Card title="Transmission Lines" hint="">
+    <section class={`parameters ${!!board() ? "" : "no-board"}`}>
+      <Card title="Transmission Lines" hint={!!board() ? "" : "No board set"}>
         <InfoItem
           label="Wave Impedance"
           value={formatValue(parameters()?.waveImpedance, "\u03A9")}
@@ -165,14 +165,20 @@ export function ParametersSection() {
         ></InfoItem>
       </Card>
 
-      <Card title="Electromagnetic Compatibility (EMC)" hint="">
+      <Card
+        title="Electromagnetic Compatibility (EMC)"
+        hint={!!board() ? "" : "No board set"}
+      >
         <InfoItem
           label="Crosstalk"
           value={formatValue(parameters()?.crosstalk, "dB")}
         ></InfoItem>
       </Card>
 
-      <Card title="High Speed Signal Integrity (SI)" hint="">
+      <Card
+        title="High Speed Signal Integrity (SI)"
+        hint={!!board() ? "" : "No board set"}
+      >
         <InfoItem
           label="Skew"
           value={formatValue(parameters()?.skew, "ps")}
@@ -205,7 +211,7 @@ export function ParametersSection() {
         </InfoItem>
       </Card>
 
-      <Card title="Power Integrity (PI)" hint="">
+      <Card title="Power Integrity (PI)" hint={!!board() ? "" : "No board set"}>
         <InfoItem
           label="Power-Supply Rejection Ratio (PSRR)"
           value={formatValue(parameters()?.powerSupplyRejectionRatio, "dB")}
