@@ -8,7 +8,7 @@
 
 .fdtd-value-setting {
     align-items: center;
-    padding: 1rem;
+    padding: 0 1rem 1rem;
 }
 
 input#timestep-number {
