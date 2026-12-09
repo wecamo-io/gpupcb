@@ -60,3 +60,10 @@ pub fn get_s_parameters_with_wasm() -> Result<JsValue, JsValue> {
 
     serde_wasm_bindgen::to_value(&parameters).map_err(|e| JsValue::from_str(&e.to_string()))
 }
+
+// POWER INTEGRITY PARAMS
+
+#[wasm_bindgen]
+pub fn get_psrr_with_wasm() -> Result<f64, JsValue> {
+    Ok(1.8)
+}

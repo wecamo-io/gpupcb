@@ -4,37 +4,92 @@
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createSignal } from "solid-js";
+import { useBoardContext } from "../context/board";
+import { Method, useSimulationContext } from "../context/simulation";
 import { set_timestep_with_wasm } from "../wasm/gpupcb";
 import "./FDTDSection.css";
+import Card from "./shared/Card";
+import InfoItem from "./shared/InfoItem";
+
+const MIN: number = 1;
+const MAX: number = 100;
 
 export function FDTDSection() {
-  const [state, setState] = createSignal<number>(0);
-  const [message, setMessage] = createSignal<string>("");
+  const [timestep, setTimestep] = createSignal<number>(0);
+  const [isRunning, setIsRunning] = createSignal<boolean>(false);
+  const { board } = useBoardContext();
+  const { selectedMethod } = useSimulationContext();
 
-  const handleSetTimeStep = async () => {
-    if (isTauri()) {
-      const result = await invoke<number>("set_time_step", {
-        value: 1,
-      });
+  const isDisabled = (): boolean =>
+    !board() || selectedMethod() !== Method.FDTD;
 
-      setState(result);
-      setMessage("Communication via Tauri IPC works");
-    } else {
-      const result = set_timestep_with_wasm(2);
+  const forwardTimestep = async (input: HTMLInputElement) => {
+    const value = Number(input.value);
+    // isNan check in case user types non-number value
+    const clamped = Number.isNaN(value)
+      ? MIN
+      : Math.min(MAX, Math.max(MIN, value));
+    setTimestep(clamped);
 
-      setState(result);
-      setMessage("Communication via WASM works");
-    }
+    input.value = String(clamped);
+
+    const result = isTauri()
+      ? await invoke<number>("set_time_step", { value: clamped })
+      : set_timestep_with_wasm(clamped);
+
+    setTimestep(result);
   };
 
   return (
-    <section>
-      <h2>FDTD</h2>
-      <button id="timestep-button" onClick={handleSetTimeStep}>
-        Click to test communication
-      </button>
-      <div>{state()}</div>
-      <div>{message()}</div>
+    <section class={`fdtd-panel ${isDisabled() ? "no-board" : ""}`}>
+      <Card
+        title="FDTD Simulation Runner"
+        hint={isRunning() ? "Simulation Running" : "Start Simulation"}
+      >
+        <div class="simulation-runner">
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(false)}
+            disabled={isDisabled() || !isRunning()}
+          >
+            X
+          </button>
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(true)}
+            disabled={isDisabled() || isRunning()}
+          >
+            ▶
+          </button>
+        </div>
+        <InfoItem label="Timestep" value="">
+          <div class="fdtd-value-setting">
+            <input
+              type="number"
+              id="timestep-number"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => setTimestep(Number(e.target.value))}
+              onBlur={(e) => forwardTimestep(e.currentTarget)}
+              value={timestep()}
+              disabled={isDisabled()}
+            />
+            <div class="fdtd-range-values">
+              <span>{MIN} &Delta;t</span>
+              <span>{MAX} &Delta;t</span>
+            </div>
+            <input
+              type="range"
+              id="timestep-range"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => forwardTimestep(e.currentTarget)}
+              value={timestep()}
+              disabled={isDisabled()}
+            />
+          </div>
+        </InfoItem>
+      </Card>
     </section>
   );
 }

@@ -4,9 +4,9 @@
 
 import { createMemo, For, Show } from "solid-js";
 import type { Board, Layer } from "../../../types";
-import Expandable from "../shared/Expandable";
-import InfoItem from "../shared/InfoItem";
-import "../shared/Table.css";
+import Expandable from "../../shared/Expandable";
+import InfoItem from "../../shared/InfoItem";
+import "../../shared/Table.css";
 import "./Stackup.css";
 
 export default function StackupSection(props: { board: Board }) {

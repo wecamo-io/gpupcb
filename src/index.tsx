@@ -7,6 +7,7 @@ import { render } from "solid-js/web";
 import App from "./App";
 import { BoardContextProvider } from "./context/board";
 import { DragContextProvider } from "./context/drag";
+import { SimulationContextProvider } from "./context/simulation";
 import { TabContextProvider } from "./context/tab";
 
 render(
@@ -14,7 +15,9 @@ render(
     <BoardContextProvider>
       <TabContextProvider>
         <DragContextProvider>
-          <App />
+          <SimulationContextProvider>
+            <App />
+          </SimulationContextProvider>
         </DragContextProvider>
       </TabContextProvider>
     </BoardContextProvider>

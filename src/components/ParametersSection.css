@@ -2,10 +2,21 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
-#parameters-button {
-    border: none;
-    background: none;
-    color: var(--primary-text-color);
-    border: 1px solid var(--primary-border-color);
-    padding: 0.5rem;
+.parameters {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.parameters.no-board {
+    opacity: 50%;
+}
+
+.parameters > .panel-card > .info-item {
+    text-align: left;
+}
+
+.parameters > .panel-card > .info-item > .info-value {
+    text-transform: none;
 }
