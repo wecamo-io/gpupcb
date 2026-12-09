@@ -9,6 +9,7 @@ import {
   get_crosstalk_with_wasm,
   get_differential_impedance_with_wasm,
   get_effective_dielectric_constant_with_wasm,
+  get_psrr_with_wasm,
   get_s_parameters_with_wasm,
   get_skew_with_wasm,
   get_standing_wave_ratio_with_wasm,
@@ -36,13 +37,14 @@ interface SimulationResults {
   skew: number;
   standingWaveRatio: number;
   sParameters: SParameters;
+  powerSupplyRejectionRatio: number;
 }
 
 export function ParametersSection() {
   const [parameters, setParameters] = createSignal<SimulationResults | null>(
     null,
   );
-  const [error, setError] = createSignal<string | null>(null);
+  const [_error, setError] = createSignal<string | null>(null);
   const { board } = useBoardContext();
 
   const formatValue = (value: number | undefined, unit?: string): string => {
@@ -70,6 +72,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       ] = await Promise.all([
         invoke<number>("get_wave_impedance"),
         invoke<number>("get_differential_impedance"),
@@ -78,6 +81,7 @@ export function ParametersSection() {
         invoke<number>("get_skew"),
         invoke<number>("get_standing_wave_ratio"),
         invoke<SimulationResults["sParameters"]>("get_s_parameters"),
+        invoke<number>("get_psrr"),
       ]);
 
       return {
@@ -88,6 +92,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       };
     } else {
       const [
@@ -98,6 +103,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       ] = await Promise.all([
         get_wave_impedance_with_wasm(),
         get_differential_impedance_with_wasm(),
@@ -106,6 +112,7 @@ export function ParametersSection() {
         get_skew_with_wasm(),
         get_standing_wave_ratio_with_wasm(),
         get_s_parameters_with_wasm(),
+        get_psrr_with_wasm(),
       ]);
 
       return {
@@ -116,6 +123,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       };
     }
   };
@@ -200,7 +208,7 @@ export function ParametersSection() {
       <Card title="Power Integrity (PI)" hint="">
         <InfoItem
           label="Power-Supply Rejection Ratio (PSRR)"
-          value="---"
+          value={formatValue(parameters()?.powerSupplyRejectionRatio, "dB")}
         ></InfoItem>
       </Card>
     </section>
