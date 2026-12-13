@@ -5,10 +5,15 @@
 import { For, Show } from "solid-js";
 import bothSidebars from "../assets/both.svg";
 import leftSidebar from "../assets/left.svg";
+import noneSidebar from "../assets/none.svg";
 import rightSidebar from "../assets/right.svg";
 import { useDragContext } from "../context/drag";
 import { Sections, useTabContext } from "../context/tab";
 import "./Tabs.css";
+
+function Image(props: { src: string }) {
+  return <img src={props.src} alt="Sidebar affiliation" />;
+}
 
 export default function Tabs() {
   const { leftActiveTabs, rightActiveTabs, addLeftActiveTab } = useTabContext();
@@ -30,9 +35,9 @@ export default function Tabs() {
                 leftActiveTabs().includes(name) ||
                 rightActiveTabs().includes(name)
               }
-              fallback={<div style={{ width: "16px", height: "16px" }} />}
+              fallback={<Image src={noneSidebar} />}
             >
-              <img
+              <Image
                 src={
                   leftActiveTabs().includes(name) &&
                   rightActiveTabs().includes(name)
@@ -41,7 +46,6 @@ export default function Tabs() {
                       ? leftSidebar
                       : rightSidebar
                 }
-                alt="Sidebar status"
               />
             </Show>
             <span>{name}</span>
