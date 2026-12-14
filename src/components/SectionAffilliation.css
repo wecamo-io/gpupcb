@@ -38,6 +38,10 @@
 .affilliation:hover {
     background-color: var(--color);
 }
+.affilliation:focus-visible {
+    outline: 3px solid var(--logo-color);
+    z-index: 999;
+}
 
 .affilliation.left {
     border-right: 1px solid var(--primary-border-color);

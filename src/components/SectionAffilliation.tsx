@@ -18,6 +18,7 @@ export default function SectionAffilliation(props: {
     >
       <button
         class="affilliation left"
+        aria-label={`Add ${props.name} to the left sidebar`}
         onClick={(e) => {
           e.stopPropagation();
           addLeftActiveTab(props.name);
@@ -25,6 +26,7 @@ export default function SectionAffilliation(props: {
       ></button>
       <button
         class="affilliation right"
+        aria-label={`Add ${props.name} to the right sidebar`}
         onClick={(e) => {
           e.stopPropagation();
           addRightActiveTab(props.name);
