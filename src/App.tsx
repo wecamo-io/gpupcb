@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { isTauri } from "@tauri-apps/api/core";
-import { createEffect, createSignal, For, Show } from "solid-js";
+import { createEffect, For, Show } from "solid-js";
 import "./App.css";
 import logo from "./assets/logo.svg";
 import ErrorDisplay from "./components/ErrorDisplay";
@@ -11,10 +11,19 @@ import RendererCanvas from "./components/RendererCanvas";
 import Sidebar from "./components/Sidebar";
 import Tab from "./components/Tab";
 import { useDragContext } from "./context/drag";
+import { useSidebarContext } from "./context/sidebar";
 import { TabName, useTabContext } from "./context/tab";
 
 function App() {
   const { leftActiveTabs, rightActiveTabs } = useTabContext();
+  const {
+    isLeftSidebarOpen,
+    isRightSidebarOpen,
+    setIsLeftSidebarOpen,
+    setIsRightSidebarOpen,
+    toggleLeftSidebar,
+    toggleRightSidebar,
+  } = useSidebarContext();
   const {
     isDragging,
     previousSidebarStates,
@@ -22,17 +31,6 @@ function App() {
     isDraggingOverOtherSidebar,
     setIsDraggingOverOtherSidebar,
   } = useDragContext();
-  const [isLeftSidebarOpen, setIsLeftSidebarOpen] = createSignal<boolean>(true);
-  const [isRightSidebarOpen, setIsRightSidebarOpen] =
-    createSignal<boolean>(false);
-
-  const toggleLeftSidebar = () => {
-    setIsLeftSidebarOpen((prev) => !prev);
-  };
-
-  const toggleRightSidebar = () => {
-    setIsRightSidebarOpen((prev) => !prev);
-  };
 
   createEffect(() => {
     if (isDragging()) {
