@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
+import { useSidebarContext } from "../context/sidebar";
 import { TabName, useTabContext } from "../context/tab";
 import "./SectionAffilliation.css";
 import { Affilliation } from "./Tab";
@@ -11,6 +12,7 @@ export default function SectionAffilliation(props: {
   affilliation: Affilliation;
 }) {
   const { addLeftActiveTab, addRightActiveTab } = useTabContext();
+  const { setIsLeftSidebarOpen, setIsRightSidebarOpen } = useSidebarContext();
 
   return (
     <div
@@ -22,6 +24,7 @@ export default function SectionAffilliation(props: {
         onClick={(e) => {
           e.stopPropagation();
           addLeftActiveTab(props.name);
+          setIsLeftSidebarOpen(true);
         }}
       ></button>
       <button
@@ -30,6 +33,7 @@ export default function SectionAffilliation(props: {
         onClick={(e) => {
           e.stopPropagation();
           addRightActiveTab(props.name);
+          setIsRightSidebarOpen(true);
         }}
       ></button>
     </div>
