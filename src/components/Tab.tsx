@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { useDragContext } from "../context/drag";
+import { useSidebarContext } from "../context/sidebar";
 import { TabName, useTabContext } from "../context/tab";
 import SectionAffilliation from "./SectionAffilliation";
 import "./Tab.css";
@@ -12,6 +13,7 @@ export type Affilliation = "left" | "right" | "both" | null;
 export default function Tab(props: { name: TabName }) {
   const { leftActiveTabs, rightActiveTabs, addLeftActiveTab } = useTabContext();
   const { handleDragStart, handleDragEnd } = useDragContext();
+  const { setIsLeftSidebarOpen } = useSidebarContext();
 
   const getAffilliation = (): Affilliation => {
     switch (true) {
@@ -33,7 +35,10 @@ export default function Tab(props: { name: TabName }) {
   return (
     <button
       class="tab"
-      onClick={() => addLeftActiveTab(props.name)}
+      onClick={() => {
+        addLeftActiveTab(props.name);
+        setIsLeftSidebarOpen(true);
+      }}
       draggable={true}
       onDragStart={(e) => handleDragStart(e, props.name, "tabs")}
       onDragEnd={handleDragEnd}
