@@ -5,6 +5,8 @@
 import { createContext, createSignal, ParentProps, useContext } from "solid-js";
 import { TabName } from "./tab";
 
+type DragSource = "tabs" | "sidebar";
+
 export const makeDragContext = () => {
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
   const [previousSidebarStates, setPreviousSidebarStates] = createSignal<{
@@ -27,11 +29,7 @@ export const makeDragContext = () => {
     setIsDraggingOverOtherSidebar(value);
   };
 
-  const handleDragStart = (
-    e: DragEvent,
-    name: TabName,
-    source: "tabs" | "sidebar",
-  ) => {
+  const handleDragStart = (e: DragEvent, name: TabName, source: DragSource) => {
     e.dataTransfer?.setData(
       "text/plain",
       JSON.stringify({
