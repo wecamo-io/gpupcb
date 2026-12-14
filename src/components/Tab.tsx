@@ -17,37 +17,37 @@ function Image(props: { src: string }) {
 }
 
 export default function Tab(props: { name: TabName }) {
-  const { name } = props;
-
   const { leftActiveTabs, rightActiveTabs, addLeftActiveTab } = useTabContext();
   const { handleDragStart, handleDragEnd } = useDragContext();
 
   return (
     <button
       class="tab"
-      onClick={() => addLeftActiveTab(name)}
+      onClick={() => addLeftActiveTab(props.name)}
       draggable={true}
-      onDragStart={(e) => handleDragStart(e, name, "tabs")}
+      onDragStart={(e) => handleDragStart(e, props.name, "tabs")}
       onDragEnd={handleDragEnd}
     >
       <Show
         when={
-          leftActiveTabs().includes(name) || rightActiveTabs().includes(name)
+          leftActiveTabs().includes(props.name) ||
+          rightActiveTabs().includes(props.name)
         }
         fallback={<Image src={noneSidebar} />}
       >
         <Image
           src={
-            leftActiveTabs().includes(name) && rightActiveTabs().includes(name)
+            leftActiveTabs().includes(props.name) &&
+            rightActiveTabs().includes(props.name)
               ? bothSidebars
-              : leftActiveTabs().includes(name)
+              : leftActiveTabs().includes(props.name)
                 ? leftSidebar
                 : rightSidebar
           }
         />
       </Show>
-      <span>{name}</span>
-      <SectionAffilliation affilliation={null} />
+      <span>{props.name}</span>
+      <SectionAffilliation name={props.name} affilliation={null} />
     </button>
   );
 }
