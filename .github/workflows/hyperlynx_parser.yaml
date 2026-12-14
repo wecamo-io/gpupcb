@@ -28,23 +28,23 @@ jobs:
         path: |
           ~/.cargo/registry
           ~/.cargo/git
-          crates/hyperlynx-parser/target
-        key: ${{ runner.os }}-cargo-${{ hashFiles('crates/hyperlynx-parser/Cargo.lock') }}
+          crates/hyperlynx/target
+        key: ${{ runner.os }}-cargo-${{ hashFiles('crates/hyperlynx/Cargo.lock') }}
         restore-keys: |
           ${{ runner.os }}-cargo-
 
     - name: Check formatting
-      working-directory: crates/hyperlynx-parser
+      working-directory: crates/hyperlynx
       run: cargo fmt --all -- --check
 
     - name: Run Clippy
-      working-directory: crates/hyperlynx-parser
+      working-directory: crates/hyperlynx
       run: cargo clippy --all-targets --all-features -- -D warnings
 
     - name: Build
-      working-directory: crates/hyperlynx-parser
+      working-directory: crates/hyperlynx
       run: cargo build --verbose
 
     - name: Run tests
-      working-directory: crates/hyperlynx-parser
+      working-directory: crates/hyperlynx
       run: cargo test --verbose
