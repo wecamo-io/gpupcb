@@ -19,7 +19,7 @@ It describes the physical and electrical structure of a PCB, including:
 - Tracks, arcs, vias and copper polygons
 - Unrouted connections
 
-This document describes the elements represented by GPUPCB's hyperlynx-parser crate.
+This document describes the elements represented by GPUPCB's hyperlynx crate.
 
 ## 2. File structure
 

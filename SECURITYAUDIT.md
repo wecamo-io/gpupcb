@@ -13,7 +13,7 @@ The audit focuses primarily on identifying areas that might require improvement 
 
 The following areas are included in the scope of the audit:
 
-- **Dependency security:** Identify known vulnerabilities in dependencies used by the hyperlynx-parser library crate and the Tauri application. This includes both Rust dependencies managed through Cargo and TypeScript dependencies managed through pnpm.
+- **Dependency security:** Identify known vulnerabilities in dependencies used by the hyperlynx (previously hyperlynx-parser) library crate and the Tauri application. This includes both Rust dependencies managed through Cargo and TypeScript dependencies managed through pnpm.
 - **Repository security practices:** Evaluate the repository's security practices, identifying potential weaknesses in areas such as dependency management, code review, security policies, and CI/CD configuration.
 - **File selection restrictions (Tauri application):** Verify that users can select only HyperLynx files through the GUI file selection dialogs. The application should restrict file selection to supported HyperLynx file types (.hyp, .HYP) rather than allowing arbitrary files, particularly sensitive system files, to be selected for parsing.
 
