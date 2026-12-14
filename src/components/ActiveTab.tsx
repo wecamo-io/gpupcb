@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { useDragContext } from "../context/drag";
-import { Sections } from "../context/tab";
+import { TabName } from "../context/tab";
 import "./ActiveTab.css";
 
 export default function ActiveTab(props: {
-  tabName: Sections;
+  tabName: TabName;
   isSelected: boolean;
-  tabs: Sections[];
-  selectTab: (name: Sections) => void;
-  closeTab: (name: Sections) => void;
+  tabs: TabName[];
+  selectTab: (name: TabName) => void;
+  closeTab: (name: TabName) => void;
 }) {
   const { handleDragStart, handleDragEnd } = useDragContext();
 

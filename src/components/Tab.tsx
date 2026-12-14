@@ -8,14 +8,14 @@ import leftSidebar from "../assets/left.svg";
 import noneSidebar from "../assets/none.svg";
 import rightSidebar from "../assets/right.svg";
 import { useDragContext } from "../context/drag";
-import { Sections, useTabContext } from "../context/tab";
+import { TabName, useTabContext } from "../context/tab";
 import "./Tab.css";
 
 function Image(props: { src: string }) {
   return <img src={props.src} alt="Sidebar affiliation" />;
 }
 
-export default function Tab(props: { name: Sections }) {
+export default function Tab(props: { name: TabName }) {
   const { name } = props;
 
   const { leftActiveTabs, rightActiveTabs, addLeftActiveTab } = useTabContext();

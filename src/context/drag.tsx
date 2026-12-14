@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { createContext, createSignal, ParentProps, useContext } from "solid-js";
-import { Sections } from "./tab";
+import { TabName } from "./tab";
 
 export const makeDragContext = () => {
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
@@ -29,7 +29,7 @@ export const makeDragContext = () => {
 
   const handleDragStart = (
     e: DragEvent,
-    name: Sections,
+    name: TabName,
     source: "tabs" | "sidebar",
   ) => {
     e.dataTransfer?.setData(

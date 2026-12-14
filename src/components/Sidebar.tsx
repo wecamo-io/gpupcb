@@ -12,7 +12,7 @@ import {
   onMount,
 } from "solid-js";
 import { useDragContext } from "../context/drag";
-import { Sections, useTabContext } from "../context/tab";
+import { TabName, useTabContext } from "../context/tab";
 import ActiveTab from "./ActiveTab";
 import { ControlPanelSection } from "./ControlPanelSection";
 import { FDFDSection } from "./FDFDSection";
@@ -23,16 +23,16 @@ import "./Sidebar.css";
 
 export default function Sidebar(props: {
   isOpen: boolean;
-  tabs: Sections[];
+  tabs: TabName[];
   toggleSidebar: () => void;
   isRight?: boolean;
 }) {
-  const TABS: { name: Sections; content: JSXElement }[] = [
-    { name: Sections.LoadFile, content: <LoadFileSection /> },
-    { name: Sections.ControlPanel, content: <ControlPanelSection /> },
-    { name: Sections.FDTD, content: <FDTDSection /> },
-    { name: Sections.FDFD, content: <FDFDSection /> },
-    { name: Sections.Parameters, content: <ParametersSection /> },
+  const TABS: { name: TabName; content: JSXElement }[] = [
+    { name: TabName.LoadFile, content: <LoadFileSection /> },
+    { name: TabName.ControlPanel, content: <ControlPanelSection /> },
+    { name: TabName.FDTD, content: <FDTDSection /> },
+    { name: TabName.FDFD, content: <FDFDSection /> },
+    { name: TabName.Parameters, content: <ParametersSection /> },
   ];
 
   const {
@@ -44,7 +44,7 @@ export default function Sidebar(props: {
   } = useTabContext();
   const { handleDragOverOtherSidebar } = useDragContext();
 
-  const [selectedTab, setSelectedTab] = createSignal<Sections | null>(
+  const [selectedTab, setSelectedTab] = createSignal<TabName | null>(
     leftActiveTabs()[0] ? leftActiveTabs()[0] : null,
   );
   const [sidebarWidth, setSidebarWidth] = createSignal<number>(256);
@@ -66,11 +66,11 @@ export default function Sidebar(props: {
 
   const calculatedWidth = () => Math.min(sidebarWidth(), windowWidth() / 2);
 
-  const selectTab = (name: Sections) => {
+  const selectTab = (name: TabName) => {
     setSelectedTab(name);
   };
 
-  const closeTab = (name: Sections) => {
+  const closeTab = (name: TabName) => {
     props.isRight ? removeRightActiveTab(name) : removeLeftActiveTab(name);
   };
   selectTab;
@@ -101,7 +101,7 @@ export default function Sidebar(props: {
     setIsResizing(false);
   };
 
-  const dragTab = (name: Sections, source: string) => {
+  const dragTab = (name: TabName, source: string) => {
     if (source === "tabs") {
       if (props.isRight) {
         addRightActiveTab(name);
@@ -153,7 +153,7 @@ export default function Sidebar(props: {
     e.preventDefault();
     e.currentTarget.classList.remove("drag-over");
 
-    const data = e.dataTransfer?.getData("text/plain") as Sections;
+    const data = e.dataTransfer?.getData("text/plain") as TabName;
 
     if (data) {
       const { name, source } = JSON.parse(data);

@@ -11,7 +11,7 @@ import RendererCanvas from "./components/RendererCanvas";
 import Sidebar from "./components/Sidebar";
 import Tab from "./components/Tab";
 import { useDragContext } from "./context/drag";
-import { Sections, useTabContext } from "./context/tab";
+import { TabName, useTabContext } from "./context/tab";
 
 function App() {
   const { leftActiveTabs, rightActiveTabs } = useTabContext();
@@ -75,7 +75,7 @@ function App() {
           <img src={logo} alt="GPUPCB" />
         </h1>
         <div class="tabs">
-          <For each={Object.values(Sections)}>
+          <For each={Object.values(TabName)}>
             {(name) => <Tab name={name} />}
           </For>
         </div>

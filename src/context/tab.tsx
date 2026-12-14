@@ -4,7 +4,7 @@
 
 import { createContext, createSignal, ParentProps, useContext } from "solid-js";
 
-export enum Sections {
+export enum TabName {
   LoadFile = "Load File",
   ControlPanel = "Control Panel",
   FDTD = "FDTD",
@@ -13,29 +13,29 @@ export enum Sections {
 }
 
 export const makeTabContext = () => {
-  const [leftActiveTabs, setLeftActiveTabs] = createSignal<Sections[]>([
-    Sections.LoadFile,
+  const [leftActiveTabs, setLeftActiveTabs] = createSignal<TabName[]>([
+    TabName.LoadFile,
   ]);
 
-  const [rightActiveTabs, setRightActiveTabs] = createSignal<Sections[]>([]);
+  const [rightActiveTabs, setRightActiveTabs] = createSignal<TabName[]>([]);
 
-  const addLeftActiveTab = (name: Sections) => {
+  const addLeftActiveTab = (name: TabName) => {
     if (!leftActiveTabs().includes(name)) {
       setLeftActiveTabs((prev) => [...prev, name]);
     }
   };
 
-  const removeLeftActiveTab = (name: Sections) => {
+  const removeLeftActiveTab = (name: TabName) => {
     setLeftActiveTabs((prev) => prev.filter((tab) => tab !== name));
   };
 
-  const addRightActiveTab = (name: Sections) => {
+  const addRightActiveTab = (name: TabName) => {
     if (!rightActiveTabs().includes(name)) {
       setRightActiveTabs((prev) => [...prev, name]);
     }
   };
 
-  const removeRightActiveTab = (name: Sections) => {
+  const removeRightActiveTab = (name: TabName) => {
     setRightActiveTabs((prev) => prev.filter((tab) => tab !== name));
   };
 
