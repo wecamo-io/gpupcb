@@ -3,8 +3,12 @@
 /* SPDX-License-Identifier: GPL 3.0 */
 
 :root {
-    --color: #bbb;
+    --color: #aaa;
     --color-hover: #ccc;
+}
+
+.affilliations {
+    display: flex;
 }
 
 .affilliations.left > .left {
@@ -29,7 +33,7 @@
     background: none;
     padding: 0.45rem 0.2125rem;
     border-radius: 0.125rem;
-    border: 2px solid var(--color-hover);
+    border: 1.5px solid var(--color-hover);
 }
 .affilliation:hover {
     background-color: var(--color);

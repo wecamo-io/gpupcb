@@ -4,8 +4,7 @@
 
 import { TabName, useTabContext } from "../context/tab";
 import "./SectionAffilliation.css";
-
-type Affilliation = "left" | "right" | "both" | null;
+import { Affilliation } from "./Tab";
 
 export default function SectionAffilliation(props: {
   name: TabName;
