@@ -9,6 +9,7 @@ edition = "2024"
 repository = "https://github.com/wecamo-io/gpupcb/tree/main/crates/hyperlynx"
 license = "GPL-3.0-only"
 description = "Crate for parsing HyperLynx files"
+readme="README.txt"
 
 [dependencies]
 winnow = "1.0.5"
