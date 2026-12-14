@@ -6,15 +6,63 @@ import {
   createContext,
   createEffect,
   createSignal,
+  on,
   ParentProps,
   useContext,
 } from "solid-js";
 import { HyperlynxParseError } from "../components/ErrorDisplay";
-import { Board } from "../types";
+import { Board, Pin } from "../types";
+import { Method } from "./simulation";
+
+type Entrypoints = Record<Method, Entrypoint[]>;
+
+export interface Entrypoint {
+  net: string;
+  pin: Pin;
+}
+
+const noEntrypoints = (): Entrypoints => ({
+  [Method.FDTD]: [],
+  [Method.FDFD]: [],
+});
 
 export const makeBoardContext = () => {
   const [board, setBoard] = createSignal<Board | null>(null);
   const [error, setError] = createSignal<HyperlynxParseError | null>(null);
+  const [entrypoints, setEntrypoints] =
+    createSignal<Entrypoints>(noEntrypoints());
+
+  // object returned from Rust backend is not same object here anymore
+  // so it requires this weird looking check
+  const isSamePin = (a: Pin, b: Pin) =>
+    a.componentReference === b.componentReference &&
+    a.padstackId === b.padstackId &&
+    a.x === b.x &&
+    a.y === b.y;
+
+  const isEntrypoint = (method: Method, pin: Pin) =>
+    entrypoints()[method].some((entrypoint) => isSamePin(entrypoint.pin, pin));
+
+  const addSimulationEntrypoint = (method: Method, entrypoint: Entrypoint) => {
+    if (isEntrypoint(method, entrypoint.pin)) return;
+
+    setEntrypoints((prev) => ({
+      ...prev,
+      [method]: [...prev[method], entrypoint],
+    }));
+  };
+
+  const removeSimulationEntrypoint = (
+    method: Method,
+    entrypoint: Entrypoint,
+  ) => {
+    setEntrypoints((prev) => ({
+      ...prev,
+      [method]: prev[method].filter((e) => !isSamePin(e.pin, entrypoint.pin)),
+    }));
+  };
+
+  createEffect(on(board, () => setEntrypoints(noEntrypoints())));
 
   const [fileName, setFileName] = createSignal<string | null>(null);
   const [warnings, setWarnings] = createSignal<string[]>([]);
@@ -49,6 +97,10 @@ export const makeBoardContext = () => {
     setBoard,
     error,
     setError,
+    entrypoints,
+    isEntrypoint,
+    addSimulationEntrypoint,
+    removeSimulationEntrypoint,
   };
 };
 

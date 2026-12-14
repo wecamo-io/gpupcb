@@ -2,11 +2,13 @@
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
 export const __wbg_canvasrenderer_free: (a: number, b: number) => void;
+export const add_simulation_entrypoint_with_wasm: (a: number, b: any, c: any) => void;
 export const canvasrenderer_draw: (a: number, b: number, c: number, d: number) => void;
 export const create_renderer_with_wasm: (a: any, b: number, c: number) => any;
 export const get_crosstalk_with_wasm: (a: number) => void;
 export const get_differential_impedance_with_wasm: (a: number) => void;
 export const get_effective_dielectric_constant_with_wasm: (a: number) => void;
+export const get_psrr_with_wasm: (a: number) => void;
 export const get_s_parameters_with_wasm: (a: number) => void;
 export const get_skew_with_wasm: (a: number) => void;
 export const get_standing_wave_ratio_with_wasm: (a: number) => void;
@@ -15,11 +17,12 @@ export const load_hyperlynx_with_wasm: (a: number, b: number, c: number, d: numb
 export const set_frequency_with_wasm: (a: number) => number;
 export const set_grid_density_with_wasm: (a: number) => number;
 export const set_timestep_with_wasm: (a: number) => number;
-export const __wasm_bindgen_func_elem_6120: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_6143: (a: number, b: number, c: any, d: any) => void;
-export const __wasm_bindgen_func_elem_885: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_885_16: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_885_17: (a: number, b: number, c: number, d: any) => void;
+export const set_visualization_with_wasm: (a: number, b: any) => void;
+export const __wasm_bindgen_func_elem_6170: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_6193: (a: number, b: number, c: any, d: any) => void;
+export const __wasm_bindgen_func_elem_935: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_935_19: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_935_20: (a: number, b: number, c: number, d: any) => void;
 export const __wbindgen_export: (a: number, b: number) => number;
 export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
 export const __wbindgen_export3: (a: number, b: number, c: number) => void;

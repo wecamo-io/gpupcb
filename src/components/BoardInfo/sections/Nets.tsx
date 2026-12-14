@@ -4,13 +4,13 @@
 
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { Board, Net } from "../../../types";
-import Expandable from "../shared/Expandable";
-import ExpandableRow from "../shared/ExpandableRow";
-import { createExpansion } from "../shared/expansion";
-import InfoItem from "../shared/InfoItem";
-import { createPagination } from "../shared/pagination";
-import ShowMore from "../shared/ShowMore";
-import "../shared/Table.css";
+import Expandable from "../../shared/Expandable";
+import ExpandableRow from "../../shared/ExpandableRow";
+import { createExpansion } from "../../shared/expansion";
+import InfoItem from "../../shared/InfoItem";
+import { createPagination } from "../../shared/pagination";
+import ShowMore from "../../shared/ShowMore";
+import "../../shared/Table.css";
 import "./Nets.css";
 
 function Table(props: {

@@ -3,23 +3,30 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { createSignal, Show } from "solid-js";
+import { createEffect, createSignal, on } from "solid-js";
+import { useBoardContext } from "../context/board";
 import {
   get_crosstalk_with_wasm,
   get_differential_impedance_with_wasm,
   get_effective_dielectric_constant_with_wasm,
+  get_psrr_with_wasm,
   get_s_parameters_with_wasm,
   get_skew_with_wasm,
   get_standing_wave_ratio_with_wasm,
   get_wave_impedance_with_wasm,
 } from "../wasm/gpupcb";
 import "./ParametersSection.css";
+import Card from "./shared/Card";
+import InfoItem from "./shared/InfoItem";
+import "./shared/Table.css";
+
+type SParameter = [number, number];
 
 interface SParameters {
-  s11: [number, number];
-  s21: [number, number];
-  s12: [number, number];
-  s22: [number, number];
+  s11: SParameter;
+  s21: SParameter;
+  s12: SParameter;
+  s22: SParameter;
 }
 
 interface SimulationResults {
@@ -30,14 +37,30 @@ interface SimulationResults {
   skew: number;
   standingWaveRatio: number;
   sParameters: SParameters;
+  powerSupplyRejectionRatio: number;
 }
 
 export function ParametersSection() {
   const [parameters, setParameters] = createSignal<SimulationResults | null>(
     null,
   );
-  const [error, setError] = createSignal<string | null>(null);
-  const [message, setMessage] = createSignal<string>("");
+  const [_error, setError] = createSignal<string | null>(null);
+  const { board } = useBoardContext();
+
+  const formatValue = (value: number | undefined, unit?: string): string => {
+    if (value === undefined) return "---";
+
+    return unit ? `${value} ${unit}` : `${value}`;
+  };
+
+  const formatComplex = (value: SParameter | undefined): string => {
+    if (!value) return "---";
+
+    const [real, imaginary] = value;
+    const sign = imaginary < 0 ? "-" : "+";
+
+    return `${real.toFixed(3)} ${sign} ${Math.abs(imaginary).toFixed(3)}i`;
+  };
 
   const getSimulationParameters = async (): Promise<SimulationResults> => {
     if (isTauri()) {
@@ -49,6 +72,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       ] = await Promise.all([
         invoke<number>("get_wave_impedance"),
         invoke<number>("get_differential_impedance"),
@@ -57,9 +81,8 @@ export function ParametersSection() {
         invoke<number>("get_skew"),
         invoke<number>("get_standing_wave_ratio"),
         invoke<SimulationResults["sParameters"]>("get_s_parameters"),
+        invoke<number>("get_psrr"),
       ]);
-
-      setMessage("Communication via Tauri IPC works");
 
       return {
         waveImpedance,
@@ -69,6 +92,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       };
     } else {
       const [
@@ -79,6 +103,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       ] = await Promise.all([
         get_wave_impedance_with_wasm(),
         get_differential_impedance_with_wasm(),
@@ -87,9 +112,8 @@ export function ParametersSection() {
         get_skew_with_wasm(),
         get_standing_wave_ratio_with_wasm(),
         get_s_parameters_with_wasm(),
+        get_psrr_with_wasm(),
       ]);
-
-      setMessage("Communication via WASM works");
 
       return {
         waveImpedance,
@@ -99,6 +123,7 @@ export function ParametersSection() {
         skew,
         standingWaveRatio,
         sParameters,
+        powerSupplyRejectionRatio,
       };
     }
   };
@@ -115,27 +140,83 @@ export function ParametersSection() {
     }
   }
 
+  createEffect(
+    on(board, (value) => {
+      if (!value) return;
+
+      onSimulationFinished();
+    }),
+  );
+
   return (
-    <section>
-      <h2>Parameters</h2>
-      <button id="parameters-button" onClick={onSimulationFinished}>
-        Click to test communication
-      </button>
-      <div>
-        <Show when={parameters()}>
-          <div>{parameters()?.waveImpedance}</div>
-          <div>{parameters()?.differentialImpedance}</div>
-          <div>{parameters()?.effectiveDielectricConstant}</div>
-          <div>{parameters()?.crosstalk}</div>
-          <div>{parameters()?.skew}</div>
-          <div>{parameters()?.standingWaveRatio}</div>
-          <div>{JSON.stringify(parameters()?.sParameters)}</div>
-        </Show>
-        <Show when={error()}>
-          <div>{error()}</div>
-        </Show>
-        <div>{message()}</div>
-      </div>
+    <section class={`parameters ${!!board() ? "" : "no-board"}`}>
+      <Card title="Transmission Lines" hint={!!board() ? "" : "No board set"}>
+        <InfoItem
+          label="Wave Impedance"
+          value={formatValue(parameters()?.waveImpedance, "\u03A9")}
+        ></InfoItem>
+        <InfoItem
+          label="Differential Impedance"
+          value={formatValue(parameters()?.differentialImpedance, "\u03A9")}
+        ></InfoItem>
+        <InfoItem
+          label="Effective Dielectric Constant"
+          value={formatValue(parameters()?.effectiveDielectricConstant)}
+        ></InfoItem>
+      </Card>
+
+      <Card
+        title="Electromagnetic Compatibility (EMC)"
+        hint={!!board() ? "" : "No board set"}
+      >
+        <InfoItem
+          label="Crosstalk"
+          value={formatValue(parameters()?.crosstalk, "dB")}
+        ></InfoItem>
+      </Card>
+
+      <Card
+        title="High Speed Signal Integrity (SI)"
+        hint={!!board() ? "" : "No board set"}
+      >
+        <InfoItem
+          label="Skew"
+          value={formatValue(parameters()?.skew, "ps")}
+        ></InfoItem>
+        <InfoItem
+          label="Standing Wave Ratio (SWR)"
+          value={formatValue(parameters()?.standingWaveRatio)}
+        ></InfoItem>
+        <InfoItem label="S Parameters" value="">
+          <div class="board-table-wrap">
+            <table class="board-table board-table-nested">
+              <thead>
+                <tr>
+                  <th>S11</th>
+                  <th>S21</th>
+                  <th>S12</th>
+                  <th>S22</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{formatComplex(parameters()?.sParameters.s11)}</td>
+                  <td>{formatComplex(parameters()?.sParameters.s21)}</td>
+                  <td>{formatComplex(parameters()?.sParameters.s12)}</td>
+                  <td>{formatComplex(parameters()?.sParameters.s22)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </InfoItem>
+      </Card>
+
+      <Card title="Power Integrity (PI)" hint={!!board() ? "" : "No board set"}>
+        <InfoItem
+          label="Power-Supply Rejection Ratio (PSRR)"
+          value={formatValue(parameters()?.powerSupplyRejectionRatio, "dB")}
+        ></InfoItem>
+      </Card>
     </section>
   );
 }

@@ -3,37 +3,327 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { createSignal } from "solid-js";
-import { set_grid_density_with_wasm } from "../wasm/gpupcb";
+import { createMemo, createSignal, For } from "solid-js";
+import { Entrypoint, useBoardContext } from "../context/board";
+import { Method, useSimulationContext } from "../context/simulation";
+import {
+  add_simulation_entrypoint_with_wasm,
+  set_grid_density_with_wasm,
+  set_visualization_with_wasm,
+} from "../wasm/gpupcb";
+import "./ControlPanelSection.css";
+import Card from "./shared/Card";
+import Expandable from "./shared/Expandable";
+import InfoItem from "./shared/InfoItem";
+import ShowMore from "./shared/ShowMore";
+import "./shared/Table.css";
+
+// values to match the Visualization enum in Rust backend
+enum Visualization {
+  PoyntingVector = "PoyntingVector",
+  CurrentDensity = "CurrentDensity",
+  PowerDissipation = "PowerDissipation",
+}
+
+const VISUALIZATION_LABELS: Record<Visualization, string> = {
+  [Visualization.PoyntingVector]: "Poynting vector map",
+  [Visualization.CurrentDensity]: "Current density",
+  [Visualization.PowerDissipation]: "Power dissipation",
+};
+const METHODS = Object.values(Method);
+const PAGE_SIZE = 128;
 
 export function ControlPanelSection() {
   const [density, setDensity] = createSignal<number>(0);
-  const [message, setMessage] = createSignal<string>("");
+  const [visualization, setVisualization] = createSignal<Visualization | null>(
+    null,
+  );
+  const [search, setSearch] = createSignal("");
+  const {
+    board,
+    entrypoints,
+    isEntrypoint,
+    addSimulationEntrypoint,
+    removeSimulationEntrypoint,
+  } = useBoardContext();
+  const { selectedMethod, handleSetSelectedMethod } = useSimulationContext();
 
-  const handleSetGridDensity = async () => {
-    if (isTauri()) {
-      const result = await invoke<number>("set_grid_density", {
-        value: 1,
-      });
+  const handleSetGridDensity = async (value: number) => {
+    const result = isTauri()
+      ? await invoke<number>("set_grid_density", {
+          value,
+        })
+      : set_grid_density_with_wasm(value);
 
-      setDensity(result);
-      setMessage("Communication via Tauri IPC works");
-    } else {
-      const result = set_grid_density_with_wasm(2);
-
-      setDensity(result);
-      setMessage("Communication via WASM works");
-    }
+    setDensity(result);
   };
 
+  const handleSetVisualization = async (option: Visualization) => {
+    const value = visualization() === option ? null : option;
+
+    const result = isTauri()
+      ? await invoke<Visualization | null>("set_visualization", {
+          value,
+        })
+      : (set_visualization_with_wasm(value) as Visualization | null);
+
+    setVisualization(result);
+  };
+
+  const handleAddSimulationEntrypoint = async (
+    method: Method,
+    entrypoint: Entrypoint,
+  ) => {
+    const result = isTauri()
+      ? await invoke<Entrypoint>("add_simulation_entrypoint", {
+          method,
+          entrypoint,
+        })
+      : (add_simulation_entrypoint_with_wasm(method, entrypoint) as Entrypoint);
+
+    addSimulationEntrypoint(method, result);
+  };
+
+  const handleToggleEntrypoint = (method: Method, entrypoint: Entrypoint) =>
+    isEntrypoint(method, entrypoint.pin)
+      ? removeSimulationEntrypoint(method, entrypoint)
+      : handleAddSimulationEntrypoint(method, entrypoint);
+
+  const nets = createMemo(() => {
+    const matches = (text: string): boolean =>
+      text.toLowerCase().includes(query);
+
+    const query = search().trim().toLowerCase();
+
+    return (board()?.nets ?? []).flatMap((net) => {
+      const pins = matches(net.name)
+        ? net.pins
+        : net.pins.filter((pin) => matches(pin.componentReference));
+
+      return pins.length > 0 ? [{ ...net, pins }] : [];
+    });
+  });
+
+  const createPagination = <T,>(items: () => T[]) => {
+    const [limit, setLimit] = createSignal(PAGE_SIZE);
+
+    return {
+      visible: () => items().slice(0, limit()),
+      remaining: () => Math.max(items().length - limit(), 0),
+      showMore: () => setLimit((prev) => prev + PAGE_SIZE),
+      reset: () => setLimit(PAGE_SIZE),
+    };
+  };
+
+  const pagination = createPagination(nets);
+
+  const pinLabel = ({ pin }: Entrypoint): string =>
+    `${pin.componentReference} (${pin.x}, ${pin.y})`;
+
+  const entrypointsHint = (): string =>
+    board()
+      ? METHODS.map(
+          (method) => `${entrypoints()[method].length} ${method}`,
+        ).join(" · ")
+      : "no board";
+
+  const densityHint = (): string =>
+    density() === 0
+      ? "no board"
+      : [density(), density(), density()].join(" × ");
+
   return (
-    <section>
-      <h2>ControlPanel</h2>
-      <button id="grid-density-button" onClick={handleSetGridDensity}>
-        Click to test communication
-      </button>
-      <div>{density()}</div>
-      <div>{message()}</div>
+    <section id="control-panel">
+      <Card
+        title="Grid Density"
+        hint={densityHint()}
+        class={board() ? "" : "board-empty"}
+      >
+        <div class="grid-density-options">
+          <For each={["Small", "Medium", "Large"]}>
+            {(option, index) => (
+              <button
+                class="panel-button grid-setting"
+                aria-pressed={density() === index() + 1}
+                onClick={() => handleSetGridDensity(index() + 1)}
+              >
+                <span>{option} </span>
+                <span class="grid-values">
+                  {[index() + 1, index() + 1, index() + 1].join(" × ")}
+                </span>
+              </button>
+            )}
+          </For>
+        </div>
+      </Card>
+
+      <Card
+        title="Method"
+        hint={selectedMethod() ?? "not set"}
+        class={board() ? "" : "board-empty"}
+      >
+        <div class="panel-content">
+          <div class="panel-options">
+            <For each={METHODS}>
+              {(method) => (
+                <button
+                  type="button"
+                  class="panel-button"
+                  aria-pressed={selectedMethod() === method}
+                  onClick={() => handleSetSelectedMethod(method)}
+                >
+                  {method}
+                </button>
+              )}
+            </For>
+          </div>
+        </div>
+      </Card>
+
+      <Card
+        title="Visualization"
+        hint={
+          visualization() ? VISUALIZATION_LABELS[visualization()!] : "not set"
+        }
+        class={board() ? "" : "board-empty"}
+      >
+        <div class="panel-content">
+          <div class="panel-options">
+            <For each={Object.values(Visualization)}>
+              {(option) => (
+                <button
+                  type="button"
+                  class="panel-button"
+                  aria-pressed={visualization() === option}
+                  onClick={() => handleSetVisualization(option)}
+                >
+                  {VISUALIZATION_LABELS[option]}
+                </button>
+              )}
+            </For>
+          </div>
+        </div>
+      </Card>
+
+      <Card
+        title="Entrypoints"
+        hint={entrypointsHint()}
+        class={board() ? "" : "board-empty"}
+      >
+        <div class="panel-content">
+          <div class="info-grid">
+            <For each={METHODS}>
+              {(method) => (
+                <InfoItem
+                  label={`${method} · ${entrypoints()[method].length}`}
+                  value=""
+                >
+                  <div class="entrypoint-list">
+                    <For
+                      each={entrypoints()[method]}
+                      fallback={
+                        <span class="entrypoint-empty">No pins selected</span>
+                      }
+                    >
+                      {(entrypoint) => (
+                        <button
+                          type="button"
+                          class="entrypoint-chip"
+                          title="Remove"
+                          onClick={() =>
+                            removeSimulationEntrypoint(method, entrypoint)
+                          }
+                        >
+                          {entrypoint.net}: {pinLabel(entrypoint)} ×
+                        </button>
+                      )}
+                    </For>
+                  </div>
+                </InfoItem>
+              )}
+            </For>
+          </div>
+
+          <input
+            class="panel-search"
+            type="search"
+            placeholder="Search nets or components"
+            value={search()}
+            onInput={(e) => {
+              setSearch(e.currentTarget.value);
+              pagination.reset();
+            }}
+          />
+
+          <div class="entrypoint-nets">
+            <For
+              each={pagination.visible()}
+              fallback={<p class="board-empty">No pins match</p>}
+            >
+              {(net) => {
+                const pins = createPagination(() => net.pins);
+
+                return (
+                  <Expandable title={net.name} hint={`${net.pins.length} pins`}>
+                    <div class="board-table-wrap">
+                      <table class="board-table">
+                        <thead>
+                          <tr>
+                            <th>Pin</th>
+                            <For each={METHODS}>
+                              {(method) => (
+                                <th class="checkbox-cell">{method}</th>
+                              )}
+                            </For>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <For each={pins.visible()}>
+                            {(pin) => {
+                              const entrypoint = { net: net.name, pin };
+
+                              return (
+                                <tr>
+                                  <td>{pinLabel(entrypoint)}</td>
+                                  <For each={METHODS}>
+                                    {(method) => (
+                                      <td class="checkbox-cell">
+                                        <input
+                                          class="panel-checkbox"
+                                          type="checkbox"
+                                          checked={isEntrypoint(method, pin)}
+                                          onChange={() =>
+                                            handleToggleEntrypoint(
+                                              method,
+                                              entrypoint,
+                                            )
+                                          }
+                                        />
+                                      </td>
+                                    )}
+                                  </For>
+                                </tr>
+                              );
+                            }}
+                          </For>
+                        </tbody>
+                      </table>
+                      <ShowMore
+                        remaining={pins.remaining()}
+                        onClick={pins.showMore}
+                      />
+                    </div>
+                  </Expandable>
+                );
+              }}
+            </For>
+            <ShowMore
+              remaining={pagination.remaining()}
+              onClick={pagination.showMore}
+            />
+          </div>
+        </div>
+      </Card>
     </section>
   );
 }

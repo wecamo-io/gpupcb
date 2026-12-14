@@ -57,3 +57,10 @@ pub fn get_s_parameters() -> Result<SParameters, String> {
         s22: (1.74, -1.74),
     })
 }
+
+// POWER INTEGRITY PARAMS
+
+#[tauri::command]
+pub fn get_psrr() -> Result<f64, String> {
+    Ok(1.8)
+}

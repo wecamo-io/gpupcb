@@ -8,7 +8,7 @@ mod fdtd;
 mod hyperlynx;
 mod parameters;
 
-pub use control_panel::set_grid_density;
+pub use control_panel::{add_simulation_entrypoint, set_grid_density, set_visualization};
 pub use fdfd::set_frequency;
 pub use fdtd::set_time_step;
 pub use hyperlynx::load_hyperlynx_file;

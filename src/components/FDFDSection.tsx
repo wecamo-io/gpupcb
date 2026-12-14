@@ -4,37 +4,92 @@
 
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createSignal } from "solid-js";
+import { useBoardContext } from "../context/board";
+import { Method, useSimulationContext } from "../context/simulation";
 import { set_frequency_with_wasm } from "../wasm/gpupcb";
 import "./FDFDSection.css";
+import Card from "./shared/Card";
+import InfoItem from "./shared/InfoItem";
+
+const MIN: number = 1;
+const MAX: number = 100;
 
 export function FDFDSection() {
   const [frequency, setFrequency] = createSignal<number>(0);
-  const [message, setMessage] = createSignal<string>("");
+  const [isRunning, setIsRunning] = createSignal<boolean>(false);
+  const { board } = useBoardContext();
+  const { selectedMethod } = useSimulationContext();
 
-  const handleSetFrequency = async () => {
-    if (isTauri()) {
-      const result = await invoke<number>("set_time_step", {
-        value: 1.1,
-      });
+  const isDisabled = (): boolean =>
+    !board() || selectedMethod() !== Method.FDFD;
 
-      setFrequency(result);
-      setMessage("Communication via Tauri IPC works");
-    } else {
-      const result = set_frequency_with_wasm(2.2);
+  const forwardFrequency = async (input: HTMLInputElement) => {
+    const value = Number(input.value);
+    // isNan check in case user types non-number value
+    const clamped = Number.isNaN(value)
+      ? MIN
+      : Math.min(MAX, Math.max(MIN, value));
+    setFrequency(clamped);
 
-      setFrequency(result);
-      setMessage("Communication via WASM works");
-    }
+    input.value = String(clamped);
+
+    const result = isTauri()
+      ? await invoke<number>("set_freqeuency", { value: clamped })
+      : set_frequency_with_wasm(clamped);
+
+    setFrequency(result);
   };
 
   return (
-    <section>
-      <h2>FDFD</h2>
-      <button id="frequency-button" onClick={handleSetFrequency}>
-        Click to test communication
-      </button>
-      <div>{frequency()}</div>
-      <div>{message()}</div>
+    <section class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}>
+      <Card
+        title="FDFD Simulation Runner"
+        hint={isRunning() ? "Simulation Running" : "Start Simulation"}
+      >
+        <div class="simulation-runner">
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(false)}
+            disabled={isDisabled() || !isRunning()}
+          >
+            X
+          </button>
+          <button
+            class="runner-button"
+            onClick={() => setIsRunning(true)}
+            disabled={isDisabled() || isRunning()}
+          >
+            ▶
+          </button>
+        </div>
+        <InfoItem label="Frequency" value="">
+          <div class="fdfd-value-setting">
+            <input
+              type="number"
+              id="frequency-number"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => setFrequency(Number(e.target.value))}
+              onBlur={(e) => forwardFrequency(e.currentTarget)}
+              value={frequency()}
+              disabled={isDisabled()}
+            />
+            <div class="fdfd-range-values">
+              <span>{MIN} Hz</span>
+              <span>{MAX} Hz</span>
+            </div>
+            <input
+              type="range"
+              id="frequency-range"
+              min={MIN}
+              max={MAX}
+              onInput={(e) => forwardFrequency(e.currentTarget)}
+              value={frequency()}
+              disabled={isDisabled()}
+            />
+          </div>
+        </InfoItem>
+      </Card>
     </section>
   );
 }

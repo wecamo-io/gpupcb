@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { type JSX, Show } from "solid-js";
-import arrowRight from "../../../assets/arrow-right.svg";
+import arrowRight from "../../assets/arrow-right.svg";
 import "./ExpandableRow.css";
 
 export default function ExpandableRow(props: {
