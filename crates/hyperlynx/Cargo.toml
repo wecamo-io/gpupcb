@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL 3.0
 
 [package]
-name = "hyperlynx-parser"
+name = "hyperlynx"
 version = "0.1.0"
 edition = "2024"
 

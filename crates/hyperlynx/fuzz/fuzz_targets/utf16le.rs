@@ -4,9 +4,12 @@
 
 #![no_main]
 
-use hyperlynx_parser::parser::parse_hyperlynx;
+use hyperlynx::parser::decode_hyperlynx_file;
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {
-    let _ = parse_hyperlynx(&data);
+    let mut utf16le = vec![0xFF, 0xFE];
+
+    utf16le.extend_from_slice(data);
+    let _ = decode_hyperlynx_file(&utf16le);
 });

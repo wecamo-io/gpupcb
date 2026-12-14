@@ -1162,7 +1162,7 @@ name = "gpupcb-app"
 version = "0.1.0"
 dependencies = [
  "encoding_rs",
- "hyperlynx-parser",
+ "hyperlynx",
  "serde",
  "serde-wasm-bindgen",
  "serde_json",
@@ -1178,7 +1178,7 @@ name = "gpupcb-app-fuzz"
 version = "0.0.0"
 dependencies = [
  "gpupcb-app",
- "hyperlynx-parser",
+ "hyperlynx",
  "libfuzzer-sys",
 ]
 
@@ -1368,7 +1368,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "hyperlynx-parser"
+name = "hyperlynx"
 version = "0.1.0"
 dependencies = [
  "serde",

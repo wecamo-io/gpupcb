@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL 3.0
 
 [package]
-name = "hyperlynx-parser-fuzz"
+name = "hyperlynx-fuzz"
 version = "0.0.0"
 publish = false
 edition = "2024"
@@ -14,11 +14,11 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 
-[dependencies.hyperlynx-parser]
+[dependencies.hyperlynx]
 path = ".."
 
 [[bin]]
-name = "parse_hyperlynx"
+name = "parse"
 path = "fuzz_targets/parse_hyperlynx.rs"
 test = false
 doc = false

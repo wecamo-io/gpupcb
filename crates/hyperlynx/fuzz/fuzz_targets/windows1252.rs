@@ -4,7 +4,7 @@
 
 #![no_main]
 
-use hyperlynx_parser::parser::decode_hyperlynx_file;
+use hyperlynx::parser::decode_hyperlynx_file;
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {

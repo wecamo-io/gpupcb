@@ -169,7 +169,7 @@ fn parse_file_content(input: &mut &str) -> ModalResult<Board> {
     })
 }
 
-pub fn parse_hyperlynx(bytes: &[u8]) -> Result<Board, ReturnParseError> {
+pub fn parse(bytes: &[u8]) -> Result<Board, ReturnParseError> {
     let remaining = &decode_hyperlynx_file(bytes)?;
 
     let board = parse_file_content.parse(remaining).map_err(|err| {

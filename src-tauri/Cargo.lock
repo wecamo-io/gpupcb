@@ -1289,7 +1289,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "gtk",
- "hyperlynx-parser",
+ "hyperlynx",
  "pollster",
  "raw-window-handle",
  "renderer",
@@ -1519,7 +1519,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "hyperlynx-parser"
+name = "hyperlynx"
 version = "0.1.0"
 dependencies = [
  "encoding_rs",
