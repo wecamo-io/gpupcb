@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { isTauri } from "@tauri-apps/api/core";
-import { createEffect, createSignal, Show } from "solid-js";
+import { createEffect, createSignal, For, Show } from "solid-js";
 import "./App.css";
 import logo from "./assets/logo.svg";
 import ErrorDisplay from "./components/ErrorDisplay";
 import RendererCanvas from "./components/RendererCanvas";
 import Sidebar from "./components/Sidebar";
-import Tabs from "./components/Tabs";
+import Tab from "./components/Tab";
 import { useDragContext } from "./context/drag";
-import { useTabContext } from "./context/tab";
+import { Sections, useTabContext } from "./context/tab";
 
 function App() {
   const { leftActiveTabs, rightActiveTabs } = useTabContext();
@@ -74,7 +74,11 @@ function App() {
         <h1>
           <img src={logo} alt="GPUPCB" />
         </h1>
-        <Tabs />
+        <div class="tabs">
+          <For each={Object.values(Sections)}>
+            {(name) => <Tab name={name} />}
+          </For>
+        </div>
       </header>
       <main class={isTauri() ? "native" : ""}>
         <Show when={!isTauri()}>
