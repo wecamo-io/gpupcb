@@ -9,6 +9,7 @@ import noneSidebar from "../assets/none.svg";
 import rightSidebar from "../assets/right.svg";
 import { useDragContext } from "../context/drag";
 import { TabName, useTabContext } from "../context/tab";
+import SectionAffilliation from "./SectionAffilliation";
 import "./Tab.css";
 
 function Image(props: { src: string }) {
@@ -46,6 +47,7 @@ export default function Tab(props: { name: TabName }) {
         />
       </Show>
       <span>{name}</span>
+      <SectionAffilliation affilliation={null} />
     </button>
   );
 }
