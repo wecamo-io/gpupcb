@@ -233,13 +233,11 @@ export default function Sidebar(props: {
               ? `${calculatedWidth()}px`
               : "0"
             : "auto",
-          transition: props.isRight
-            ? isResizing()
-              ? "right 0s"
-              : "right 0.1s"
-            : isResizing()
-              ? "left 0s"
-              : "left 0.1s",
+          transition: isResizing()
+            ? "none"
+            : props.isRight
+              ? "right 0.3s ease"
+              : "left 0.3s ease",
         }}
         onClick={props.toggleSidebar}
       >
