@@ -7,16 +7,12 @@
     border-left: 1px solid var(--primary-border-color);
     border-bottom: 3px solid var(--primary-border-color);
     padding: 0.1rem 0.5rem;
-    font-size: 1rem;
     background: var(--primary-background);
-    color: var(--primary-text-color);
     height: fit-content;
-    font-style: italic;
-    color: var(--primary-border-color);
     display: flex;
     gap: 4px;
     cursor: grab;
-    user-select: none;
+    position: relative;
 }
 
 .active-tab:active {
@@ -53,6 +49,8 @@
     border: none;
     color: var(--primary-border-color);
     flex-shrink: 0;
+    position: relative;
+    z-index: 2;
 }
 .close-active-tab:hover {
     background: none;
@@ -76,4 +74,43 @@
 
 .close-active-tab:hover img {
     opacity: 0.6;
+}
+
+.open-active-tab {
+    border: none;
+    background: none;
+    padding: 0.1rem 0;
+    font-size: 1rem;
+    display: flex;
+    gap: 4px;
+    cursor: grab;
+    user-select: none;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.open-active-tab:active {
+    cursor: grabbing;
+}
+
+.open-active-tab::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.open-active-tab:focus-visible {
+    outline: none;
+}
+.open-active-tab:focus-visible::after {
+    outline: 3px solid var(--logo-color);
+}
+
+.active-tab.closed .open-active-tab {
+    font-style: italic;
+    color: var(--primary-border-color);
+}
+
+.active-tab.open .open-active-tab {
+    color: var(--primary-text-color);
 }

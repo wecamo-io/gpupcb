@@ -24,6 +24,14 @@ export default function ActiveTab(props: {
     if (props.isSelected) props.selectTab(props.tabs[0]);
   };
 
+  const handleOnKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+
+      props.selectTab(props.tabName);
+    }
+  };
+
   return (
     <div
       class={`active-tab ${props.isSelected ? "open" : "closed"}`}
@@ -40,7 +48,14 @@ export default function ActiveTab(props: {
       >
         <img src={x} alt="Close" width={12} height={12} />
       </button>
-      <span>{props.tabName}</span>
+      <button
+        class="open-active-tab"
+        aria-label={`Open ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
+        onClick={() => props.selectTab(props.tabName)}
+        onKeyDown={handleOnKeyDown}
+      >
+        {props.tabName}
+      </button>
     </div>
   );
 }
