@@ -202,6 +202,7 @@ export default function Sidebar(props: {
                 tabs={props.tabs}
                 selectTab={selectTab}
                 closeTab={closeTab}
+                isRight={props.isRight}
               />
             )}
           </For>

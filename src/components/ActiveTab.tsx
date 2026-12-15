@@ -12,6 +12,7 @@ export default function ActiveTab(props: {
   tabs: TabName[];
   selectTab: (name: TabName) => void;
   closeTab: (name: TabName) => void;
+  isRight?: boolean;
 }) {
   const { handleDragStart, handleDragEnd } = useDragContext();
 
@@ -31,7 +32,11 @@ export default function ActiveTab(props: {
       onDragStart={(e) => handleDragStart(e, props.tabName, "sidebar")}
       onDragEnd={handleDragEnd}
     >
-      <button class="close-active-tab" onClick={(e) => handleCloseActiveTab(e)}>
+      <button
+        class="close-active-tab"
+        aria-label={`Close ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
+        onClick={(e) => handleCloseActiveTab(e)}
+      >
         X
       </button>
       <span>{props.tabName}</span>
