@@ -115,3 +115,8 @@ button:hover {
     cursor: pointer;
     background-color: #4e4e4e;
 }
+
+*:focus-visible {
+    outline: 3px solid var(--logo-color);
+    z-index: 999;
+}
