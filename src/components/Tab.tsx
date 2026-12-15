@@ -8,6 +8,19 @@ import { TabName, useTabContext } from "../context/tab";
 import SectionAffilliation from "./SectionAffilliation";
 import "./Tab.css";
 
+const ARIA_DESCRIBEDBY: Record<TabName, string> = {
+  [TabName.LoadFile]:
+    "File loading section. Open it to load your Hyperlynx file.",
+  [TabName.ControlPanel]:
+    "Main control panel section. Open it to set grid density, choose simumlation method, select visualization map or select simulation's entrypoint",
+  [TabName.FDTD]:
+    "FDTD section. Open it to run Finite-Difference Time Domain and set its timestep parameter.",
+  [TabName.FDFD]:
+    "FDFD section. Open it to run Finite-Difference Frequency Domain and set its frequency parameter.",
+  [TabName.Parameters]:
+    "Post-simulation parameters section. Open it to see engineering parameters that are available after successful run of either FDTD or FDFD simulations.",
+};
+
 export type Affilliation = "left" | "right" | "both" | null;
 
 export default function Tab(props: { name: TabName }) {
@@ -35,6 +48,7 @@ export default function Tab(props: { name: TabName }) {
   return (
     <button
       class="tab"
+      aria-describedby={ARIA_DESCRIBEDBY[props.name]}
       onClick={() => {
         addLeftActiveTab(props.name);
         setIsLeftSidebarOpen(true);
