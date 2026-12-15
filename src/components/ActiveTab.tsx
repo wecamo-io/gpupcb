@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
+import x from "../assets/x.svg";
 import { useDragContext } from "../context/drag";
 import { TabName } from "../context/tab";
 import "./ActiveTab.css";
@@ -37,7 +38,7 @@ export default function ActiveTab(props: {
         aria-label={`Close ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
         onClick={(e) => handleCloseActiveTab(e)}
       >
-        X
+        <img src={x} alt="Close" width={12} height={12} />
       </button>
       <span>{props.tabName}</span>
     </div>

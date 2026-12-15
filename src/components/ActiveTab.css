@@ -66,3 +66,14 @@
 .active-tab.open > .close-active-tab:hover {
     color: var(--primary-background);
 }
+
+.active-tab.closed .close-active-tab img {
+    opacity: 0.4;
+}
+.active-tab.closed .close-active-tab:hover img {
+    opacity: 0.6;
+}
+
+.close-active-tab:hover img {
+    opacity: 0.6;
+}
