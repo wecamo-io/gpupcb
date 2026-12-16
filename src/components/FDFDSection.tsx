@@ -17,6 +17,7 @@ const MAX: number = 100;
 export function FDFDSection() {
   const [frequency, setFrequency] = createSignal<number>(0);
   const [isRunning, setIsRunning] = createSignal<boolean>(false);
+  const [frequencyStatus, setFrequencyStatus] = createSignal<string>("");
   const { board } = useBoardContext();
   const { selectedMethod } = useSimulationContext();
 
@@ -59,6 +60,7 @@ export function FDFDSection() {
       : set_frequency_with_wasm(clamped);
 
     setFrequency(result);
+    setFrequencyStatus(`Frequency ${result} Hz`);
   };
 
   return (
@@ -89,6 +91,15 @@ export function FDFDSection() {
             ▶
           </button>
         </div>
+
+        <div role="status" class="visually-hidden">
+          {isRunning() ? "Simulation running" : "Simulation stopped"}
+        </div>
+
+        <div role="status" class="visually-hidden">
+          {frequencyStatus()}
+        </div>
+
         <InfoItem label="Frequency" value="">
           <div class="fdfd-value-setting">
             <input
