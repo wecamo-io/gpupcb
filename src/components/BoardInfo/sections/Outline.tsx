@@ -132,31 +132,35 @@ export default function OutlineSection(props: { board: Board }) {
             />
 
             <Table tableClass="outline-table" ariaLabel="Outline segments">
-              <tr>
-                <For each={["", "Type", "Start", "End", "Center"]}>
-                  {(name) => <th>{name}</th>}
-                </For>
-              </tr>
+              <thead>
+                <tr>
+                  <For each={["", "Type", "Start", "End", "Center"]}>
+                    {(name) => <th scope="col">{name}</th>}
+                  </For>
+                </tr>
+              </thead>
 
-              <For each={outline()}>
-                {(perimeter, index) => (
-                  <tr>
-                    <td>{index() + 1}</td>
-                    <td>{perimeter.type === "segment" ? "Line" : "Arc"}</td>
-                    <td>
-                      {fmt(perimeter.x1)}, {fmt(perimeter.y1)}
-                    </td>
-                    <td>
-                      {fmt(perimeter.x2)}, {fmt(perimeter.y2)}
-                    </td>
-                    <td>
-                      {perimeter.type === "segment"
-                        ? "—"
-                        : `${fmt(perimeter.type.arc.xc)}, ${fmt(perimeter.type.arc.yc)}`}
-                    </td>
-                  </tr>
-                )}
-              </For>
+              <tbody>
+                <For each={outline()}>
+                  {(perimeter, index) => (
+                    <tr>
+                      <td>{index() + 1}</td>
+                      <td>{perimeter.type === "segment" ? "Line" : "Arc"}</td>
+                      <td>
+                        {fmt(perimeter.x1)}, {fmt(perimeter.y1)}
+                      </td>
+                      <td>
+                        {fmt(perimeter.x2)}, {fmt(perimeter.y2)}
+                      </td>
+                      <td>
+                        {perimeter.type === "segment"
+                          ? "—"
+                          : `${fmt(perimeter.type.arc.xc)}, ${fmt(perimeter.type.arc.yc)}`}
+                      </td>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
             </Table>
           </>
         )}
