@@ -223,7 +223,7 @@ export default function LoadFileSection() {
   };
 
   return (
-    <section id="file-loading">
+    <section class="file-loading">
       <Show when={isLoading()}>
         <Loading />
       </Show>
@@ -248,7 +248,7 @@ export default function LoadFileSection() {
           {fileName() ?? "Click or drag the file here"}
         </p>
       </label>
-      <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
+      <input type="file" name="hyperlynx-file" />
 
       <For each={warnings()}>
         {(message, index) => (

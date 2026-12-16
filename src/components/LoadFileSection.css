@@ -2,14 +2,14 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
-#file-loading {
+.file-loading {
     display: flex;
     flex-direction: column;
     gap: 1rem;
     padding: 2rem;
 }
 
-#hyperlynx-file {
+input[name="hyperlynx-file"] {
     display: none;
     pointer-events: none;
 }
