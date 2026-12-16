@@ -33,3 +33,7 @@ input[name="hyperlynx-file"] {
     border-color: var(--primary-text-color);
     background-color: rgb(from var(--primary-text-color) r g b / 25%);
 }
+
+.drop-zone.drop-zone.is-being-dragged-over p {
+    color: var(--primary-text-color);
+}
