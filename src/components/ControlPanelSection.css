@@ -171,8 +171,8 @@ input[name="panel-search"] {
     appearance: none;
     display: inline-grid;
     place-content: center;
-    width: 1rem;
-    height: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
     border: 1px solid var(--primary-border-color);
     border-radius: 4px;
     background: var(--primary-background);
