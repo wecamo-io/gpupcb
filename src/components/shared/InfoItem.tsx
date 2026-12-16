@@ -11,9 +11,13 @@ export default function InfoItem(props: {
   children?: JSXElement;
 }) {
   return (
-    <div class="info-item">
-      <span class="info-label">{props.label}</span>
-      {props.children || <span class="info-value">{props.value}</span>}
-    </div>
+    <dl class="info-item">
+      <dt class="info-label">{props.label}</dt>
+      {props.children ? (
+        <dd class="info-children">{props.children}</dd>
+      ) : (
+        <dd class="info-value">{props.value}</dd>
+      )}
+    </dl>
   );
 }
