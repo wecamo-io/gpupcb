@@ -23,9 +23,10 @@ function NetsTable(props: {
         {props.title} ({props.rows.length})
       </div>
       <table class="board-table board-table-nested">
+        <caption class="visually-hidden">{props.title}</caption>
         <thead>
           <tr>
-            <For each={props.columns}>{(name) => <th>{name}</th>}</For>
+            <For each={props.columns}>{(name) => <th scope="col">{name}</th>}</For>
           </tr>
         </thead>
         <tbody>
@@ -162,7 +163,7 @@ export default function NetsSection(props: { board: Board }) {
                       "Polylines",
                     ]}
                   >
-                    {(name) => <th>{name}</th>}
+                    {(name) => <th scope="col">{name}</th>}
                   </For>
                 </tr>
               </thead>

@@ -272,10 +272,10 @@ export function ControlPanelSection() {
                     >
                       <thead>
                         <tr>
-                          <th>Pin</th>
+                          <th scope="col">Pin</th>
                           <For each={METHODS}>
                             {(method) => (
-                              <th class="checkbox-cell">{method}</th>
+                              <th scope="col" class="checkbox-cell">{method}</th>
                             )}
                           </For>
                         </tr>

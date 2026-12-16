@@ -15,10 +15,13 @@ import "./Padstacks.css";
 function Pads(props: { padstack: Padstack }) {
   return (
     <table class="board-table board-table-nested">
+      <caption class="visually-hidden">
+        Pads of padstack {props.padstack.id}
+      </caption>
       <thead>
         <tr>
           <For each={["Layer", "Shape", "Size X", "Size Y", "Angle"]}>
-            {(name) => <th>{name}</th>}
+            {(name) => <th scope="col">{name}</th>}
           </For>
         </tr>
       </thead>
@@ -84,7 +87,7 @@ export default function PadstacksSection(props: { board: Board }) {
               <thead>
                 <tr>
                   <For each={["", "ID", "Drill", "Pads"]}>
-                    {(name) => <th>{name}</th>}
+                    {(name) => <th scope="col">{name}</th>}
                   </For>
                 </tr>
               </thead>

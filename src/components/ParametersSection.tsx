@@ -195,10 +195,10 @@ export function ParametersSection() {
           >
             <thead>
               <tr>
-                <th>S11</th>
-                <th>S21</th>
-                <th>S12</th>
-                <th>S22</th>
+                <th scope="col">S11</th>
+                <th scope="col">S21</th>
+                <th scope="col">S12</th>
+                <th scope="col">S22</th>
               </tr>
             </thead>
             <tbody>

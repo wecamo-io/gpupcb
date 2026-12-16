@@ -74,7 +74,7 @@ export default function DevicesSection(props: { board: Board }) {
               <thead>
                 <tr>
                   <For each={["", "Reference", "Layer"]}>
-                    {(name) => <th>{name}</th>}
+                    {(name) => <th scope="col">{name}</th>}
                   </For>
                 </tr>
               </thead>
