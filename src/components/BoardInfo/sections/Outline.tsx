@@ -120,6 +120,8 @@ export default function OutlineSection(props: { board: Board }) {
 
             <canvas
               class="outline-preview"
+              role="img"
+              aria-label={`Board outline preview: ${fmt(outlineStats().width)} by ${fmt(outlineStats().height)} ${unit()}, ${outline().filter((p) => p.type === "segment").length} line segments and ${outline().filter((p) => p.type !== "segment").length} arcs`}
               width={CANVAS_WIDTH}
               height={CANVAS_HEIGHT}
               ref={(canvas) =>
@@ -129,10 +131,7 @@ export default function OutlineSection(props: { board: Board }) {
               }
             />
 
-            <Table
-              tableClass="outline-table"
-              ariaLabel="Outline segments"
-            >
+            <Table tableClass="outline-table" ariaLabel="Outline segments">
               <tr>
                 <For each={["", "Type", "Start", "End", "Center"]}>
                   {(name) => <th>{name}</th>}
