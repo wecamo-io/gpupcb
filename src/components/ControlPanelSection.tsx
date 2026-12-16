@@ -252,7 +252,12 @@ export function ControlPanelSection() {
                             );
                           }}
                         >
-                          {entrypoint.net}: {pinLabel(entrypoint)} ×
+                          <span class="entrypoint-chip-text">
+                            {entrypoint.net}: {pinLabel(entrypoint)}
+                          </span>
+                          <span class="entrypoint-chip-close" aria-hidden="true">
+                            ×
+                          </span>
                         </button>
                       )}
                     </For>

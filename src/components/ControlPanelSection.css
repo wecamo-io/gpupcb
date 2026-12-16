@@ -137,12 +137,29 @@ input[name="panel-search"] {
 }
 
 .entrypoint-chip {
+    min-width: 24px;
+    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.125rem 0.5rem;
     border: 1px solid var(--logo-color);
     border-radius: 0.25rem;
     background: none;
     color: var(--primary-text-color);
     font-size: 0.75rem;
+}
+
+.entrypoint-chip-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.entrypoint-chip-close {
+    flex-shrink: 0;
+    margin-left: auto;
 }
 
 .checkbox-cell {
