@@ -59,7 +59,7 @@ export default function DevicesSection(props: { board: Board }) {
             </div>
 
             <input
-              class="devices-search"
+              name="devices-search"
               type="search"
               placeholder="Search devices"
               value={search()}

@@ -2,7 +2,7 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
-.devices-search {
+input[name="devices-search"] {
     width: 100%;
     box-sizing: border-box;
     margin-top: 0.5rem;
