@@ -18,7 +18,7 @@ export default function Card(props: {
       inert={props.disabled}
     >
       <div class="panel-summary">
-        <span class="panel-title">{props.title}</span>
+        <h3 class="panel-title">{props.title}</h3>
         <span class="panel-hint">{props.hint}</span>
       </div>
       {props.children}

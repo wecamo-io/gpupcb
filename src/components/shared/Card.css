@@ -22,13 +22,14 @@
 }
 
 .panel-title {
+    font-size: 1rem;
     font-weight: 600;
 }
 
 .panel-hint {
     min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    text-align: right;
     margin-left: auto;
     font-size: 0.75rem;
     color: var(--secondary-text-color);
