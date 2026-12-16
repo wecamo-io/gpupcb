@@ -66,7 +66,7 @@ export function FDTDSection() {
           <div class="fdtd-value-setting">
             <input
               type="number"
-              id="timestep-number"
+              name="timestep-number"
               min={MIN}
               max={MAX}
               onInput={(e) => setTimestep(Number(e.target.value))}
@@ -80,7 +80,7 @@ export function FDTDSection() {
             </div>
             <input
               type="range"
-              id="timestep-range"
+              name="timestep-range"
               min={MIN}
               max={MAX}
               onInput={(e) => forwardTimestep(e.currentTarget)}

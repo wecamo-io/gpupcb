@@ -22,7 +22,7 @@
     padding: 0 1rem 1rem;
 }
 
-input#timestep-number {
+input[name="timestep-number"] {
     padding: 0.4rem 0.6rem;
     text-align: center;
     border: 1px solid var(--secondary-border-color);
@@ -32,26 +32,26 @@ input#timestep-number {
     font-size: 1rem;
 }
 
-input#timestep-number::-webkit-outer-spin-button,
-input#timestep-number::-webkit-inner-spin-button {
+input[name="timestep-number"]::-webkit-outer-spin-button,
+input[name="timestep-number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-input#timestep-number {
+input[name="timestep-number"] {
     appearance: none;
     -moz-appearance: textfield;
 }
-input#timestep-number:hover {
+input[name="timestep-number"]:hover {
     border-color: var(--primary-border-color);
 }
 
-input#timestep-number:focus-visible {
+input[name="timestep-number"]:focus-visible {
     outline: none;
     border-color: var(--primary-border-color);
 }
 
-input#timestep-range {
+input[name="timestep-range"] {
     --track-height: 0.25rem;
     --thumb-size: 1rem;
 
@@ -66,8 +66,8 @@ input#timestep-range {
     isolation: isolate;
 }
 
-input#timestep-range::before,
-input#timestep-range::after {
+input[name="timestep-range"]::before,
+input[name="timestep-range"]::after {
     content: "";
     height: 150%;
     width: 1px;
@@ -75,32 +75,32 @@ input#timestep-range::after {
     position: absolute;
     z-index: 0;
 }
-input#timestep-range::before {
+input[name="timestep-range"]::before {
     left: 0.5rem;
     bottom: -25%;
 }
-input#timestep-range::after {
+input[name="timestep-range"]::after {
     right: 0.5rem;
     bottom: -25%;
 }
 
-input#timestep-range:focus-visible {
+input[name="timestep-range"]:focus-visible {
     outline: 1px solid var(--primary-text-color);
 }
 
-input#timestep-range::-webkit-slider-runnable-track {
+input[name="timestep-range"]::-webkit-slider-runnable-track {
     height: var(--track-height);
     border-radius: 2px;
     background: var(--primary-background);
 }
 
-input#timestep-range::-moz-range-track {
+input[name="timestep-range"]::-moz-range-track {
     height: var(--track-height);
     border-radius: 2px;
     background: var(--primary-background);
 }
 
-input#timestep-range::-webkit-slider-thumb {
+input[name="timestep-range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: var(--thumb-size);
     height: var(--thumb-size);
@@ -110,11 +110,11 @@ input#timestep-range::-webkit-slider-thumb {
     position: relative;
     z-index: 1;
 }
-input#timestep-range::-webkit-slider-thumb:hover {
+input[name="timestep-range"]::-webkit-slider-thumb:hover {
     background: var(--secondary-text-color);
 }
 
-input#timestep-range::-moz-range-thumb {
+input[name="timestep-range"]::-moz-range-thumb {
     width: var(--thumb-size);
     height: var(--thumb-size);
     border: none;
@@ -124,10 +124,10 @@ input#timestep-range::-moz-range-thumb {
     z-index: 1;
 }
 
-input#timestep-range:hover::-webkit-slider-thumb,
-input#timestep-range:active::-webkit-slider-thumb,
-input#timestep-range:hover::-moz-range-thumb,
-input#timestep-range:active::-moz-range-thumb {
+input[name="timestep-range"]:hover::-webkit-slider-thumb,
+input[name="timestep-range"]:active::-webkit-slider-thumb,
+input[name="timestep-range"]:hover::-moz-range-thumb,
+input[name="timestep-range"]:active::-moz-range-thumb {
     background: var(--secondary-text-color);
 }
 
