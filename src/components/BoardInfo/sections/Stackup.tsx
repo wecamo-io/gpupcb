@@ -95,35 +95,39 @@ export default function StackupSection(props: { board: Board }) {
               tableClass="stackup-table"
               ariaLabel="Stackup layers"
             >
-              <tr>
-                <For
-                  each={[
-                    "",
-                    "Name",
-                    "Type",
-                    "Material",
-                    "Thickness",
-                    "Properties",
-                  ]}
-                >
-                  {(name) => <th>{name}</th>}
-                </For>
-              </tr>
+              <thead>
+                <tr>
+                  <For
+                    each={[
+                      "",
+                      "Name",
+                      "Type",
+                      "Material",
+                      "Thickness",
+                      "Properties",
+                    ]}
+                  >
+                    {(name) => <th scope="col">{name}</th>}
+                  </For>
+                </tr>
+              </thead>
 
-              <For each={stackup()}>
-                {(layer, index) => (
-                  <tr>
-                    <td>{index() + 1}</td>
-                    <td>{layer.layerName}</td>
-                    <td class="stackup-kind">{getLayerKind(layer)}</td>
-                    <td>{getMaterial(layer)}</td>
-                    <td>
-                      {fmt(layer.thickness)} {unit()}
-                    </td>
-                    <td>{getProperties(layer)}</td>
-                  </tr>
-                )}
-              </For>
+              <tbody>
+                <For each={stackup()}>
+                  {(layer, index) => (
+                    <tr>
+                      <td>{index() + 1}</td>
+                      <td>{layer.layerName}</td>
+                      <td class="stackup-kind">{getLayerKind(layer)}</td>
+                      <td>{getMaterial(layer)}</td>
+                      <td>
+                        {fmt(layer.thickness)} {unit()}
+                      </td>
+                      <td>{getProperties(layer)}</td>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
             </Table>
           </>
         )}
