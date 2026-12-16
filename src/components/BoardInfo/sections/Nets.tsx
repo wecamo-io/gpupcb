@@ -154,6 +154,10 @@ export default function NetsSection(props: { board: Board }) {
               }}
             />
 
+            <div role="status" class="visually-hidden">
+              {`${filteredNets().length} ${filteredNets().length === 1 ? "net" : "nets"} found`}
+            </div>
+
             <Table ariaLabel="Nets" pagination={pagination}>
               <thead>
                 <tr>

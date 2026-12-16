@@ -70,6 +70,10 @@ export default function DevicesSection(props: { board: Board }) {
               }}
             />
 
+            <div role="status" class="visually-hidden">
+              {`${filteredDevices().length} ${filteredDevices().length === 1 ? "device" : "devices"} found`}
+            </div>
+
             <Table ariaLabel="Devices" pagination={pagination}>
               <thead>
                 <tr>
