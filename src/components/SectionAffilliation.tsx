@@ -19,6 +19,7 @@ export default function SectionAffilliation(props: {
       class={`affilliations ${props.affilliation ? props.affilliation : ""}`}
     >
       <button
+        type="button"
         class="affilliation left"
         aria-label={`Add ${props.name} to the left sidebar`}
         onClick={(e) => {
@@ -28,6 +29,7 @@ export default function SectionAffilliation(props: {
         }}
       ></button>
       <button
+        type="button"
         class="affilliation right"
         aria-label={`Add ${props.name} to the right sidebar`}
         onClick={(e) => {

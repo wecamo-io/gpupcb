@@ -11,6 +11,7 @@ export function Chip(props: {
 }) {
   return (
     <button
+      type="button"
       class="chip"
       style={props.isActive ? { "background-color": "#6e6e6e" } : {}}
       onClick={props.handleClick}

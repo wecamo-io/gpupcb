@@ -222,6 +222,7 @@ export default function Sidebar(props: {
       </aside>
 
       <button
+        type="button"
         class={`sidebar-toggle ${props.isRight ? "right" : "left"}`}
         style={{
           left: props.isRight

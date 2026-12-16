@@ -23,6 +23,7 @@ export default function ExpandableRow(props: {
         <td>
           <Show when={props.expandable}>
             <button
+              type="button"
               class="row-toggle"
               aria-label={props.expanded ? "Hide details" : "Show details"}
               aria-expanded={props.expanded}

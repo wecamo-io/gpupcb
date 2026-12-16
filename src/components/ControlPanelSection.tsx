@@ -144,6 +144,7 @@ export function ControlPanelSection() {
           <For each={["Small", "Medium", "Large"]}>
             {(option, index) => (
               <button
+                type="button"
                 class="panel-button grid-setting"
                 aria-pressed={density() === index() + 1}
                 onClick={() => handleSetGridDensity(index() + 1)}
@@ -275,7 +276,9 @@ export function ControlPanelSection() {
                           <th scope="col">Pin</th>
                           <For each={METHODS}>
                             {(method) => (
-                              <th scope="col" class="checkbox-cell">{method}</th>
+                              <th scope="col" class="checkbox-cell">
+                                {method}
+                              </th>
                             )}
                           </For>
                         </tr>

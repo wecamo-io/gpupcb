@@ -42,6 +42,7 @@ export default function ActiveTab(props: {
       onDragEnd={handleDragEnd}
     >
       <button
+        type="button"
         class="close-active-tab"
         aria-label={`Close ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
         onClick={(e) => handleCloseActiveTab(e)}
@@ -49,6 +50,7 @@ export default function ActiveTab(props: {
         <img src={x} alt="Close" width={12} height={12} />
       </button>
       <button
+        type="button"
         class="open-active-tab"
         aria-label={`Open ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
         onClick={() => props.selectTab(props.tabName)}

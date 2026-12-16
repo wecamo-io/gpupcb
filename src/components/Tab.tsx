@@ -47,6 +47,7 @@ export default function Tab(props: { name: TabName }) {
 
   return (
     <button
+      type="button"
       class="tab"
       aria-describedby={ARIA_DESCRIBEDBY[props.name]}
       onClick={() => {

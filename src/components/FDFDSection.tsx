@@ -48,6 +48,7 @@ export function FDFDSection() {
       >
         <div class="simulation-runner">
           <button
+            type="button"
             class="runner-button"
             onClick={() => setIsRunning(false)}
             disabled={isDisabled() || !isRunning()}
@@ -55,6 +56,7 @@ export function FDFDSection() {
             X
           </button>
           <button
+            type="button"
             class="runner-button"
             onClick={() => setIsRunning(true)}
             disabled={isDisabled() || isRunning()}
