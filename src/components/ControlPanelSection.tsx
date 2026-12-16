@@ -138,7 +138,7 @@ export function ControlPanelSection() {
       <Card
         title="Grid Density"
         hint={densityHint()}
-        class={board() ? "" : "board-empty"}
+        disabled={!board()}
       >
         <div class="grid-density-options">
           <For each={["Small", "Medium", "Large"]}>
@@ -162,7 +162,7 @@ export function ControlPanelSection() {
       <Card
         title="Method"
         hint={selectedMethod() ?? "not set"}
-        class={board() ? "" : "board-empty"}
+        disabled={!board()}
       >
         <div class="panel-content">
           <div class="panel-options">
@@ -187,7 +187,7 @@ export function ControlPanelSection() {
         hint={
           visualization() ? VISUALIZATION_LABELS[visualization()!] : "not set"
         }
-        class={board() ? "" : "board-empty"}
+        disabled={!board()}
       >
         <div class="panel-content">
           <div class="panel-options">
@@ -210,7 +210,7 @@ export function ControlPanelSection() {
       <Card
         title="Entrypoints"
         hint={entrypointsHint()}
-        class={board() ? "" : "board-empty"}
+        disabled={!board()}
       >
         <div class="panel-content">
           <div class="info-grid">
