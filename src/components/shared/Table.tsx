@@ -13,9 +13,20 @@ export default function Table<T>(props: {
   ariaLabel?: string;
   pagination?: Pagination<T>;
 }) {
+  let wrapRef!: HTMLDivElement;
+
+  const showMore = (pagination: Pagination<T>) => {
+    pagination.showMore();
+
+    // button unmounts after nothing else if left in remaining
+    // so focus its table parent back
+    if (pagination.remaining() === 0) wrapRef?.focus();
+  };
+
   return (
     <>
       <div
+        ref={(el) => (wrapRef = el)}
         class="board-table-wrap"
         role="region"
         tabIndex={0}
@@ -34,7 +45,7 @@ export default function Table<T>(props: {
         {(pagination) => (
           <ShowMore
             remaining={pagination().remaining()}
-            onClick={pagination().showMore}
+            onClick={() => showMore(pagination())}
           />
         )}
       </Show>
