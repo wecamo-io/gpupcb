@@ -18,6 +18,7 @@ import {
 import "./ParametersSection.css";
 import Card from "./shared/Card";
 import InfoItem from "./shared/InfoItem";
+import Table from "./shared/Table";
 import "./shared/Table.css";
 
 type SParameter = [number, number];
@@ -188,26 +189,24 @@ export function ParametersSection() {
           value={formatValue(parameters()?.standingWaveRatio)}
         ></InfoItem>
         <InfoItem label="S Parameters" value="">
-          <div class="board-table-wrap">
-            <table class="board-table board-table-nested">
-              <thead>
-                <tr>
-                  <th>S11</th>
-                  <th>S21</th>
-                  <th>S12</th>
-                  <th>S22</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{formatComplex(parameters()?.sParameters.s11)}</td>
-                  <td>{formatComplex(parameters()?.sParameters.s21)}</td>
-                  <td>{formatComplex(parameters()?.sParameters.s12)}</td>
-                  <td>{formatComplex(parameters()?.sParameters.s22)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <Table tableClass="board-table-nested">
+            <thead>
+              <tr>
+                <th>S11</th>
+                <th>S21</th>
+                <th>S12</th>
+                <th>S22</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{formatComplex(parameters()?.sParameters.s11)}</td>
+                <td>{formatComplex(parameters()?.sParameters.s21)}</td>
+                <td>{formatComplex(parameters()?.sParameters.s12)}</td>
+                <td>{formatComplex(parameters()?.sParameters.s22)}</td>
+              </tr>
+            </tbody>
+          </Table>
         </InfoItem>
       </Card>
 

@@ -16,6 +16,7 @@ import Card from "./shared/Card";
 import Expandable from "./shared/Expandable";
 import InfoItem from "./shared/InfoItem";
 import ShowMore from "./shared/ShowMore";
+import Table from "./shared/Table";
 import "./shared/Table.css";
 
 // values to match the Visualization enum in Rust backend
@@ -265,54 +266,48 @@ export function ControlPanelSection() {
 
                 return (
                   <Expandable title={net.name} hint={`${net.pins.length} pins`}>
-                    <div class="board-table-wrap">
-                      <table class="board-table">
-                        <thead>
-                          <tr>
-                            <th>Pin</th>
-                            <For each={METHODS}>
-                              {(method) => (
-                                <th class="checkbox-cell">{method}</th>
-                              )}
-                            </For>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <For each={pins.visible()}>
-                            {(pin) => {
-                              const entrypoint = { net: net.name, pin };
-
-                              return (
-                                <tr>
-                                  <td>{pinLabel(entrypoint)}</td>
-                                  <For each={METHODS}>
-                                    {(method) => (
-                                      <td class="checkbox-cell">
-                                        <input
-                                          class="panel-checkbox"
-                                          type="checkbox"
-                                          checked={isEntrypoint(method, pin)}
-                                          onChange={() =>
-                                            handleToggleEntrypoint(
-                                              method,
-                                              entrypoint,
-                                            )
-                                          }
-                                        />
-                                      </td>
-                                    )}
-                                  </For>
-                                </tr>
-                              );
-                            }}
+                    <Table pagination={pagination}>
+                      <thead>
+                        <tr>
+                          <th>Pin</th>
+                          <For each={METHODS}>
+                            {(method) => (
+                              <th class="checkbox-cell">{method}</th>
+                            )}
                           </For>
-                        </tbody>
-                      </table>
-                      <ShowMore
-                        remaining={pins.remaining()}
-                        onClick={pins.showMore}
-                      />
-                    </div>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <For each={pins.visible()}>
+                          {(pin) => {
+                            const entrypoint = { net: net.name, pin };
+
+                            return (
+                              <tr>
+                                <td>{pinLabel(entrypoint)}</td>
+                                <For each={METHODS}>
+                                  {(method) => (
+                                    <td class="checkbox-cell">
+                                      <input
+                                        class="panel-checkbox"
+                                        type="checkbox"
+                                        checked={isEntrypoint(method, pin)}
+                                        onChange={() =>
+                                          handleToggleEntrypoint(
+                                            method,
+                                            entrypoint,
+                                          )
+                                        }
+                                      />
+                                    </td>
+                                  )}
+                                </For>
+                              </tr>
+                            );
+                          }}
+                        </For>
+                      </tbody>
+                    </Table>
                   </Expandable>
                 );
               }}
