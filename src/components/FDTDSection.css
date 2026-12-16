@@ -45,7 +45,7 @@ input[name="timestep-number"] {
     -moz-appearance: textfield;
 }
 input[name="timestep-number"]:hover {
-    border-color: var(--primary-border-color);
+    border-color: var(--primary-text-color);
 }
 
 input[name="timestep-number"]:focus-visible {
