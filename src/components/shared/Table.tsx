@@ -10,11 +10,17 @@ import "./Table.css";
 export default function Table<T>(props: {
   children: JSXElement;
   tableClass?: string;
+  ariaLabel?: string;
   pagination?: Pagination<T>;
 }) {
   return (
     <>
-      <div class="board-table-wrap">
+      <div
+        class="board-table-wrap"
+        role="region"
+        tabIndex={0}
+        aria-label={props.ariaLabel}
+      >
         <table
           class={`board-table ${props.tableClass ? props.tableClass : ""}`}
         >
