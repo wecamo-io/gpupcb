@@ -154,7 +154,7 @@ export function ControlPanelSection() {
       : [density(), density(), density()].join(" × ");
 
   return (
-    <section class="control-panel">
+    <section class="control-panel" aria-label="Control panel">
       <Card title="Grid Density" hint={densityHint()} disabled={!board()}>
         <div class="grid-density-options">
           <For each={["Small", "Medium", "Large"]}>
@@ -244,6 +244,7 @@ export function ControlPanelSection() {
                           type="button"
                           class="entrypoint-chip"
                           title="Remove"
+                          aria-label={`Remove ${entrypoint.net} ${pinLabel(entrypoint)} from ${method}`}
                           onClick={() => {
                             removeSimulationEntrypoint(method, entrypoint);
                             setEntrypointStatus(
@@ -265,6 +266,7 @@ export function ControlPanelSection() {
             name="panel-search"
             type="search"
             placeholder="Search nets or components"
+            aria-label="Search nets or components"
             value={search()}
             onInput={(e) => {
               setSearch(e.currentTarget.value);
@@ -316,6 +318,7 @@ export function ControlPanelSection() {
                                       <input
                                         class="panel-checkbox"
                                         type="checkbox"
+                                        aria-label={`Select ${net.name} ${pinLabel(entrypoint)} for ${method}`}
                                         checked={isEntrypoint(method, pin)}
                                         onChange={() =>
                                           handleToggleEntrypoint(
