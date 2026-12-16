@@ -2,11 +2,6 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
-.tabs {
-    display: flex;
-    flex-wrap: wrap;
-}
-
 .tab {
     border: 1px solid var(--primary-border-color);
     padding: 0.1rem 0.5rem;
@@ -19,4 +14,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
+}
+.tab:hover {
+    background-color: var(--secondary-background);
 }

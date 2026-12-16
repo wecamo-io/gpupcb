@@ -121,6 +121,11 @@ button:hover {
     z-index: 999;
 }
 
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
