@@ -133,7 +133,7 @@ export function ControlPanelSection() {
       : [density(), density(), density()].join(" × ");
 
   return (
-    <section id="control-panel">
+    <section class="control-panel">
       <Card
         title="Grid Density"
         hint={densityHint()}

@@ -2,7 +2,7 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
-#control-panel {
+.control-panel {
     display: flex;
     flex-direction: column;
     gap: 1rem;
