@@ -9,11 +9,10 @@ import ExpandableRow from "../../shared/ExpandableRow";
 import { createExpansion } from "../../shared/expansion";
 import InfoItem from "../../shared/InfoItem";
 import { createPagination } from "../../shared/pagination";
-import ShowMore from "../../shared/ShowMore";
-import "../../shared/Table.css";
+import Table from "../../shared/Table.tsx";
 import "./Nets.css";
 
-function Table(props: {
+function NetsTable(props: {
   title: string;
   columns: string[];
   rows: (string | number)[][];
@@ -46,7 +45,7 @@ function Table(props: {
 function Nets(props: { net: Net }) {
   return (
     <>
-      <Table
+      <NetsTable
         title="Polygons"
         columns={["ID", "Type", "Layer", "Start", "Lines", "Curves"]}
         rows={props.net.polygons.map((polygon) => [
@@ -58,7 +57,7 @@ function Nets(props: { net: Net }) {
           polygon.curves.length,
         ])}
       />
-      <Table
+      <NetsTable
         title="Polyvoids"
         columns={["ID", "Start", "Lines", "Curves"]}
         rows={props.net.polyvoids.map((polyvoid) => [
@@ -68,7 +67,7 @@ function Nets(props: { net: Net }) {
           polyvoid.curves.length,
         ])}
       />
-      <Table
+      <NetsTable
         title="Polylines"
         columns={["ID", "Layer", "Width", "Start", "Lines", "Curves"]}
         rows={props.net.polylines.map((polyline) => [
@@ -144,60 +143,53 @@ export default function NetsSection(props: { board: Board }) {
               }}
             />
 
-            <div class="board-table-wrap">
-              <table class="board-table">
-                <thead>
-                  <tr>
-                    <For
-                      each={[
-                        "",
-                        "",
-                        "Name",
-                        "Pins",
-                        "Vias",
-                        "Segments",
-                        "Unrouted",
-                        "Arcs",
-                        "Polygons",
-                        "Polyvoids",
-                        "Polylines",
-                      ]}
-                    >
-                      {(name) => <th>{name}</th>}
-                    </For>
-                  </tr>
-                </thead>
-                <tbody>
-                  <For each={pagination.visible()}>
-                    {({ net, number }) => (
-                      <ExpandableRow
-                        expandable={hasShapes(net)}
-                        expanded={expansion.isExpanded(number)}
-                        onToggle={() => expansion.toggle(number)}
-                        colSpan={11}
-                        details={<Nets net={net} />}
-                      >
-                        <td>{number}</td>
-                        <td>{net.name}</td>
-                        <td>{net.pins.length}</td>
-                        <td>{net.vias.length}</td>
-                        <td>{net.segments.length}</td>
-                        <td>{net.unroutedSegments.length}</td>
-                        <td>{net.arcs.length}</td>
-                        <td>{net.polygons.length}</td>
-                        <td>{net.polyvoids.length}</td>
-                        <td>{net.polylines.length}</td>
-                      </ExpandableRow>
-                    )}
+            <Table pagination={pagination}>
+              <thead>
+                <tr>
+                  <For
+                    each={[
+                      "",
+                      "",
+                      "Name",
+                      "Pins",
+                      "Vias",
+                      "Segments",
+                      "Unrouted",
+                      "Arcs",
+                      "Polygons",
+                      "Polyvoids",
+                      "Polylines",
+                    ]}
+                  >
+                    {(name) => <th>{name}</th>}
                   </For>
-                </tbody>
-              </table>
-
-              <ShowMore
-                remaining={pagination.remaining()}
-                onClick={pagination.showMore}
-              />
-            </div>
+                </tr>
+              </thead>
+              <tbody>
+                <For each={pagination.visible()}>
+                  {({ net, number }) => (
+                    <ExpandableRow
+                      expandable={hasShapes(net)}
+                      expanded={expansion.isExpanded(number)}
+                      onToggle={() => expansion.toggle(number)}
+                      colSpan={11}
+                      details={<Nets net={net} />}
+                    >
+                      <td>{number}</td>
+                      <td>{net.name}</td>
+                      <td>{net.pins.length}</td>
+                      <td>{net.vias.length}</td>
+                      <td>{net.segments.length}</td>
+                      <td>{net.unroutedSegments.length}</td>
+                      <td>{net.arcs.length}</td>
+                      <td>{net.polygons.length}</td>
+                      <td>{net.polyvoids.length}</td>
+                      <td>{net.polylines.length}</td>
+                    </ExpandableRow>
+                  )}
+                </For>
+              </tbody>
+            </Table>
           </>
         )}
       </Show>

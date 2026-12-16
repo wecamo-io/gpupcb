@@ -9,8 +9,7 @@ import ExpandableRow from "../../shared/ExpandableRow";
 import { createExpansion } from "../../shared/expansion";
 import InfoItem from "../../shared/InfoItem";
 import { createPagination } from "../../shared/pagination";
-import ShowMore from "../../shared/ShowMore";
-import "../../shared/Table.css";
+import Table from "../../shared/Table";
 import "./Padstacks.css";
 
 function Pads(props: { padstack: Padstack }) {
@@ -81,39 +80,32 @@ export default function PadstacksSection(props: { board: Board }) {
               <InfoItem label="Pads" value={String(padstacksStats().pads)} />
             </div>
 
-            <div class="board-table-wrap">
-              <table class="board-table">
-                <thead>
-                  <tr>
-                    <For each={["", "ID", "Drill", "Pads"]}>
-                      {(name) => <th>{name}</th>}
-                    </For>
-                  </tr>
-                </thead>
-                <tbody>
-                  <For each={pagination.visible()}>
-                    {(padstack) => (
-                      <ExpandableRow
-                        expandable={padstack.pads.length > 0}
-                        expanded={expansion.isExpanded(padstack.id)}
-                        onToggle={() => expansion.toggle(padstack.id)}
-                        colSpan={4}
-                        details={<Pads padstack={padstack} />}
-                      >
-                        <td>{padstack.id}</td>
-                        <td>{padstack.drill}</td>
-                        <td>{padstack.pads.length}</td>
-                      </ExpandableRow>
-                    )}
+            <Table pagination={pagination}>
+              <thead>
+                <tr>
+                  <For each={["", "ID", "Drill", "Pads"]}>
+                    {(name) => <th>{name}</th>}
                   </For>
-                </tbody>
-              </table>
-
-              <ShowMore
-                remaining={pagination.remaining()}
-                onClick={pagination.showMore}
-              />
-            </div>
+                </tr>
+              </thead>
+              <tbody>
+                <For each={pagination.visible()}>
+                  {(padstack) => (
+                    <ExpandableRow
+                      expandable={padstack.pads.length > 0}
+                      expanded={expansion.isExpanded(padstack.id)}
+                      onToggle={() => expansion.toggle(padstack.id)}
+                      colSpan={4}
+                      details={<Pads padstack={padstack} />}
+                    >
+                      <td>{padstack.id}</td>
+                      <td>{padstack.drill}</td>
+                      <td>{padstack.pads.length}</td>
+                    </ExpandableRow>
+                  )}
+                </For>
+              </tbody>
+            </Table>
           </>
         )}
       </Show>

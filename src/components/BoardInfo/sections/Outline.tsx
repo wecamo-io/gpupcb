@@ -6,7 +6,7 @@ import { createEffect, createMemo, For, Show } from "solid-js";
 import type { Board, Perimeter } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import InfoItem from "../../shared/InfoItem";
-import "../../shared/Table.css";
+import Table from "../../shared/Table";
 import "./Outline.css";
 
 const CANVAS_WIDTH = 600;
@@ -129,35 +129,33 @@ export default function OutlineSection(props: { board: Board }) {
               }
             />
 
-            <div class="board-table-wrap">
-              <table class="board-table outline-table">
-                <tr>
-                  <For each={["", "Type", "Start", "End", "Center"]}>
-                    {(name) => <th>{name}</th>}
-                  </For>
-                </tr>
-
-                <For each={outline()}>
-                  {(perimeter, index) => (
-                    <tr>
-                      <td>{index() + 1}</td>
-                      <td>{perimeter.type === "segment" ? "Line" : "Arc"}</td>
-                      <td>
-                        {fmt(perimeter.x1)}, {fmt(perimeter.y1)}
-                      </td>
-                      <td>
-                        {fmt(perimeter.x2)}, {fmt(perimeter.y2)}
-                      </td>
-                      <td>
-                        {perimeter.type === "segment"
-                          ? "—"
-                          : `${fmt(perimeter.type.arc.xc)}, ${fmt(perimeter.type.arc.yc)}`}
-                      </td>
-                    </tr>
-                  )}
+            <Table tableClass="outline-table">
+              <tr>
+                <For each={["", "Type", "Start", "End", "Center"]}>
+                  {(name) => <th>{name}</th>}
                 </For>
-              </table>
-            </div>
+              </tr>
+
+              <For each={outline()}>
+                {(perimeter, index) => (
+                  <tr>
+                    <td>{index() + 1}</td>
+                    <td>{perimeter.type === "segment" ? "Line" : "Arc"}</td>
+                    <td>
+                      {fmt(perimeter.x1)}, {fmt(perimeter.y1)}
+                    </td>
+                    <td>
+                      {fmt(perimeter.x2)}, {fmt(perimeter.y2)}
+                    </td>
+                    <td>
+                      {perimeter.type === "segment"
+                        ? "—"
+                        : `${fmt(perimeter.type.arc.xc)}, ${fmt(perimeter.type.arc.yc)}`}
+                    </td>
+                  </tr>
+                )}
+              </For>
+            </Table>
           </>
         )}
       </Show>

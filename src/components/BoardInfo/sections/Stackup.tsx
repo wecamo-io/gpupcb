@@ -6,7 +6,7 @@ import { createMemo, For, Show } from "solid-js";
 import type { Board, Layer } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import InfoItem from "../../shared/InfoItem";
-import "../../shared/Table.css";
+import Table from "../../shared/Table";
 import "./Stackup.css";
 
 export default function StackupSection(props: { board: Board }) {
@@ -91,39 +91,37 @@ export default function StackupSection(props: { board: Board }) {
               </For>
             </div>
 
-            <div class="board-table-wrap">
-              <table class="board-table stackup-table">
-                <tr>
-                  <For
-                    each={[
-                      "",
-                      "Name",
-                      "Type",
-                      "Material",
-                      "Thickness",
-                      "Properties",
-                    ]}
-                  >
-                    {(name) => <th>{name}</th>}
-                  </For>
-                </tr>
-
-                <For each={stackup()}>
-                  {(layer, index) => (
-                    <tr>
-                      <td>{index() + 1}</td>
-                      <td>{layer.layerName}</td>
-                      <td class="stackup-kind">{getLayerKind(layer)}</td>
-                      <td>{getMaterial(layer)}</td>
-                      <td>
-                        {fmt(layer.thickness)} {unit()}
-                      </td>
-                      <td>{getProperties(layer)}</td>
-                    </tr>
-                  )}
+            <Table tableClass="stackup-table">
+              <tr>
+                <For
+                  each={[
+                    "",
+                    "Name",
+                    "Type",
+                    "Material",
+                    "Thickness",
+                    "Properties",
+                  ]}
+                >
+                  {(name) => <th>{name}</th>}
                 </For>
-              </table>
-            </div>
+              </tr>
+
+              <For each={stackup()}>
+                {(layer, index) => (
+                  <tr>
+                    <td>{index() + 1}</td>
+                    <td>{layer.layerName}</td>
+                    <td class="stackup-kind">{getLayerKind(layer)}</td>
+                    <td>{getMaterial(layer)}</td>
+                    <td>
+                      {fmt(layer.thickness)} {unit()}
+                    </td>
+                    <td>{getProperties(layer)}</td>
+                  </tr>
+                )}
+              </For>
+            </Table>
           </>
         )}
       </Show>

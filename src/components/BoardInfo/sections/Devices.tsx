@@ -7,8 +7,7 @@ import type { Board } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import InfoItem from "../../shared/InfoItem";
 import { createPagination } from "../../shared/pagination";
-import ShowMore from "../../shared/ShowMore";
-import "../../shared/Table.css";
+import Table from "../../shared/Table";
 import "./Devices.css";
 
 export default function DevicesSection(props: { board: Board }) {
@@ -70,33 +69,26 @@ export default function DevicesSection(props: { board: Board }) {
               }}
             />
 
-            <div class="board-table-wrap">
-              <table class="board-table">
-                <thead>
-                  <tr>
-                    <For each={["", "Reference", "Layer"]}>
-                      {(name) => <th>{name}</th>}
-                    </For>
-                  </tr>
-                </thead>
-                <tbody>
-                  <For each={pagination.visible()}>
-                    {({ device, number }) => (
-                      <tr>
-                        <td>{number}</td>
-                        <td>{device.reference}</td>
-                        <td>{device.layer}</td>
-                      </tr>
-                    )}
+            <Table pagination={pagination}>
+              <thead>
+                <tr>
+                  <For each={["", "Reference", "Layer"]}>
+                    {(name) => <th>{name}</th>}
                   </For>
-                </tbody>
-              </table>
-
-              <ShowMore
-                remaining={pagination.remaining()}
-                onClick={pagination.showMore}
-              />
-            </div>
+                </tr>
+              </thead>
+              <tbody>
+                <For each={pagination.visible()}>
+                  {({ device, number }) => (
+                    <tr>
+                      <td>{number}</td>
+                      <td>{device.reference}</td>
+                      <td>{device.layer}</td>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
+            </Table>
           </>
         )}
       </Show>
