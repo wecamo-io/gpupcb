@@ -16,7 +16,12 @@ export default function Warning({
     <div class="warning">
       <img src={warning} alt="warning" height={16} width={16} />
       <p>{message}</p>
-      <button class="close-warning" onClick={handleClose}>
+      <button
+        type="button"
+        class="close-warning"
+        aria-label="Dismiss warning"
+        onClick={handleClose}
+      >
         x
       </button>
     </div>
