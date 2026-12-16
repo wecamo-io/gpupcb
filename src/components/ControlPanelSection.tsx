@@ -90,6 +90,18 @@ export function ControlPanelSection() {
       ? removeSimulationEntrypoint(method, entrypoint)
       : handleAddSimulationEntrypoint(method, entrypoint);
 
+  const handleOnKeyDown = (
+    e: KeyboardEvent,
+    method: Method,
+    entrypoint: Entrypoint,
+  ) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+
+      handleToggleEntrypoint(method, entrypoint);
+    }
+  };
+
   const nets = createMemo(() => {
     const matches = (text: string): boolean =>
       text.toLowerCase().includes(query);
@@ -135,11 +147,7 @@ export function ControlPanelSection() {
 
   return (
     <section class="control-panel">
-      <Card
-        title="Grid Density"
-        hint={densityHint()}
-        disabled={!board()}
-      >
+      <Card title="Grid Density" hint={densityHint()} disabled={!board()}>
         <div class="grid-density-options">
           <For each={["Small", "Medium", "Large"]}>
             {(option, index) => (
@@ -207,11 +215,7 @@ export function ControlPanelSection() {
         </div>
       </Card>
 
-      <Card
-        title="Entrypoints"
-        hint={entrypointsHint()}
-        disabled={!board()}
-      >
+      <Card title="Entrypoints" hint={entrypointsHint()} disabled={!board()}>
         <div class="panel-content">
           <div class="info-grid">
             <For each={METHODS}>
@@ -303,6 +307,9 @@ export function ControlPanelSection() {
                                             method,
                                             entrypoint,
                                           )
+                                        }
+                                        onKeyDown={(e) =>
+                                          handleOnKeyDown(e, method, entrypoint)
                                         }
                                       />
                                     </td>
