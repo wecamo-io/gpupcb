@@ -99,7 +99,7 @@ export default function StackupSection(props: { board: Board }) {
                 <tr>
                   <For
                     each={[
-                      "",
+                      "#",
                       "Name",
                       "Type",
                       "Material",

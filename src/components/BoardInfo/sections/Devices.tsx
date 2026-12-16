@@ -77,7 +77,7 @@ export default function DevicesSection(props: { board: Board }) {
             <Table ariaLabel="Devices" pagination={pagination}>
               <thead>
                 <tr>
-                  <For each={["", "Reference", "Layer"]}>
+                  <For each={["#", "Reference", "Layer"]}>
                     {(name) => <th scope="col">{name}</th>}
                   </For>
                 </tr>

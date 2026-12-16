@@ -164,7 +164,7 @@ export default function NetsSection(props: { board: Board }) {
                   <For
                     each={[
                       "",
-                      "",
+                      "#",
                       "Name",
                       "Pins",
                       "Vias",
@@ -176,7 +176,7 @@ export default function NetsSection(props: { board: Board }) {
                       "Polylines",
                     ]}
                   >
-                    {(name) => <th scope="col">{name}</th>}
+                    {(name) => <th scope="col">{name || <span class="visually-hidden">Expand</span>}</th>}
                   </For>
                 </tr>
               </thead>

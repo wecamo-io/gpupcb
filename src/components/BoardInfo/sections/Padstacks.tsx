@@ -94,7 +94,7 @@ export default function PadstacksSection(props: { board: Board }) {
               <thead>
                 <tr>
                   <For each={["", "ID", "Drill", "Pads"]}>
-                    {(name) => <th scope="col">{name}</th>}
+                    {(name) => <th scope="col">{name || <span class="visually-hidden">Expand</span>}</th>}
                   </For>
                 </tr>
               </thead>
