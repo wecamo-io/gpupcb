@@ -36,6 +36,14 @@ export function FDFDSection() {
   const isDisabled = (): boolean =>
     !board() || selectedMethod() !== Method.FDFD;
 
+  const hint = (): string => {
+    if (!board()) return "No board";
+
+    if (selectedMethod() !== Method.FDTD) return "Select FDFD method";
+
+    return isRunning() ? "Simulation running" : "Start simulation";
+  };
+
   const forwardFrequency = async (input: HTMLInputElement) => {
     const value = Number(input.value);
     // isNan check in case user types non-number value
@@ -58,10 +66,7 @@ export function FDFDSection() {
       class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}
       aria-label="FDTD simulation"
     >
-      <Card
-        title="FDFD Simulation Runner"
-        hint={isRunning() ? "Simulation Running" : "Start Simulation"}
-      >
+      <Card title="FDFD Simulation Runner" hint={hint()}>
         <div class="simulation-runner">
           <button
             type="button"
