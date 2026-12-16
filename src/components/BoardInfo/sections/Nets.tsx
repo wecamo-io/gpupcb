@@ -133,7 +133,7 @@ export default function NetsSection(props: { board: Board }) {
             </div>
 
             <input
-              class="nets-search"
+              name="nets-search"
               type="search"
               placeholder="Search nets"
               value={search()}
