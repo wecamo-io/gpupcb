@@ -9,6 +9,11 @@
     padding: 2rem;
 }
 
+.parameters .info-item,
+.parameters .board-table-wrap {
+    border-color: var(--third-border-color);
+}
+
 .parameters.no-board .panel-card,
 .parameters.no-board .info-item {
     border-style: dashed;
