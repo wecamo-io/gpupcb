@@ -55,7 +55,7 @@ export function FDFDSection() {
     input.value = String(clamped);
 
     const result = isTauri()
-      ? await invoke<number>("set_freqeuency", { value: clamped })
+      ? await invoke<number>("set_frequency", { value: clamped })
       : set_frequency_with_wasm(clamped);
 
     setFrequency(result);
