@@ -26,6 +26,10 @@
     background: rgb(from var(--primary-text-color) r g b / 5%);
 }
 
+.info-summary:focus-visible {
+    outline-offset: -3px;
+}
+
 .info-title {
     font-weight: 600;
 }
