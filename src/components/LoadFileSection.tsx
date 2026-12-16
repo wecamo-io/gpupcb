@@ -223,7 +223,8 @@ export default function LoadFileSection() {
   };
 
   return (
-    <section class="file-loading">
+    <section class="file-loading" aria-label="Load file">
+      <h3 class="visually-hidden">Load file</h3>
       <Show when={isLoading()}>
         <Loading />
       </Show>
