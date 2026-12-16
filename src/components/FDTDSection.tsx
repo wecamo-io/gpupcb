@@ -21,6 +21,19 @@ export function FDTDSection() {
   const { board } = useBoardContext();
   const { selectedMethod } = useSimulationContext();
 
+  let startButton!: HTMLButtonElement;
+  let stopButton!: HTMLButtonElement;
+
+  const startSimulation = () => {
+    setIsRunning(true);
+    stopButton?.focus();
+  };
+
+  const stopSimulation = () => {
+    setIsRunning(false);
+    startButton?.focus();
+  };
+
   const isDisabled = (): boolean =>
     !board() || selectedMethod() !== Method.FDTD;
 
@@ -61,7 +74,8 @@ export function FDTDSection() {
             type="button"
             class="runner-button"
             aria-label="Stop simulation"
-            onClick={() => setIsRunning(false)}
+            ref={stopButton}
+            onClick={stopSimulation}
             disabled={isDisabled() || !isRunning()}
           >
             X
@@ -70,7 +84,8 @@ export function FDTDSection() {
             type="button"
             class="runner-button"
             aria-label="Start simulation"
-            onClick={() => setIsRunning(true)}
+            ref={startButton}
+            onClick={startSimulation}
             disabled={isDisabled() || isRunning()}
           >
             ▶
