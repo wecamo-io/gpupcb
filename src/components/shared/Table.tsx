@@ -24,6 +24,9 @@ export default function Table<T>(props: {
         <table
           class={`board-table ${props.tableClass ? props.tableClass : ""}`}
         >
+          <Show when={props.ariaLabel}>
+            <caption class="visually-hidden">{props.ariaLabel}</caption>
+          </Show>
           {props.children}
         </table>
       </div>
