@@ -40,6 +40,7 @@ export function ControlPanelSection() {
     null,
   );
   const [search, setSearch] = createSignal("");
+  const [entrypointStatus, setEntrypointStatus] = createSignal("");
   const {
     board,
     entrypoints,
@@ -85,10 +86,17 @@ export function ControlPanelSection() {
     addSimulationEntrypoint(method, result);
   };
 
-  const handleToggleEntrypoint = (method: Method, entrypoint: Entrypoint) =>
-    isEntrypoint(method, entrypoint.pin)
-      ? removeSimulationEntrypoint(method, entrypoint)
-      : handleAddSimulationEntrypoint(method, entrypoint);
+  const handleToggleEntrypoint = (method: Method, entrypoint: Entrypoint) => {
+    const label = `${entrypoint.net} ${pinLabel(entrypoint)}`;
+
+    if (isEntrypoint(method, entrypoint.pin)) {
+      removeSimulationEntrypoint(method, entrypoint);
+      setEntrypointStatus(`Removed ${label} from ${method}`);
+    } else {
+      handleAddSimulationEntrypoint(method, entrypoint);
+      setEntrypointStatus(`Added ${label} to ${method}`);
+    }
+  };
 
   const handleOnKeyDown = (
     e: KeyboardEvent,
@@ -236,9 +244,12 @@ export function ControlPanelSection() {
                           type="button"
                           class="entrypoint-chip"
                           title="Remove"
-                          onClick={() =>
-                            removeSimulationEntrypoint(method, entrypoint)
-                          }
+                          onClick={() => {
+                            removeSimulationEntrypoint(method, entrypoint);
+                            setEntrypointStatus(
+                              `Removed ${entrypoint.net} ${pinLabel(entrypoint)} from ${method}`,
+                            );
+                          }}
                         >
                           {entrypoint.net}: {pinLabel(entrypoint)} ×
                         </button>
@@ -260,6 +271,10 @@ export function ControlPanelSection() {
               pagination.reset();
             }}
           />
+
+          <div role="status" class="visually-hidden">
+            {entrypointStatus()}
+          </div>
 
           <div class="entrypoint-nets">
             <For
