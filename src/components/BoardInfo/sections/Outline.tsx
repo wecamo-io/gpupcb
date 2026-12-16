@@ -129,7 +129,10 @@ export default function OutlineSection(props: { board: Board }) {
               }
             />
 
-            <Table tableClass="outline-table">
+            <Table
+              tableClass="outline-table"
+              ariaLabel="Outline segments"
+            >
               <tr>
                 <For each={["", "Type", "Start", "End", "Center"]}>
                   {(name) => <th>{name}</th>}

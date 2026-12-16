@@ -91,7 +91,10 @@ export default function StackupSection(props: { board: Board }) {
               </For>
             </div>
 
-            <Table tableClass="stackup-table">
+            <Table
+              tableClass="stackup-table"
+              ariaLabel="Stackup layers"
+            >
               <tr>
                 <For
                   each={[

@@ -189,7 +189,10 @@ export function ParametersSection() {
           value={formatValue(parameters()?.standingWaveRatio)}
         ></InfoItem>
         <InfoItem label="S Parameters" value="">
-          <Table tableClass="board-table-nested">
+          <Table
+            tableClass="board-table-nested"
+            ariaLabel="S parameters"
+          >
             <thead>
               <tr>
                 <th>S11</th>

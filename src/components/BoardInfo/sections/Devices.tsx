@@ -69,7 +69,7 @@ export default function DevicesSection(props: { board: Board }) {
               }}
             />
 
-            <Table pagination={pagination}>
+            <Table ariaLabel="Devices" pagination={pagination}>
               <thead>
                 <tr>
                   <For each={["", "Reference", "Layer"]}>

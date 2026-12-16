@@ -143,7 +143,7 @@ export default function NetsSection(props: { board: Board }) {
               }}
             />
 
-            <Table pagination={pagination}>
+            <Table ariaLabel="Nets" pagination={pagination}>
               <thead>
                 <tr>
                   <For

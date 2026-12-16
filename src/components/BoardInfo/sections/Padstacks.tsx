@@ -80,7 +80,7 @@ export default function PadstacksSection(props: { board: Board }) {
               <InfoItem label="Pads" value={String(padstacksStats().pads)} />
             </div>
 
-            <Table pagination={pagination}>
+            <Table ariaLabel="Padstacks" pagination={pagination}>
               <thead>
                 <tr>
                   <For each={["", "ID", "Drill", "Pads"]}>
