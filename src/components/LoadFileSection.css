@@ -25,13 +25,6 @@ input[name="hyperlynx-file"] {
     cursor: pointer;
 }
 
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-}
-
 .drop-zone p {
     color: var(--secondary-text-color);
 }
