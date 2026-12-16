@@ -22,23 +22,32 @@ function NetsTable(props: {
       <div class="nets-table-title">
         {props.title} ({props.rows.length})
       </div>
-      <table class="board-table board-table-nested">
-        <caption class="visually-hidden">{props.title}</caption>
-        <thead>
-          <tr>
-            <For each={props.columns}>{(name) => <th scope="col">{name}</th>}</For>
-          </tr>
-        </thead>
-        <tbody>
-          <For each={props.rows}>
-            {(row) => (
-              <tr>
-                <For each={row}>{(value) => <td>{value}</td>}</For>
-              </tr>
-            )}
-          </For>
-        </tbody>
-      </table>
+      <div
+        class="board-table-wrap"
+        role="region"
+        tabIndex={0}
+        aria-label={props.title}
+      >
+        <table class="board-table board-table-nested">
+          <caption class="visually-hidden">{props.title}</caption>
+          <thead>
+            <tr>
+              <For each={props.columns}>
+                {(name) => <th scope="col">{name}</th>}
+              </For>
+            </tr>
+          </thead>
+          <tbody>
+            <For each={props.rows}>
+              {(row) => (
+                <tr>
+                  <For each={row}>{(value) => <td>{value}</td>}</For>
+                </tr>
+              )}
+            </For>
+          </tbody>
+        </table>
+      </div>
     </Show>
   );
 }

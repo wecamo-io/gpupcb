@@ -14,31 +14,38 @@ import "./Padstacks.css";
 
 function Pads(props: { padstack: Padstack }) {
   return (
-    <table class="board-table board-table-nested">
-      <caption class="visually-hidden">
-        Pads of padstack {props.padstack.id}
-      </caption>
-      <thead>
-        <tr>
-          <For each={["Layer", "Shape", "Size X", "Size Y", "Angle"]}>
-            {(name) => <th scope="col">{name}</th>}
+    <div
+      class="board-table-wrap"
+      role="region"
+      tabIndex={0}
+      aria-label={`Pads of padstack ${props.padstack.id}`}
+    >
+      <table class="board-table board-table-nested">
+        <caption class="visually-hidden">
+          Pads of padstack {props.padstack.id}
+        </caption>
+        <thead>
+          <tr>
+            <For each={["Layer", "Shape", "Size X", "Size Y", "Angle"]}>
+              {(name) => <th scope="col">{name}</th>}
+            </For>
+          </tr>
+        </thead>
+        <tbody>
+          <For each={props.padstack.pads}>
+            {(pad) => (
+              <tr>
+                <td>{pad.layer}</td>
+                <td>{pad.shape}</td>
+                <td>{pad.sizeX}</td>
+                <td>{pad.sizeY}</td>
+                <td>{pad.angle}</td>
+              </tr>
+            )}
           </For>
-        </tr>
-      </thead>
-      <tbody>
-        <For each={props.padstack.pads}>
-          {(pad) => (
-            <tr>
-              <td>{pad.layer}</td>
-              <td>{pad.shape}</td>
-              <td>{pad.sizeX}</td>
-              <td>{pad.sizeY}</td>
-              <td>{pad.angle}</td>
-            </tr>
-          )}
-        </For>
-      </tbody>
-    </table>
+        </tbody>
+      </table>
+    </div>
   );
 }
 
