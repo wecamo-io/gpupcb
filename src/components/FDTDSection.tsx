@@ -17,11 +17,20 @@ const MAX: number = 100;
 export function FDTDSection() {
   const [timestep, setTimestep] = createSignal<number>(0);
   const [isRunning, setIsRunning] = createSignal<boolean>(false);
+  const [timestepStatus, setTimestepStatus] = createSignal<string>("");
   const { board } = useBoardContext();
   const { selectedMethod } = useSimulationContext();
 
   const isDisabled = (): boolean =>
     !board() || selectedMethod() !== Method.FDTD;
+
+  const hint = (): string => {
+    if (!board()) return "No board";
+
+    if (selectedMethod() !== Method.FDTD) return "Select FDTD method";
+
+    return isRunning() ? "Simulation running" : "Start simulation";
+  };
 
   const forwardTimestep = async (input: HTMLInputElement) => {
     const value = Number(input.value);
@@ -38,14 +47,15 @@ export function FDTDSection() {
       : set_timestep_with_wasm(clamped);
 
     setTimestep(result);
+    setTimestepStatus(`Timestep ${result} Δt`);
   };
 
   return (
-    <section class={`fdtd-panel ${isDisabled() ? "no-board" : ""}`}>
-      <Card
-        title="FDTD Simulation Runner"
-        hint={isRunning() ? "Simulation Running" : "Start Simulation"}
-      >
+    <section
+      class={`fdtd-panel ${isDisabled() ? "no-board" : ""}`}
+      aria-label="FDTD simulation"
+    >
+      <Card title="FDTD Simulation Runner" hint={hint()}>
         <div class="simulation-runner">
           <button
             type="button"
@@ -70,6 +80,11 @@ export function FDTDSection() {
         <div role="status" class="visually-hidden">
           {isRunning() ? "Simulation running" : "Simulation stopped"}
         </div>
+
+        <div role="status" class="visually-hidden">
+          {timestepStatus()}
+        </div>
+
         <InfoItem label="Timestep" value="">
           <div class="fdtd-value-setting">
             <input
@@ -80,6 +95,9 @@ export function FDTDSection() {
               max={MAX}
               onInput={(e) => setTimestep(Number(e.target.value))}
               onBlur={(e) => forwardTimestep(e.currentTarget)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") forwardTimestep(e.currentTarget);
+              }}
               value={timestep()}
               disabled={isDisabled()}
             />
