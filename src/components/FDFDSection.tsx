@@ -66,7 +66,7 @@ export function FDFDSection() {
           <div class="fdfd-value-setting">
             <input
               type="number"
-              id="frequency-number"
+              name="frequency-number"
               min={MIN}
               max={MAX}
               onInput={(e) => setFrequency(Number(e.target.value))}
@@ -80,7 +80,7 @@ export function FDFDSection() {
             </div>
             <input
               type="range"
-              id="frequency-range"
+              name="frequency-range"
               min={MIN}
               max={MAX}
               onInput={(e) => forwardFrequency(e.currentTarget)}
