@@ -278,6 +278,12 @@ export function ControlPanelSection() {
             {entrypointStatus()}
           </div>
 
+          <div role="status" class="visually-hidden">
+            {nets().length === 0
+              ? "No nets match"
+              : `${nets().length} ${nets().length === 1 ? "net" : "nets"} match`}
+          </div>
+
           <div class="entrypoint-nets">
             <For
               each={pagination.visible()}
