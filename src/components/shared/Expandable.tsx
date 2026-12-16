@@ -26,7 +26,7 @@ export default function Expandable(props: {
           width={12}
           style={{ rotate: isOpen() ? "90deg" : "0deg" }}
         />
-        <span class="info-title">{props.title}</span>
+        <h3 class="info-title">{props.title}</h3>
         <span class="info-hint">{props.hint}</span>
       </summary>
 
