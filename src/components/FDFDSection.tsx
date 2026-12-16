@@ -39,7 +39,7 @@ export function FDFDSection() {
   const hint = (): string => {
     if (!board()) return "No board";
 
-    if (selectedMethod() !== Method.FDTD) return "Select FDFD method";
+    if (selectedMethod() !== Method.FDFD) return "Select FDFD method";
 
     return isRunning() ? "Simulation running" : "Start simulation";
   };
@@ -64,7 +64,7 @@ export function FDFDSection() {
   return (
     <section
       class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}
-      aria-label="FDTD simulation"
+      aria-label="FDFD simulation"
     >
       <Card title="FDFD Simulation Runner" hint={hint()}>
         <div class="simulation-runner">
@@ -99,6 +99,9 @@ export function FDFDSection() {
               max={MAX}
               onInput={(e) => setFrequency(Number(e.target.value))}
               onBlur={(e) => forwardFrequency(e.currentTarget)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") forwardFrequency(e.currentTarget);
+              }}
               value={frequency()}
               disabled={isDisabled()}
             />
