@@ -50,6 +50,7 @@ export function FDTDSection() {
           <button
             type="button"
             class="runner-button"
+            aria-label="Stop simulation"
             onClick={() => setIsRunning(false)}
             disabled={isDisabled() || !isRunning()}
           >
@@ -58,17 +59,23 @@ export function FDTDSection() {
           <button
             type="button"
             class="runner-button"
+            aria-label="Start simulation"
             onClick={() => setIsRunning(true)}
             disabled={isDisabled() || isRunning()}
           >
             ▶
           </button>
         </div>
+
+        <div role="status" class="visually-hidden">
+          {isRunning() ? "Simulation running" : "Simulation stopped"}
+        </div>
         <InfoItem label="Timestep" value="">
           <div class="fdtd-value-setting">
             <input
               type="number"
               name="timestep-number"
+              aria-label="Timestep"
               min={MIN}
               max={MAX}
               onInput={(e) => setTimestep(Number(e.target.value))}
@@ -83,6 +90,7 @@ export function FDTDSection() {
             <input
               type="range"
               name="timestep-range"
+              aria-label="Timestep"
               min={MIN}
               max={MAX}
               onInput={(e) => forwardTimestep(e.currentTarget)}

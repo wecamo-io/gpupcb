@@ -25,7 +25,7 @@
 input[name="timestep-number"] {
     padding: 0.4rem 0.6rem;
     text-align: center;
-    border: 1px solid var(--secondary-border-color);
+    border: 1px solid var(--third-border-color);
     background: none;
     color: var(--primary-text-color);
     font: inherit;
@@ -47,7 +47,6 @@ input[name="timestep-number"]:hover {
 }
 
 input[name="timestep-number"]:focus-visible {
-    outline: none;
     border-color: var(--primary-border-color);
 }
 
