@@ -41,7 +41,10 @@ export function FDFDSection() {
   };
 
   return (
-    <section class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}>
+    <section
+      class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}
+      aria-label="FDTD simulation"
+    >
       <Card
         title="FDFD Simulation Runner"
         hint={isRunning() ? "Simulation Running" : "Start Simulation"}
@@ -50,6 +53,7 @@ export function FDFDSection() {
           <button
             type="button"
             class="runner-button"
+            aria-label="Stop simulation"
             onClick={() => setIsRunning(false)}
             disabled={isDisabled() || !isRunning()}
           >
@@ -58,6 +62,7 @@ export function FDFDSection() {
           <button
             type="button"
             class="runner-button"
+            aria-label="Start simulation"
             onClick={() => setIsRunning(true)}
             disabled={isDisabled() || isRunning()}
           >
@@ -69,6 +74,7 @@ export function FDFDSection() {
             <input
               type="number"
               name="frequency-number"
+              aria-label="Timestep"
               min={MIN}
               max={MAX}
               onInput={(e) => setFrequency(Number(e.target.value))}
@@ -83,6 +89,7 @@ export function FDFDSection() {
             <input
               type="range"
               name="frequency-range"
+              aria-label="Timestep"
               min={MIN}
               max={MAX}
               onInput={(e) => forwardFrequency(e.currentTarget)}
