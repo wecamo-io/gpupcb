@@ -94,7 +94,7 @@ export function FDFDSection() {
             <input
               type="number"
               name="frequency-number"
-              aria-label="Timestep"
+              aria-label="Frequency"
               min={MIN}
               max={MAX}
               onInput={(e) => setFrequency(Number(e.target.value))}
@@ -112,7 +112,7 @@ export function FDFDSection() {
             <input
               type="range"
               name="frequency-range"
-              aria-label="Timestep"
+              aria-label="Frequency"
               min={MIN}
               max={MAX}
               onInput={(e) => forwardFrequency(e.currentTarget)}
