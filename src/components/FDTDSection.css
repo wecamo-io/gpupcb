@@ -84,19 +84,20 @@ input[name="timestep-range"]::after {
 }
 
 input[name="timestep-range"]:focus-visible {
-    outline: 1px solid var(--primary-text-color);
+    outline: 2px solid var(--logo-color);
+    outline-offset: 2px;
 }
 
 input[name="timestep-range"]::-webkit-slider-runnable-track {
     height: var(--track-height);
     border-radius: 2px;
-    background: var(--primary-background);
+    background: var(--third-border-color);
 }
 
 input[name="timestep-range"]::-moz-range-track {
     height: var(--track-height);
     border-radius: 2px;
-    background: var(--primary-background);
+    background: var(--third-border-color);
 }
 
 input[name="timestep-range"]::-webkit-slider-thumb {
@@ -105,7 +106,7 @@ input[name="timestep-range"]::-webkit-slider-thumb {
     height: var(--thumb-size);
     margin-top: calc((var(--track-height) - var(--thumb-size)) / 2);
     border-radius: 50%;
-    background: var(--primary-border-color);
+    background: var(--third-border-color);
     position: relative;
     z-index: 1;
 }
@@ -118,7 +119,7 @@ input[name="timestep-range"]::-moz-range-thumb {
     height: var(--thumb-size);
     border: none;
     border-radius: 50%;
-    background: var(--primary-border-color);
+    background: var(--third-border-color);
     position: relative;
     z-index: 1;
 }
