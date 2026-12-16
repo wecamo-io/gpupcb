@@ -150,7 +150,7 @@ input[name="timestep-range"]:active::-moz-range-thumb {
 .runner-button {
     background: var(--secondary-background);
     color: var(--primary-text-color);
-    border: 1px solid var(--primary-border-color);
+    border: 1px solid var(--third-border-color);
     padding: 1rem;
     cursor: pointer;
 }
