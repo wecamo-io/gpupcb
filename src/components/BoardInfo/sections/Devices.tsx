@@ -62,6 +62,7 @@ export default function DevicesSection(props: { board: Board }) {
               name="devices-search"
               type="search"
               placeholder="Search devices"
+              aria-label="Search devices"
               value={search()}
               onInput={(e) => {
                 setSearch(e.currentTarget.value);

@@ -136,6 +136,7 @@ export default function NetsSection(props: { board: Board }) {
               name="nets-search"
               type="search"
               placeholder="Search nets"
+              aria-label="Search nets"
               value={search()}
               onInput={(e) => {
                 setSearch(e.currentTarget.value);
