@@ -65,7 +65,7 @@
 .panel-button {
     padding: 0.5rem;
     width: 100%;
-    border: 1px solid var(--secondary-border-color);
+    border: 2px solid var(--secondary-border-color);
     background: var(--secondary-background);
     color: var(--secondary-text-color);
     font-size: 0.75rem;
@@ -80,6 +80,8 @@
 .panel-button[aria-pressed="true"] {
     border-color: var(--logo-color);
     color: var(--primary-text-color);
+    box-shadow: inset 0 0 0 1px var(--logo-color);
+    font-weight: 700;
 }
 
 .panel-options {
@@ -111,7 +113,7 @@ summary.panel-summary:hover {
 input[name="panel-search"] {
     width: 100%;
     padding: 0.4rem 0.6rem;
-    border: 1px solid var(--secondary-border-color);
+    border: 2px solid var(--third-border-color);
     background: var(--secondary-background);
     color: inherit;
 }
@@ -143,7 +145,7 @@ input[name="panel-search"] {
     align-items: center;
     gap: 0.5rem;
     padding: 0.125rem 0.5rem;
-    border: 1px solid var(--logo-color);
+    border: 2px solid var(--logo-color);
     border-radius: 0.25rem;
     background: none;
     color: var(--primary-text-color);
@@ -173,7 +175,7 @@ input[name="panel-search"] {
     place-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 1px solid var(--primary-border-color);
+    border: 2px solid var(--primary-border-color);
     border-radius: 4px;
     background: var(--primary-background);
     cursor: pointer;
