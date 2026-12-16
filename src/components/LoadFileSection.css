@@ -14,22 +14,29 @@ input[name="hyperlynx-file"] {
     pointer-events: none;
 }
 
-label[for="hyperlynx-file"] {
+.drop-zone {
     min-height: 8rem;
     display: grid;
     place-items: center;
     border: 2px dashed var(--primary-border-color);
     padding: 0.25rem;
 }
-label[for="hyperlynx-file"]:hover {
+.drop-zone:hover {
     cursor: pointer;
 }
 
-label[for="hyperlynx-file"] p {
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.drop-zone p {
     color: var(--secondary-text-color);
 }
 
-label[for="hyperlynx-file"].is-being-dragged-over {
+.drop-zone.is-being-dragged-over {
     border-color: var(--primary-text-color);
     background-color: rgb(from var(--primary-text-color) r g b / 25%);
 }

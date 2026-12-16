@@ -155,7 +155,7 @@ export default function LoadFileSection() {
     }
   };
 
-  const selectHyperlynxFile = async (e: MouseEvent) => {
+  const selectHyperlynxFile = async (e: Event) => {
     e.preventDefault();
 
     clear();
@@ -230,16 +230,23 @@ export default function LoadFileSection() {
 
       <label
         ref={dropZoneRef}
-        class={isDragging() ? "is-being-dragged-over" : ""}
-        for="hyperlynx-file"
+        class={`drop-zone ${isDragging() ? "is-being-dragged-over" : ""}`}
         onDragOver={(e) => handleDragging(e, true)}
         onDragLeave={(e) => handleDragging(e, false)}
         onClick={selectHyperlynxFile}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectHyperlynxFile(e);
+          }
+        }}
         onDrop={dropHyperlynxFile}
+        role="button"
+        tabIndex={0}
       >
         <img
           src={insertFileHere}
-          alt="Insert File Here"
+          alt="" // screen readers read the text inside p tag here
           width={48}
           height={48}
           onDragOver={(e) => handleDragging(e, true)}
@@ -248,16 +255,22 @@ export default function LoadFileSection() {
           {fileName() ?? "Click or drag the file here"}
         </p>
       </label>
-      <input type="file" name="hyperlynx-file" />
+      <input type="file" name="hyperlynx-file" aria-label="Hyperlynx file" />
 
-      <For each={warnings()}>
-        {(message, index) => (
-          <Warning
-            message={message}
-            handleClose={() => removeWarning(index())}
-          />
-        )}
-      </For>
+      <div role="status" class="visually-hidden">
+        {fileName() ? `Loaded ${fileName()}` : ""}
+      </div>
+
+      <div aria-live="assertive">
+        <For each={warnings()}>
+          {(message, index) => (
+            <Warning
+              message={message}
+              handleClose={() => removeWarning(index())}
+            />
+          )}
+        </For>
+      </div>
 
       <Show when={board()}>
         <BoardInfo board={board} />
