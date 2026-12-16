@@ -92,20 +92,6 @@
     font-size: 2rem;
 }
 
-details.panel-card[open],
-details.panel-card:hover {
-    border-color: var(--secondary-text-color);
-}
-
-summary.panel-summary {
-    list-style: none;
-    cursor: pointer;
-}
-
-summary.panel-summary:hover {
-    background: rgb(from var(--primary-text-color) r g b / 5%);
-}
-
 .panel-card[open] .panel-summary .panel-hint {
     opacity: 0;
 }
