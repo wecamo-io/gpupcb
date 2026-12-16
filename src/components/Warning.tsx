@@ -14,7 +14,7 @@ export default function Warning({
 }) {
   return (
     <div class="warning">
-      <img src={warning} alt="warning" height={16} width={16} />
+      <img src={warning} alt="" height={16} width={16} />
       <p>{message}</p>
       <button
         type="button"
