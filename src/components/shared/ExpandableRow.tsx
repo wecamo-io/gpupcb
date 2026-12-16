@@ -22,13 +22,19 @@ export default function ExpandableRow(props: {
       >
         <td>
           <Show when={props.expandable}>
-            <img
-              src={arrowRight}
-              alt="expand"
-              height={10}
-              width={10}
-              style={{ rotate: props.expanded ? "90deg" : "0deg" }}
-            />
+            <button
+              class="row-toggle"
+              aria-label={props.expanded ? "Hide details" : "Show details"}
+              aria-expanded={props.expanded}
+            >
+              <img
+                src={arrowRight}
+                alt=""
+                height={10}
+                width={10}
+                style={{ rotate: props.expanded ? "90deg" : "0deg" }}
+              />
+            </button>
           </Show>
         </td>
         {props.children}

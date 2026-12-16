@@ -7,6 +7,11 @@
     background: var(--secondary-background);
 }
 
+.row-toggle {
+    background: none;
+    border: 0;
+}
+
 .row-details {
     padding: 0.5rem 0.5rem 0.75rem 2rem;
     white-space: normal;
