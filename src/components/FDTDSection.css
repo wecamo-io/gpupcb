@@ -8,7 +8,9 @@
     gap: 2rem;
     padding: 2rem;
 }
-.fdtd-panel.no-board {
+
+.fdtd-panel.no-board .simulation-runner,
+.fdtd-panel.no-board .fdtd-value-setting {
     opacity: 50%;
     pointer-events: none;
 }
