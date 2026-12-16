@@ -21,7 +21,7 @@ export default function Expandable(props: {
       <summary class="info-summary">
         <img
           src={arrowRight}
-          alt="arrow-right"
+          alt=""
           height={12}
           width={12}
           style={{ rotate: isOpen() ? "90deg" : "0deg" }}
