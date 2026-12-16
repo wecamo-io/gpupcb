@@ -25,18 +25,27 @@ aside.right {
 }
 
 aside {
-  transition: left 0.3s ease, right 0.3s ease, visibility 0s linear 0s;
-  visibility: visible;
+    transition:
+        left 0.3s ease,
+        right 0.3s ease,
+        visibility 0s linear 0s;
+    visibility: visible;
 }
 
 aside.closed {
-  visibility: hidden;
-  transition: left 0.3s ease, right 0.3s ease, visibility 0s linear 0.3s;
+    visibility: hidden;
+    transition:
+        left 0.3s ease,
+        right 0.3s ease,
+        visibility 0s linear 0.3s;
 }
 
 aside.open {
-  visibility: visible;
-  transition: left 0.3s ease, right 0.3s ease, visibility 0s linear 0s;
+    visibility: visible;
+    transition:
+        left 0.3s ease,
+        right 0.3s ease,
+        visibility 0s linear 0s;
 }
 
 aside.drag-over {
@@ -60,15 +69,15 @@ aside.drag-over {
 }
 
 .sidebar-toggle.left {
-  right: -2rem;
-  border-radius: 0 0.5rem 0.5rem 0;
-  border-left: none;
+    right: -2rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    border-left: none;
 }
 
 .sidebar-toggle.right {
-  left: -2rem;
-  border-radius: 0.5rem 0 0 0.5rem;
-  border-right: none;
+    left: -2rem;
+    border-radius: 0.5rem 0 0 0.5rem;
+    border-right: none;
 }
 
 .active-tabs {
@@ -86,18 +95,22 @@ aside.drag-over {
 }
 
 .resize-handle.left {
-  right: -2px;
+    right: -2px;
 }
 
 .resize-handle.right {
-  left: -2px;
+    left: -2px;
 }
 
 .resize-handle:hover,
 .resizing .resize-handle {
-  background: none;
+    background: none;
+}
+
+.resize-handle:focus-visible {
+    outline-offset: -3px;
 }
 
 .resizing {
-  cursor: col-resize;
+    cursor: col-resize;
 }

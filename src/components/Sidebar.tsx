@@ -21,6 +21,9 @@ import LoadFileSection from "./LoadFileSection";
 import { ParametersSection } from "./ParametersSection";
 import "./Sidebar.css";
 
+const WIDTH_MIN = 256;
+const WIDTH_MAX = window.innerWidth / 2;
+
 export default function Sidebar(props: {
   isOpen: boolean;
   tabs: TabName[];
@@ -47,7 +50,7 @@ export default function Sidebar(props: {
   const [selectedTab, setSelectedTab] = createSignal<TabName | null>(
     leftActiveTabs()[0] ? leftActiveTabs()[0] : null,
   );
-  const [sidebarWidth, setSidebarWidth] = createSignal<number>(256);
+  const [sidebarWidth, setSidebarWidth] = createSignal<number>(WIDTH_MIN);
   const [isResizing, setIsResizing] = createSignal<boolean>(false);
   const [windowWidth, setWindowWidth] = createSignal(window.innerWidth);
 
@@ -94,11 +97,44 @@ export default function Sidebar(props: {
     const newWidth = startWidth + (props.isRight ? -diff : diff);
 
     // width between 256px and half of screen size
-    setSidebarWidth(Math.max(256, Math.min(window.innerWidth / 2, newWidth)));
+    setSidebarWidth(
+      Math.max(WIDTH_MIN, Math.min(window.innerWidth / 2, newWidth)),
+    );
   };
 
   const handleResizeEnd = () => {
     setIsResizing(false);
+  };
+
+  const handleResizeKey = (e: KeyboardEvent) => {
+    const step = e.shiftKey ? 64 : 16;
+    const growKey = props.isRight ? "ArrowLeft" : "ArrowRight";
+    const shrinkKey = props.isRight ? "ArrowRight" : "ArrowLeft";
+    const current = calculatedWidth();
+
+    let newWidth: number;
+    switch (e.key) {
+      case growKey:
+        newWidth = current + step;
+        break;
+      case shrinkKey:
+        newWidth = current - step;
+        break;
+      case "Home":
+        newWidth = 256;
+        break;
+      case "End":
+        newWidth = WIDTH_MAX;
+        break;
+      default:
+        return;
+    }
+
+    e.preventDefault();
+
+    setSidebarWidth(
+      Math.max(WIDTH_MIN, Math.min(window.innerWidth / 2, newWidth)),
+    );
   };
 
   const dragTab = (name: TabName, source: string) => {
@@ -214,6 +250,15 @@ export default function Sidebar(props: {
 
         <div
           class={`resize-handle ${props.isOpen && (props.isRight ? "right" : "left")}`}
+          data-sidebar-handle={props.isRight ? "right" : "left"}
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-label={`Resize ${props.isRight ? "right" : "left"} sidebar`}
+          aria-valuemin={WIDTH_MIN}
+          aria-valuenow={Math.round(calculatedWidth())}
+          aria-valuemax={Math.round(WIDTH_MAX)}
+          onKeyDown={handleResizeKey}
           onPointerDown={handleResizeStart}
           onPointerMove={handleResize}
           onPointerUp={handleResizeEnd}
