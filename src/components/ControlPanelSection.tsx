@@ -296,7 +296,7 @@ export function ControlPanelSection() {
                   <Expandable title={net.name} hint={`${net.pins.length} pins`}>
                     <Table
                       ariaLabel={`Pins of net ${net.name}`}
-                      pagination={pagination}
+                      pagination={pins}
                     >
                       <thead>
                         <tr>
