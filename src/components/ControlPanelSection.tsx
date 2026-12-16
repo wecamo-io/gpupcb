@@ -245,7 +245,7 @@ export function ControlPanelSection() {
           </div>
 
           <input
-            class="panel-search"
+            name="panel-search"
             type="search"
             placeholder="Search nets or components"
             value={search()}

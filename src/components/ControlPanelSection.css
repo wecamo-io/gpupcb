@@ -108,7 +108,7 @@ summary.panel-summary:hover {
     opacity: 0;
 }
 
-.panel-search {
+input[name="panel-search"] {
     width: 100%;
     padding: 0.4rem 0.6rem;
     border: 1px solid var(--secondary-border-color);
