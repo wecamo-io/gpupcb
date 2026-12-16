@@ -119,3 +119,10 @@ button:hover {
     outline: 3px solid var(--logo-color);
     z-index: 999;
 }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
