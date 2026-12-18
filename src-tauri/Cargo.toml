@@ -38,6 +38,7 @@ renderer = { path = "../crates/renderer/" }
 tauri = { version = "2", features = ["macos-private-api"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2.7.1"
+tauri-plugin-wdio = "1"
 
 # dependencies to load when in browser
 [target.'cfg(target_arch = "wasm32")'.dependencies]
