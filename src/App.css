@@ -86,7 +86,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: gray;
+    color: var(--secondary-text-color);
     background-color: var(--primary-background);
 }
 
