@@ -110,7 +110,7 @@
 
 .active-tab.closed .open-active-tab {
     font-style: italic;
-    color: var(--primary-border-color);
+    color: var(--secondary-text-color);
 }
 
 .active-tab.open .open-active-tab {
