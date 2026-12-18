@@ -9,7 +9,7 @@
     "build": "vite build",
     "serve": "vite preview",
     "tauri": "tauri",
-    "test:a11y": "wdio run wdio.conf.ts"
+    "test:a11y": "tauri build --debug --no-bundle --features wdio --config src-tauri/tauri.wdio.conf.json && wdio run wdio.conf.ts"
   },
   "license": "GPL-3.0-only",
   "dependencies": {
