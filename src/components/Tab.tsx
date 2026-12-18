@@ -46,20 +46,24 @@ export default function Tab(props: { name: TabName }) {
   };
 
   return (
-    <button
-      type="button"
+    <div
       class="tab"
-      aria-describedby={ARIA_DESCRIBEDBY[props.name]}
-      onClick={() => {
-        addLeftActiveTab(props.name);
-        setIsLeftSidebarOpen(true);
-      }}
       draggable={true}
       onDragStart={(e) => handleDragStart(e, props.name, "tabs")}
       onDragEnd={handleDragEnd}
     >
       <SectionAffilliation name={props.name} affilliation={getAffilliation()} />
-      <span>{props.name}</span>
-    </button>
+      <button
+        type="button"
+        class="tab-open"
+        aria-describedby={ARIA_DESCRIBEDBY[props.name]}
+        onClick={() => {
+          addLeftActiveTab(props.name);
+          setIsLeftSidebarOpen(true);
+        }}
+      >
+        {props.name}
+      </button>
+    </div>
   );
 }

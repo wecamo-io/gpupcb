@@ -9,6 +9,7 @@
 
 .affilliations {
     display: flex;
+    z-index: 2;
 }
 
 .affilliations.left > .left {
