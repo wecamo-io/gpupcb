@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "serve": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "test:a11y": "wdio run wdio.conf.ts"
   },
   "license": "GPL-3.0-only",
   "dependencies": {
@@ -28,6 +29,7 @@
     "@wdio/spec-reporter": "^10.2.0",
     "@wdio/tauri-plugin": "^1.5.1",
     "@wdio/tauri-service": "^1.5.1",
+    "axe-core": "^4.14.1",
     "expect-webdriverio": "^8.1.0",
     "typescript": "~6.0.3",
     "vite": "^8.0.16",
