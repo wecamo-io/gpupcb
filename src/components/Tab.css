@@ -30,6 +30,14 @@
 .tab-open:active {
     cursor: grabbing;
 }
+.tab-open:focus-visible {
+    outline: none;
+}
+
+.tab-open:focus-visible::after {
+    outline-offset: 1px;
+    outline: 3px solid var(--logo-color);
+}
 
 .tab-open::after {
     content: "";
