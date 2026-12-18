@@ -134,7 +134,7 @@ E.G. the *load_hyperlynx_file* command loads a HyperLynx file and passes its con
 The command returns either a parsed PCB model or a custom parsing error.
 
 ### HyperLynx Parser
-#### Location: crates/hyperlynx-parser/
+#### Location: crates/hyperlynx/
 
 The HyperLynx parser is a separate Rust crate responsible for reading PCB design data exported in HyperLynx format.
 

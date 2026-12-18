@@ -5,3 +5,6 @@
 pub mod model;
 pub mod parser;
 mod validation;
+
+pub use model::*;
+pub use parser::parse;

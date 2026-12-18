@@ -30,7 +30,7 @@ serde_json = "1"
 raw-window-handle = "0.6.2"
 pollster = "1.0.3"
 wgpu = "30.0.2"
-hyperlynx-parser = { path = "../crates/hyperlynx-parser/" }
+hyperlynx = { path = "../crates/hyperlynx/" }
 renderer = { path = "../crates/renderer/" }
 
 # dependencies to load when in Desktop

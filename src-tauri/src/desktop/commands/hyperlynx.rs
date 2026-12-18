@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-use hyperlynx_parser::model::Board;
-use hyperlynx_parser::parser::{ReturnParseError, parse_hyperlynx};
+use hyperlynx::model::Board;
+use hyperlynx::parser::{ReturnParseError, parse};
 use std::fs;
 
 #[tauri::command]
@@ -33,5 +33,5 @@ pub async fn load_hyperlynx_file(path: String) -> Result<Board, ReturnParseError
         offset: 0,
     })??;
 
-    parse_hyperlynx(&bytes)
+    parse(&bytes)
 }

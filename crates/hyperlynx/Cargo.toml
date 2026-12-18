@@ -3,9 +3,13 @@
 # SPDX-License-Identifier: GPL 3.0
 
 [package]
-name = "hyperlynx-parser"
-version = "0.1.0"
+name = "hyperlynx"
+version = "0.1.1"
 edition = "2024"
+repository = "https://github.com/wecamo-io/gpupcb/tree/main/crates/hyperlynx"
+license = "GPL-3.0-only"
+description = "Crate for parsing HyperLynx files"
+readme="README.md"
 
 [dependencies]
 winnow = "1.0.5"

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-use hyperlynx_parser::parser::{ReturnParseError, parse_hyperlynx};
+use hyperlynx::parser::{ReturnParseError, parse};
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen]
@@ -19,7 +19,7 @@ pub fn load_hyperlynx_with_wasm(filename: &str, content: &str) -> Result<String,
         return Err(serde_wasm_bindgen::to_value(&error)?);
     }
 
-    let board = parse_hyperlynx(content.as_bytes()).map_err(|e| {
+    let board = parse(content.as_bytes()).map_err(|e| {
         let error = ReturnParseError::from(e);
 
         serde_wasm_bindgen::to_value(&error).unwrap()

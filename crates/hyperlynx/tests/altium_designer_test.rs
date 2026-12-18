@@ -4,12 +4,12 @@
 
 #[cfg(test)]
 mod altium_export_tests {
-    use hyperlynx_parser::{
+    use hyperlynx::{
         model::{
             Arc, Board, Curve, Device, Layer, LayerMaterial, LayerType, Pad, PadShape, PadType,
             Padstack, Pin, Polygon, PolygonType, Polyvoid, Segment, Units, Via,
         },
-        parser::parse_hyperlynx,
+        parse,
     };
 
     #[test]
@@ -24,7 +24,7 @@ mod altium_export_tests {
             devices,
             padstacks,
             nets,
-        } = parse_hyperlynx(input).unwrap();
+        } = parse(input).unwrap();
 
         // VERSION
         assert_eq!(version, "2.14");
