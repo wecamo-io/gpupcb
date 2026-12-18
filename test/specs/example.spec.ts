@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Wecamo <https://www.wecamo.io/>
+//
+// SPDX-License-Identifier: GPL 3.0
+
 describe("My Tauri App", () => {
   it("should display Load file", async () => {
     // Wait for the app to fully load
