@@ -56,8 +56,8 @@ export const config = {
     timeout: 60000,
   },
 
-  // // Reporters
-  // reporters: ["spec"],
+  // Reporters
+  reporters: ["spec"],
 
   // Hooks
   onPrepare: async () => {
