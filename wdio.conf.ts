@@ -17,7 +17,12 @@ export const config = {
     [
       "@wdio/tauri-service",
       {
+        autoInstallTauriDriver: true,
+        autoDownloadEdgeDriver: true,
+        captureBackendLogs: true,
+        captureFrontendLogs: true,
         appBinaryPath: appBinary,
+        appArgs: ["--debug"],
         driverProvider: "embedded", // Embedded WebDriver: no external tauri-driver needed
         // driverProvider: 'official',  // Use external tauri-driver (explicit opt-in)
         // driverProvider: 'crabnebula',  // Use CrabNebula (requires paid API key)
@@ -31,6 +36,7 @@ export const config = {
       browserName: "tauri",
       "tauri:options": {
         application: appBinary, // Path to built binary
+        args: ["--debug"],
       },
     },
   ],
@@ -48,5 +54,17 @@ export const config = {
   mochaOpts: {
     ui: "bdd",
     timeout: 60000,
+  },
+
+  // // Reporters
+  // reporters: ["spec"],
+
+  // Hooks
+  onPrepare: async () => {
+    console.log("Starting test run...");
+  },
+
+  onComplete: async () => {
+    console.log("Test run completed");
   },
 };
