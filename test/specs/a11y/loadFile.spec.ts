@@ -2,15 +2,25 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
+import { readFileSync } from "node:fs";
 import { assertNoViolations, wcagScan } from "./wcag";
 
-describe("Accessibility", () => {
-  describe("No Hyperlynx file loaded", () => {
-    beforeEach(async () => {
-      // wait for GUI to finish loading
-      await browser.pause(500);
-    });
+const HYPERLYNX_FILE_NAME = "kicad.hyp";
+const HYPERLYNX_FILE_CONTENT = readFileSync(
+  new URL(
+    `../../../crates/hyperlynx/tests/fixtures/${HYPERLYNX_FILE_NAME}`,
+    import.meta.url,
+  ),
+  "utf8",
+);
 
+describe("Accessibility", () => {
+  beforeEach(async () => {
+    // wait for GUI to finish loading
+    await browser.pause(500);
+  });
+
+  describe("No Hyperlynx file loaded", () => {
     // ======================================
     // FIRST TEST CASE IS MISSING BECAUSE
     // LOAD FILE SECTION IS ALREADY DISPLAYED
@@ -48,6 +58,69 @@ describe("Accessibility", () => {
         violations,
         "a11y-report-load-file-right.txt",
         "Load File in right sidebar",
+      );
+    });
+  });
+
+  describe("Hyperlynx file loaded", () => {
+    afterEach(async () => {
+      await browser.execute(() => {
+        setTimeout(() => window.location.reload(), 100);
+      });
+      await browser.pause(500);
+      await browser.$(".board-info").waitForExist({
+        reverse: true,
+        timeout: 5000,
+      });
+    });
+
+    it("should have no WCAG 2.2 A and AA violations", async () => {
+      const dropZone = await browser.$("aside.left .drop-zone");
+      await dropZone.waitForExist({ timeout: 5000 });
+
+      // simulate hyperlynx file drop
+      await browser.execute(
+        (name: string, content: string) => {
+          const dataTransfer = new DataTransfer();
+          dataTransfer.items.add(new File([content], name));
+
+          document.querySelector("aside.left .drop-zone")!.dispatchEvent(
+            new DragEvent("drop", {
+              bubbles: true,
+              cancelable: true,
+              dataTransfer,
+            }),
+          );
+        },
+        HYPERLYNX_FILE_NAME,
+        HYPERLYNX_FILE_CONTENT,
+      );
+
+      // ensure filename is displayed
+      // this means file has been loaded
+      const boardInfo = await browser.$("aside.left .board-info");
+      await boardInfo.waitForExist({ timeout: 5000 });
+      expect(await dropZone.getText()).toBe(HYPERLYNX_FILE_NAME);
+
+      // open sections
+      const expandedSections = await browser.execute(() => {
+        const sections = document.querySelectorAll<HTMLDetailsElement>(
+          "aside.left .board-info details",
+        );
+        sections.forEach((section) => (section.open = true));
+
+        return sections.length;
+      });
+
+      expect(expandedSections).toBeGreaterThan(0);
+
+      // search for violations of WCAG
+      const violations = await wcagScan();
+
+      assertNoViolations(
+        violations,
+        "a11y-report-load-file-loaded.txt",
+        "Load File with loaded Hyperlynx file",
       );
     });
   });
