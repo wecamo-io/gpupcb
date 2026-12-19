@@ -24,4 +24,30 @@ describe("Accessibility", () => {
     const heading = await browser.$("h3");
     expect(await heading.getText()).toBe("Load file");
   });
+
+  // left sidebar is opened by default
+  // right one is closed
+  for (const state of [
+    { name: "Open Left sidebar", initial: "true", toggled: "false" },
+    { name: "Open Right sidebar", initial: "false", toggled: "true" },
+  ]) {
+    it(`should expose name and state of the ${state.name} toggle`, async () => {
+      const button = `button.sidebar-toggle[aria-label="${state.name}"]`;
+
+      await browser
+        .$(`${button}[aria-expanded="${state.initial}"]`)
+        .waitForExist({ timeout: 5000 });
+
+      await browser.$(button).click();
+      await browser
+        .$(`${button}[aria-expanded="${state.toggled}"]`)
+        .waitForExist({ timeout: 5000 });
+
+      // go back to the initial state
+      await browser.$(button).click();
+      await browser
+        .$(`${button}[aria-expanded="${state.initial}"]`)
+        .waitForExist({ timeout: 5000 });
+    });
+  }
 });
