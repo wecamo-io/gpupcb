@@ -2,15 +2,20 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { assertNoViolations, wcagScan } from "./wcag";
+import {
+  assertNoViolations,
+  loadHyperlynxFile,
+  reload,
+  wcagScan,
+} from "./wcag";
 
 describe("Accessibility", () => {
-  describe("No Hyperlynx file loaded", () => {
-    beforeEach(async () => {
-      // wait for GUI to finish loading
-      await browser.pause(500);
-    });
+  beforeEach(async () => {
+    // wait for GUI to finish loading
+    await browser.pause(500);
+  });
 
+  describe("No Hyperlynx file loaded", () => {
     it("should have no WCAG 2.2 A and AA violations in the opened Parameters", async () => {
       const tab = await browser.$(
         '//button[contains(@class, "tab-open") and normalize-space(.)="Parameters"]',
@@ -73,6 +78,47 @@ describe("Accessibility", () => {
         violations,
         "a11y-report-parameters-right.txt",
         "Parameters in right sidebar",
+      );
+    });
+  });
+
+  describe("Hyperlynx file loaded", () => {
+    afterEach(reload);
+
+    it("should have no WCAG 2.2 A and AA violations", async () => {
+      await loadHyperlynxFile();
+
+      // open Parameters tab
+      const addParameters = await browser.$(
+        '//button[@aria-label="Add Parameters to the left sidebar"]',
+      );
+      await addParameters.click();
+
+      const parametersTab = await browser.$(
+        '//button[@aria-label="Open Parameters in left sidebar."]',
+      );
+      await parametersTab.waitForExist({ timeout: 5000 });
+      await parametersTab.click();
+
+      const section = await browser.$(
+        'aside.left section[aria-label="Parameters"]',
+      );
+      await section.waitForExist({ timeout: 5000 });
+
+      // wait until parameters default --- values
+      // are replaced by their post-simulation counterparts
+      await browser.waitUntil(
+        async () => !(await section.getText()).includes("---"),
+        { timeout: 5000, timeoutMsg: "Parameters have not been loaded" },
+      );
+
+      // search for violations of WCAG
+      const violations = await wcagScan();
+
+      assertNoViolations(
+        violations,
+        "a11y-report-parameters-loaded.txt",
+        "Parameters with loaded Hyperlynx file",
       );
     });
   });
