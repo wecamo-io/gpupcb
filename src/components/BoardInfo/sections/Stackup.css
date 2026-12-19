@@ -6,6 +6,10 @@
     --signal: #b87333;
     --dielectric: #2f6f4f;
     --plane: #8a8f98;
+
+    --text-signal: #000000;
+    --text-dielectric: var(--third-text-color);
+    --text-plane: #000000;
 }
 
 .stackup-preview {
@@ -26,19 +30,21 @@
     padding: 0 0.5rem;
     box-sizing: border-box;
     font-size: 0.75rem;
-    color: var(--third-text-color);
 }
 
 .stackup-bar-signal {
     background: var(--signal);
+    color: var(--text-signal);
 }
 
 .stackup-bar-dielectric {
     background: var(--dielectric);
+    color: var(--text-dielectric);
 }
 
 .stackup-bar-plane {
     background: var(--plane);
+    color: var(--text-plane);
 }
 
 .stackup-kind {
