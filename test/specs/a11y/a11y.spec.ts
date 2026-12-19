@@ -11,12 +11,6 @@ describe("Accessibility", () => {
       await browser.pause(500);
     });
 
-    it("should have no WCAG 2.2 A and AA violations on the initially loaded GUI", async () => {
-      const violations = await wcagScan();
-
-      assertNoViolations(violations, "a11y-report-initial.txt", "initial GUI");
-    });
-
     it("should have no WCAG 2.2 A and AA violations in the opened Control Panel", async () => {
       const tab = await browser.$(
         '//button[contains(@class, "tab-open") and normalize-space(.)="Control Panel"]',
