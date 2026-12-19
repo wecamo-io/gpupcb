@@ -269,7 +269,7 @@ export default function Sidebar(props: {
       <button
         type="button"
         class={`sidebar-toggle ${props.isRight ? "right" : "left"}`}
-        aria-label={`Open ${props.isRight ? "Right" : "Left"} sidebar`}
+        aria-label={`${props.isOpen ? "Close" : "Open"} ${props.isRight ? "right" : "left"} sidebar`}
         aria-expanded={props.isOpen}
         style={{
           left: props.isRight

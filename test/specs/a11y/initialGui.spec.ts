@@ -27,27 +27,24 @@ describe("Accessibility", () => {
 
   // left sidebar is opened by default
   // right one is closed
-  for (const state of [
-    { name: "Open Left sidebar", initial: "true", toggled: "false" },
-    { name: "Open Right sidebar", initial: "false", toggled: "true" },
+  for (const sidebar of [
+    { side: "left", isOpen: true },
+    { side: "right", isOpen: false },
   ]) {
-    it(`should expose name and state of the ${state.name} toggle`, async () => {
-      const button = `button.sidebar-toggle[aria-label="${state.name}"]`;
+    it(`should expose name and state of the ${sidebar.side} sidebar toggle`, async () => {
+      const toggle = (open: boolean) =>
+        browser.$(
+          `button.sidebar-toggle.${sidebar.side}[aria-label="${open ? "Close" : "Open"} ${sidebar.side} sidebar"][aria-expanded="${open}"]`,
+        );
 
-      await browser
-        .$(`${button}[aria-expanded="${state.initial}"]`)
-        .waitForExist({ timeout: 5000 });
+      await toggle(sidebar.isOpen).waitForExist({ timeout: 5000 });
 
-      await browser.$(button).click();
-      await browser
-        .$(`${button}[aria-expanded="${state.toggled}"]`)
-        .waitForExist({ timeout: 5000 });
+      await toggle(sidebar.isOpen).click();
+      await toggle(!sidebar.isOpen).waitForExist({ timeout: 5000 });
 
       // go back to the initial state
-      await browser.$(button).click();
-      await browser
-        .$(`${button}[aria-expanded="${state.initial}"]`)
-        .waitForExist({ timeout: 5000 });
+      await toggle(!sidebar.isOpen).click();
+      await toggle(sidebar.isOpen).waitForExist({ timeout: 5000 });
     });
   }
 });
