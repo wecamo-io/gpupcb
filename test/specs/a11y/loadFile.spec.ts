@@ -89,6 +89,61 @@ describe("Accessibility", () => {
     });
   });
 
+  describe("Hyperlynx file with unknown material", () => {
+    afterEach(reload);
+
+    beforeEach(async () => {
+      // place an unknown material in file contents
+      const unknownMaterialContent = HYPERLYNX_FILE_CONTENT.replace(
+        'M="FR4"',
+        'M="NotRecognized"',
+      );
+
+      expect(unknownMaterialContent).not.toBe(HYPERLYNX_FILE_CONTENT);
+
+      // load the file
+      await dropFile(HYPERLYNX_FILE_NAME, unknownMaterialContent);
+
+      const warning = await browser.$("aside.left .warning");
+      await warning.waitForDisplayed({ timeout: 5000 });
+    });
+
+    it("should have no WCAG 2.2 A and AA violations when warning is displayed", async () => {
+      // ensure screen readers notice the warning
+      const warning = await browser.$(
+        'aside.left [aria-live="assertive"] .warning',
+      );
+
+      expect(await warning.getText()).toContain(
+        "Material in one of the layers",
+      );
+
+      await browser.$("aside.left .board-info").waitForExist({ timeout: 5000 });
+
+      // search for violations of WCAG
+      const violations = await wcagScan();
+
+      assertNoViolations(
+        violations,
+        "a11y-report-load-file-warning.txt",
+        "Load File with unknown material warning",
+      );
+    });
+
+    it("should dismiss the warning and keep the board", async () => {
+      const dismissButton = await browser.$(
+        'aside.left button[aria-label="Dismiss warning"]',
+      );
+      await dismissButton.click();
+
+      await browser
+        .$("aside.left .warning")
+        .waitForExist({ reverse: true, timeout: 5000 });
+
+      expect(await browser.$("aside.left .board-info").isExisting()).toBe(true);
+    });
+  });
+
   describe("Hyperlynx file with parsing error", () => {
     afterEach(reload);
 
