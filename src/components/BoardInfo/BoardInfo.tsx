@@ -16,7 +16,7 @@ export function BoardInfo(props: { board: Accessor<Board | null> }) {
   return (
     <Show when={props.board()}>
       {(board) => (
-        <div id="board-info">
+        <div class="board-info">
           <InfoSection board={board()} />
           <OutlineSection board={board()} />
           <StackupSection board={board()} />
