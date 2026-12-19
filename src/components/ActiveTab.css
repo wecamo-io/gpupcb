@@ -81,6 +81,8 @@
 }
 
 .open-active-tab {
+    min-width: 24px;
+    min-height: 24px;
     border: none;
     background: none;
     padding: 0.1rem 0;
