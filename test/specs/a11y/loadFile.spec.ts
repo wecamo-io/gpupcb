@@ -4,6 +4,9 @@
 
 import {
   assertNoViolations,
+  dropFile,
+  HYPERLYNX_FILE_CONTENT,
+  HYPERLYNX_FILE_NAME,
   loadHyperlynxFile,
   reload,
   wcagScan,
@@ -82,6 +85,39 @@ describe("Accessibility", () => {
         violations,
         "a11y-report-load-file-loaded.txt",
         "Load File with loaded Hyperlynx file",
+      );
+    });
+  });
+
+  describe("Hyperlynx file with parsing error", () => {
+    afterEach(reload);
+
+    it("should have no WCAG 2.2 A and AA violations", async () => {
+      // intentionally break the file contents
+      const brokenContent = HYPERLYNX_FILE_CONTENT.replace(
+        "X1=1.0",
+        "X1=broken",
+      );
+
+      expect(brokenContent).not.toBe(HYPERLYNX_FILE_CONTENT);
+
+      // drop file normally
+      await dropFile(HYPERLYNX_FILE_NAME, brokenContent);
+
+      const parseError = await browser.$(".parse-error");
+      await parseError.waitForDisplayed({ timeout: 5000 });
+
+      // ensure the parser failed
+      expect(await parseError.getText()).toContain("X1=broken");
+      expect(await browser.$(".board-info").isExisting()).toBe(false);
+
+      // search for violations of WCAG
+      const violations = await wcagScan();
+
+      assertNoViolations(
+        violations,
+        "a11y-report-load-file-error.txt",
+        "Load File with parsing error",
       );
     });
   });

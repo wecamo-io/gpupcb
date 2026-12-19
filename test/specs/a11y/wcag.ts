@@ -21,7 +21,7 @@ export const WCAG_TAGS = [
 ];
 
 export const HYPERLYNX_FILE_NAME = "kicad.hyp";
-const HYPERLYNX_FILE_CONTENT = readFileSync(
+export const HYPERLYNX_FILE_CONTENT = readFileSync(
   new URL(
     `../../../crates/hyperlynx/tests/fixtures/${HYPERLYNX_FILE_NAME}`,
     import.meta.url,
@@ -119,7 +119,10 @@ export const assertNoViolations = (
 };
 
 // requires Load File to be opened in the left sidebar
-export const loadHyperlynxFile = async (): Promise<void> => {
+export const dropFile = async (
+  fileName: string,
+  fileContent: string,
+): Promise<void> => {
   const dropZone = await browser.$("aside.left .drop-zone");
   await dropZone.waitForExist({ timeout: 5000 });
 
@@ -137,25 +140,31 @@ export const loadHyperlynxFile = async (): Promise<void> => {
         }),
       );
     },
-    HYPERLYNX_FILE_NAME,
-    HYPERLYNX_FILE_CONTENT,
+    fileName,
+    fileContent,
   );
+};
+
+// requires Load File to be opened in the left sidebar
+export const loadHyperlynxFile = async (): Promise<void> => {
+  await dropFile(HYPERLYNX_FILE_NAME, HYPERLYNX_FILE_CONTENT);
 
   // ensure filename is displayed
   // this means file has been loaded
   const boardInfo = await browser.$("aside.left .board-info");
   await boardInfo.waitForExist({ timeout: 5000 });
 
+  const dropZone = await browser.$("aside.left .drop-zone");
   expect(await dropZone.getText()).toBe(HYPERLYNX_FILE_NAME);
 };
 
-// reset the state of loaded Hyperlynx file
+// reset the state of loaded Hyperlynx file or its parsing error
 export const reload = async (): Promise<void> => {
   await browser.execute(() => {
     setTimeout(() => window.location.reload(), 100);
   });
   await browser.pause(500);
-  await browser.$(".board-info").waitForExist({
+  await browser.$(".board-info, .parse-error").waitForExist({
     reverse: true,
     timeout: 5000,
   });
