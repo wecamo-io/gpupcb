@@ -3,10 +3,12 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { onCleanup, onMount } from "solid-js";
+import { useBoardContext } from "../context/board";
 import { CanvasRenderer, create_renderer_with_wasm } from "../wasm/gpupcb";
 import "./RendererCanvas.css";
 
 export default function RendererCanvas() {
+  const { fileName } = useBoardContext();
   let canvas!: HTMLCanvasElement;
 
   onMount(() => {
@@ -42,5 +44,16 @@ export default function RendererCanvas() {
     });
   });
 
-  return <canvas ref={canvas} class="renderer-canvas" />;
+  return (
+    <canvas
+      ref={canvas}
+      class="renderer-canvas"
+      role="img"
+      aria-label={
+        fileName()
+          ? `Board visualization of ${fileName()}`
+          : "Board visualization. No board loaded."
+      }
+    />
+  );
 }
