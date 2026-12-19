@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { Show } from "solid-js";
+import { onCleanup, onMount, Show } from "solid-js";
 import { useBoardContext } from "../context/board";
 import "./ErrorDisplay.css";
 
@@ -14,11 +14,33 @@ export interface HyperlynxParseError {
 }
 
 export default function ErrorDisplay() {
-  const { error } = useBoardContext();
+  const { error, setError } = useBoardContext();
+
+  const handleClose = () => setError(null);
+
+  onMount(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    onCleanup(() => {
+      window.removeEventListener("keydown", handleKeyDown);
+    });
+  });
 
   return (
     <Show when={error()}>
-      <div class="parse-error">
+      <div class="parse-error" role="alert">
+        <button
+          type="button"
+          class="close-error"
+          aria-label="Close error"
+          onClick={handleClose}
+        >
+          x
+        </button>
         <div class="parse-error-details">
           <div class="error-data">
             <span>
