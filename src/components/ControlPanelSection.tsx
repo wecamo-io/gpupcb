@@ -154,7 +154,7 @@ export function ControlPanelSection() {
       : [density(), density(), density()].join(" × ");
 
   return (
-    <section class="control-panel" aria-label="Control panel">
+    <section class="control-panel" aria-label="Control Panel">
       <Card title="Grid Density" hint={densityHint()} disabled={!board()}>
         <div class="grid-density-options">
           <For each={["Small", "Medium", "Large"]}>
@@ -255,7 +255,10 @@ export function ControlPanelSection() {
                           <span class="entrypoint-chip-text">
                             {entrypoint.net}: {pinLabel(entrypoint)}
                           </span>
-                          <span class="entrypoint-chip-close" aria-hidden="true">
+                          <span
+                            class="entrypoint-chip-close"
+                            aria-hidden="true"
+                          >
                             ×
                           </span>
                         </button>
