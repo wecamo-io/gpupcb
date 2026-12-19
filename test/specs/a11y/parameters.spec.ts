@@ -41,5 +41,39 @@ describe("Accessibility", () => {
         "Parameters",
       );
     });
+
+    it("should have no WCAG 2.2 A and AA violations when Parameters is added to the right sidebar", async () => {
+      const addButton = await browser.$(
+        '//button[@aria-label="Add Parameters to the right sidebar"]',
+      );
+      await addButton.click();
+
+      const sidebar = await browser.$("aside.right.open");
+      await sidebar.waitForExist({ timeout: 5000 });
+
+      const section = await sidebar.$('section[aria-label="Parameters"]');
+      await section.waitForExist({ timeout: 5000 });
+      // wait for the sidebar to finish appearing
+      // it should take max 300 ms
+      await browser.pause(500);
+
+      const violations = await wcagScan();
+
+      const closeButton = await browser.$(
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close Parameters in right sidebar."]',
+      );
+      await closeButton.click();
+      await closeButton.waitForExist({ reverse: true, timeout: 5000 });
+
+      const toggleButton = await browser.$("button.sidebar-toggle.right");
+      await toggleButton.click();
+      await sidebar.waitForExist({ reverse: true, timeout: 5000 });
+
+      assertNoViolations(
+        violations,
+        "a11y-report-parameters-right.txt",
+        "Parameters in right sidebar",
+      );
+    });
   });
 });
