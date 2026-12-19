@@ -150,7 +150,10 @@ export function ParametersSection() {
   );
 
   return (
-    <section class={`parameters ${!!board() ? "" : "no-board"}`}>
+    <section
+      class={`parameters ${!!board() ? "" : "no-board"}`}
+      aria-label="Parameters"
+    >
       <Card title="Transmission Lines" hint={!!board() ? "" : "No board set"}>
         <InfoItem
           label="Wave Impedance"
@@ -189,10 +192,7 @@ export function ParametersSection() {
           value={formatValue(parameters()?.standingWaveRatio)}
         ></InfoItem>
         <InfoItem label="S Parameters" value="">
-          <Table
-            tableClass="board-table-nested"
-            ariaLabel="S parameters"
-          >
+          <Table tableClass="board-table-nested" ariaLabel="S parameters">
             <thead>
               <tr>
                 <th scope="col">S11</th>

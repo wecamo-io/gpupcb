@@ -101,5 +101,36 @@ describe("Accessibility", () => {
 
       assertNoViolations(violations, "a11y-report-fdfd.txt", "FDFD");
     });
+
+    it("should have no WCAG 2.2 A and AA violations in the opened Parameters", async () => {
+      const tab = await browser.$(
+        '//button[contains(@class, "tab-open") and normalize-space(.)="Parameters"]',
+      );
+      await tab.click();
+
+      const activeTab = await browser.$(
+        '//button[contains(@class, "open-active-tab") and normalize-space(.)="Parameters"]',
+      );
+      await activeTab.waitForExist({ timeout: 5000 });
+      await activeTab.click();
+
+      const section = await browser.$('section[aria-label="Parameters"]');
+      await section.waitForExist({ timeout: 5000 });
+      await browser.pause(500);
+
+      const violations = await wcagScan();
+
+      const closeButton = await browser.$(
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close Parameters in left sidebar."]',
+      );
+      await closeButton.click();
+      await closeButton.waitForExist({ reverse: true, timeout: 5000 });
+
+      assertNoViolations(
+        violations,
+        "a11y-report-parameters.txt",
+        "Parameters",
+      );
+    });
   });
 });
