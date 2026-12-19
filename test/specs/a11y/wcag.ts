@@ -77,7 +77,9 @@ export const assertNoViolations = (
   violations: Violation[],
   reportFile: string,
   scanName: string,
-): void => {
+) => {
+  if (violations.length === 0) return;
+
   // make a report from found violations
   const report: string[] = violations.flatMap((violation) => [
     `${violation.id} (${violation.impact}): ${violation.help}`,
@@ -143,6 +145,7 @@ export const loadHyperlynxFile = async (): Promise<void> => {
   // this means file has been loaded
   const boardInfo = await browser.$("aside.left .board-info");
   await boardInfo.waitForExist({ timeout: 5000 });
+
   expect(await dropZone.getText()).toBe(HYPERLYNX_FILE_NAME);
 };
 
