@@ -74,5 +74,32 @@ describe("Accessibility", () => {
 
       assertNoViolations(violations, "a11y-report-fdtd.txt", "FDTD");
     });
+
+    it("should have no WCAG 2.2 A and AA violations in the opened FDFD", async () => {
+      const tab = await browser.$(
+        '//button[contains(@class, "tab-open") and normalize-space(.)="FDFD"]',
+      );
+      await tab.click();
+
+      const activeTab = await browser.$(
+        '//button[contains(@class, "open-active-tab") and normalize-space(.)="FDFD"]',
+      );
+      await activeTab.waitForExist({ timeout: 5000 });
+      await activeTab.click();
+
+      const section = await browser.$('section[aria-label="FDFD simulation"]');
+      await section.waitForExist({ timeout: 5000 });
+      await browser.pause(500);
+
+      const violations = await wcagScan();
+
+      const closeButton = await browser.$(
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close FDFD in left sidebar."]',
+      );
+      await closeButton.click();
+      await closeButton.waitForExist({ reverse: true, timeout: 5000 });
+
+      assertNoViolations(violations, "a11y-report-fdfd.txt", "FDFD");
+    });
   });
 });
