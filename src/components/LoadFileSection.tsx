@@ -93,13 +93,15 @@ export default function LoadFileSection() {
         } else if (payload.type === "drop") {
           if (!isOverDropZone(payload.position)) return;
 
-          clear();
-
           const path = payload.paths[0];
+
           if (!path) {
-            setIsLoading(false);
+            setIsDragging(false);
+
             return;
           }
+
+          clear();
 
           if (!path.toLowerCase().endsWith(".hyp")) {
             extensionError();
@@ -129,11 +131,15 @@ export default function LoadFileSection() {
     e.preventDefault();
     e.stopPropagation();
 
-    clear();
-
     const file = e.dataTransfer?.files[0];
 
-    if (!file) return;
+    // keep current board when dropped item is not a file
+    if (!file) {
+      setIsDragging(false);
+      return;
+    }
+
+    clear();
 
     // Validate file extension
     if (!isValidHyperlynxFile(file)) {
@@ -158,8 +164,6 @@ export default function LoadFileSection() {
   const selectHyperlynxFile = async (e: Event) => {
     e.preventDefault();
 
-    clear();
-
     try {
       // desktop file selection
       if (isTauri()) {
@@ -174,7 +178,10 @@ export default function LoadFileSection() {
           ],
         });
 
+        // keep current board when file selection is cancelled
         if (!path) return;
+
+        clear();
 
         const result = await invoke<Board>("load_hyperlynx_file", {
           path,
@@ -193,6 +200,8 @@ export default function LoadFileSection() {
           const file = input.files?.[0];
           if (!file) return;
 
+          clear();
+
           try {
             // Validate extension
             if (!isValidHyperlynxFile(file)) {
@@ -209,6 +218,8 @@ export default function LoadFileSection() {
           } catch (error) {
             setBoard(null);
             setError(error as HyperlynxParseError);
+          } finally {
+            setIsLoading(false);
           }
         };
 
