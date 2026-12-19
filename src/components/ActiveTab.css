@@ -114,5 +114,5 @@
 }
 
 .active-tab.open .open-active-tab {
-    color: #ffffff;
+    color: var(--third-text-color);
 }

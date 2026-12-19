@@ -137,7 +137,7 @@ input[name="timestep-range"]:active::-moz-range-thumb {
     width: 100%;
     display: flex;
     justify-content: space-between;
-    color: var(--secondary-text-color);
+    color: var(--third-text-color);
     font-size: 13px;
 }
 
