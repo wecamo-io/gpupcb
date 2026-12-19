@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import axe from "axe-core";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,6 +19,15 @@ export const WCAG_TAGS = [
   "wcag22a",
   "wcag22aa",
 ];
+
+export const HYPERLYNX_FILE_NAME = "kicad.hyp";
+const HYPERLYNX_FILE_CONTENT = readFileSync(
+  new URL(
+    `../../../crates/hyperlynx/tests/fixtures/${HYPERLYNX_FILE_NAME}`,
+    import.meta.url,
+  ),
+  "utf8",
+);
 
 export interface FailingNode {
   target: string;
@@ -105,4 +114,46 @@ export const assertNoViolations = (
 
   // pass the test when there are no violations
   expect(report).toEqual([]);
+};
+
+// requires Load File to be opened in the left sidebar
+export const loadHyperlynxFile = async (): Promise<void> => {
+  const dropZone = await browser.$("aside.left .drop-zone");
+  await dropZone.waitForExist({ timeout: 5000 });
+
+  // simulate hyperlynx file drop
+  await browser.execute(
+    (name: string, content: string) => {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(new File([content], name));
+
+      document.querySelector("aside.left .drop-zone")!.dispatchEvent(
+        new DragEvent("drop", {
+          bubbles: true,
+          cancelable: true,
+          dataTransfer,
+        }),
+      );
+    },
+    HYPERLYNX_FILE_NAME,
+    HYPERLYNX_FILE_CONTENT,
+  );
+
+  // ensure filename is displayed
+  // this means file has been loaded
+  const boardInfo = await browser.$("aside.left .board-info");
+  await boardInfo.waitForExist({ timeout: 5000 });
+  expect(await dropZone.getText()).toBe(HYPERLYNX_FILE_NAME);
+};
+
+// reset the state of loaded Hyperlynx file
+export const reload = async (): Promise<void> => {
+  await browser.execute(() => {
+    setTimeout(() => window.location.reload(), 100);
+  });
+  await browser.pause(500);
+  await browser.$(".board-info").waitForExist({
+    reverse: true,
+    timeout: 5000,
+  });
 };
