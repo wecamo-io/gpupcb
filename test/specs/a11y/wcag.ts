@@ -8,7 +8,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const REPORT_PATH = fileURLToPath(
-  new URL("../../logs/", import.meta.url),
+  new URL("../../../logs/", import.meta.url),
 );
 
 export const WCAG_TAGS = [
