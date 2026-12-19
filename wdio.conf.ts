@@ -23,8 +23,12 @@ export const config = {
       {
         autoInstallTauriDriver: true,
         autoDownloadEdgeDriver: true,
-        captureBackendLogs: true,
-        captureFrontendLogs: true,
+
+        // ENABLE WDIO RUN LOGS WHEN A11Y TESTING DOES NOT WORK
+
+        // captureBackendLogs: true,
+        // captureFrontendLogs: true,
+
         appBinaryPath: appBinary,
         appArgs: ["--debug"],
         driverProvider: "embedded", // Embedded WebDriver: no external tauri-driver needed
