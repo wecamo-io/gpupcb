@@ -92,7 +92,7 @@ describe("Accessibility", () => {
   describe("Hyperlynx file with parsing error", () => {
     afterEach(reload);
 
-    it("should have no WCAG 2.2 A and AA violations", async () => {
+    beforeEach(async () => {
       // intentionally break the file contents
       const brokenContent = HYPERLYNX_FILE_CONTENT.replace(
         "X1=1.0",
@@ -106,10 +106,17 @@ describe("Accessibility", () => {
 
       const parseError = await browser.$(".parse-error");
       await parseError.waitForDisplayed({ timeout: 5000 });
+    });
+
+    it("should have no WCAG 2.2 A and AA violations", async () => {
+      const parseError = await browser.$(".parse-error");
 
       // ensure the parser failed
       expect(await parseError.getText()).toContain("X1=broken");
       expect(await browser.$(".board-info").isExisting()).toBe(false);
+
+      // ensure screen readers notice the error
+      expect(await parseError.getAttribute("role")).toBe("alert");
 
       // search for violations of WCAG
       const violations = await wcagScan();
@@ -119,6 +126,23 @@ describe("Accessibility", () => {
         "a11y-report-load-file-error.txt",
         "Load File with parsing error",
       );
+    });
+
+    it("should close the error with X close button", async () => {
+      const closeButton = await browser.$('button[aria-label="Close error"]');
+      await closeButton.click();
+
+      await browser
+        .$(".parse-error")
+        .waitForExist({ reverse: true, timeout: 5000 });
+    });
+
+    it("should close the error with Esc key", async () => {
+      await browser.keys("Escape");
+
+      await browser
+        .$(".parse-error")
+        .waitForExist({ reverse: true, timeout: 5000 });
     });
   });
 });
