@@ -7,9 +7,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPORT_PATH = fileURLToPath(new URL("../../logs/", import.meta.url));
+export const REPORT_PATH = fileURLToPath(
+  new URL("../../logs/", import.meta.url),
+);
 
-const WCAG_TAGS = [
+export const WCAG_TAGS = [
   "wcag2a",
   "wcag2aa",
   "wcag21a",
@@ -18,13 +20,13 @@ const WCAG_TAGS = [
   "wcag22aa",
 ];
 
-interface FailingNode {
+export interface FailingNode {
   target: string;
   html: string;
   failure: string;
 }
 
-interface Violation {
+export interface Violation {
   id: string;
   impact?: string;
   help: string;
@@ -32,7 +34,7 @@ interface Violation {
   nodes: FailingNode[];
 }
 
-const wcagScan = async (): Promise<Violation[]> => {
+export const wcagScan = async (): Promise<Violation[]> => {
   await browser.execute(async (source: string) => {
     if (!(window as any).axe) {
       const script: HTMLScriptElement = document.createElement("script");
@@ -62,7 +64,7 @@ const wcagScan = async (): Promise<Violation[]> => {
   }, WCAG_TAGS);
 };
 
-const assertNoViolations = (
+export const assertNoViolations = (
   violations: Violation[],
   reportFile: string,
   scanName: string,
@@ -104,49 +106,3 @@ const assertNoViolations = (
   // pass the test when there are no violations
   expect(report).toEqual([]);
 };
-
-describe("Accessibility", () => {
-  describe("No Hyperlynx file loaded", () => {
-    beforeEach(async () => {
-      // wait for GUI to finish loading
-      await browser.pause(500);
-    });
-
-    it("should have no WCAG 2.2 A and AA violations on the initially loaded GUI", async () => {
-      const violations = await wcagScan();
-
-      assertNoViolations(violations, "a11y-report-initial.txt", "initial GUI");
-    });
-
-    it("should have no WCAG 2.2 A and AA violations in the opened Control Panel", async () => {
-      const tab = await browser.$(
-        '//button[contains(@class, "tab-open") and normalize-space(.)="Control Panel"]',
-      );
-      await tab.click();
-
-      const activeTab = await browser.$(
-        '//button[contains(@class, "open-active-tab") and normalize-space(.)="Control Panel"]',
-      );
-      await activeTab.waitForExist({ timeout: 5000 });
-      await activeTab.click();
-
-      const panel = await browser.$("section.control-panel");
-      await panel.waitForExist({ timeout: 5000 });
-      await browser.pause(500);
-
-      const violations = await wcagScan();
-
-      const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close Control Panel in left sidebar."]',
-      );
-      await closeButton.click();
-      await closeButton.waitForExist({ reverse: true, timeout: 5000 });
-
-      assertNoViolations(
-        violations,
-        "a11y-report-control-panel.txt",
-        "Control Panel",
-      );
-    });
-  });
-});
