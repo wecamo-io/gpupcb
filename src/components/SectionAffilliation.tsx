@@ -11,8 +11,24 @@ export default function SectionAffilliation(props: {
   name: TabName;
   affilliation: Affilliation;
 }) {
-  const { addLeftActiveTab, addRightActiveTab } = useTabContext();
+  const { addLeftActiveTab, addRightActiveTab, requestFocus } = useTabContext();
   const { setIsLeftSidebarOpen, setIsRightSidebarOpen } = useSidebarContext();
+
+  const addToLeftSidebar = (e: MouseEvent) => {
+    e.stopPropagation();
+
+    addLeftActiveTab(props.name);
+    setIsLeftSidebarOpen(true);
+    requestFocus(props.name, "left");
+  };
+
+  const addToRightSidebar = (e: MouseEvent) => {
+    e.stopPropagation();
+
+    addRightActiveTab(props.name);
+    setIsRightSidebarOpen(true);
+    requestFocus(props.name, "right");
+  };
 
   return (
     <div
@@ -22,21 +38,13 @@ export default function SectionAffilliation(props: {
         type="button"
         class="affilliation left"
         aria-label={`Add ${props.name} to the left sidebar`}
-        onClick={(e) => {
-          e.stopPropagation();
-          addLeftActiveTab(props.name);
-          setIsLeftSidebarOpen(true);
-        }}
+        onClick={addToLeftSidebar}
       ></button>
       <button
         type="button"
         class="affilliation right"
         aria-label={`Add ${props.name} to the right sidebar`}
-        onClick={(e) => {
-          e.stopPropagation();
-          addRightActiveTab(props.name);
-          setIsRightSidebarOpen(true);
-        }}
+        onClick={addToRightSidebar}
       ></button>
     </div>
   );

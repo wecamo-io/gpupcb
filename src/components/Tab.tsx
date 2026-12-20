@@ -4,7 +4,7 @@
 
 import { useDragContext } from "../context/drag";
 import { useSidebarContext } from "../context/sidebar";
-import { TabName, useTabContext } from "../context/tab";
+import { type Sidebar, TabName, useTabContext } from "../context/tab";
 import SectionAffilliation from "./SectionAffilliation";
 import "./Tab.css";
 
@@ -21,10 +21,11 @@ const ARIA_DESCRIBEDBY: Record<TabName, string> = {
     "Post-simulation parameters section. Open it to see engineering parameters that are available after successful run of either FDTD or FDFD simulations.",
 };
 
-export type Affilliation = "left" | "right" | "both" | null;
+export type Affilliation = Sidebar | "both" | null;
 
 export default function Tab(props: { name: TabName }) {
-  const { leftActiveTabs, rightActiveTabs, addLeftActiveTab } = useTabContext();
+  const { leftActiveTabs, rightActiveTabs, addLeftActiveTab, requestFocus } =
+    useTabContext();
   const { handleDragStart, handleDragEnd } = useDragContext();
   const { setIsLeftSidebarOpen } = useSidebarContext();
 
@@ -45,6 +46,12 @@ export default function Tab(props: { name: TabName }) {
     }
   };
 
+  const addToLeftSidebar = () => {
+    addLeftActiveTab(props.name);
+    setIsLeftSidebarOpen(true);
+    requestFocus(props.name, "left");
+  };
+
   return (
     <div
       class="tab"
@@ -57,10 +64,7 @@ export default function Tab(props: { name: TabName }) {
         type="button"
         class="tab-open"
         aria-describedby={ARIA_DESCRIBEDBY[props.name]}
-        onClick={() => {
-          addLeftActiveTab(props.name);
-          setIsLeftSidebarOpen(true);
-        }}
+        onClick={addToLeftSidebar}
       >
         {props.name}
       </button>

@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
+import { createEffect } from "solid-js";
 import x from "../assets/x.svg";
 import { useDragContext } from "../context/drag";
-import { TabName } from "../context/tab";
+import { TabName, useTabContext } from "../context/tab";
 import "./ActiveTab.css";
 
 export default function ActiveTab(props: {
@@ -16,6 +17,20 @@ export default function ActiveTab(props: {
   isRight?: boolean;
 }) {
   const { handleDragStart, handleDragEnd } = useDragContext();
+  const { focusRequest, clearFocusRequest } = useTabContext();
+  let openButton!: HTMLButtonElement;
+
+  // focus on the freshly added tab
+  createEffect(() => {
+    const side = props.isRight ? "right" : "left";
+    const request = focusRequest();
+
+    if (request && request.name === props.tabName && request.side === side) {
+      props.selectTab(props.tabName);
+      openButton.focus();
+      clearFocusRequest();
+    }
+  });
 
   const handleCloseActiveTab = (e: MouseEvent) => {
     e.stopPropagation();
@@ -50,6 +65,7 @@ export default function ActiveTab(props: {
         <img src={x} alt="Close" width={12} height={12} />
       </button>
       <button
+        ref={openButton}
         type="button"
         class="open-active-tab"
         aria-label={`Open ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
