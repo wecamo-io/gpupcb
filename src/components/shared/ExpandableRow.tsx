@@ -13,11 +13,14 @@ export default function ExpandableRow(props: {
   colSpan: number;
   details: JSX.Element;
   children: JSX.Element;
+  ariaLabel?: string;
 }) {
   return (
     <>
       <tr
-        classList={{ "row-clickable": props.expandable }}
+        class={`row ${props.expandable ? "row-clickable" : ""}`}
+        aria-label={props.ariaLabel}
+        tabIndex={0}
         onClick={() => props.expandable && props.onToggle()}
       >
         <td>
