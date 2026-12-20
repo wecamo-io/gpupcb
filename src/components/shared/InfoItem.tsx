@@ -14,6 +14,8 @@ export default function InfoItem(props: {
 }) {
   // screen readers read symbols as letters
   const speakableValue = (text: string): string => {
+    if (text === "---") return "not available";
+
     return text
       .replace(/\u03A9/g, " ohms")
       .replace(/\bdB\b/g, "decibels")
