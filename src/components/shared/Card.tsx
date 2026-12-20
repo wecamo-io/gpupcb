@@ -8,6 +8,7 @@ import "./Card.css";
 export default function Card(props: {
   title: string;
   hint: string;
+  speakableTitle?: string;
   children?: JSXElement;
   class?: string;
   disabled?: boolean;
@@ -23,7 +24,7 @@ export default function Card(props: {
       inert={props.disabled}
     >
       <div class="panel-summary">
-        <h3 class="panel-title" id={titleId}>
+        <h3 class="panel-title" id={titleId} aria-label={props.speakableTitle}>
           {props.title}
         </h3>
         <span class="panel-hint">{props.hint}</span>

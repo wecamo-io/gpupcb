@@ -185,6 +185,7 @@ export function ParametersSection() {
       <Card
         title="Electromagnetic Compatibility (EMC)"
         hint={!!board() ? "" : "No board set"}
+        speakableTitle="Electromagnetic Compatibility"
         focusable
       >
         <InfoItem
@@ -197,6 +198,7 @@ export function ParametersSection() {
       <Card
         title="High Speed Signal Integrity (SI)"
         hint={!!board() ? "" : "No board set"}
+        speakableTitle="High Speed Signal Integrity"
         focusable
       >
         <InfoItem
@@ -234,6 +236,7 @@ export function ParametersSection() {
       <Card
         title="Power Integrity (PI)"
         hint={!!board() ? "" : "No board set"}
+        speakableTitle="Power Integrity"
         focusable
       >
         <InfoItem
