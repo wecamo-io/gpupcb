@@ -9,6 +9,7 @@ export default function InfoItem(props: {
   label: string;
   value: string;
   children?: JSXElement;
+  focusable?: boolean;
 }) {
   return (
     <dl class="info-item">
@@ -16,7 +17,12 @@ export default function InfoItem(props: {
       {props.children ? (
         <dd class="info-children">{props.children}</dd>
       ) : (
-        <dd class="info-value">{props.value}</dd>
+        <dd class="info-value" tabIndex={props.focusable ? 0 : undefined}>
+          {props.focusable && (
+            <span class="visually-hidden">{props.label}: </span>
+          )}
+          {props.value}
+        </dd>
       )}
     </dl>
   );

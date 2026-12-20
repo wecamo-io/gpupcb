@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { JSXElement } from "solid-js";
+import { createUniqueId, JSXElement } from "solid-js";
 import "./Card.css";
 
 export default function Card(props: {
@@ -11,17 +11,24 @@ export default function Card(props: {
   children?: JSXElement;
   class?: string;
   disabled?: boolean;
+  focusable?: boolean;
 }) {
+  const titleId = createUniqueId();
+
   return (
-    <div
+    <section
       class={`panel-card ${props.class ?? ""} ${props.disabled ? "board-empty" : ""}`}
+      aria-labelledby={titleId}
+      tabIndex={props.focusable ? 0 : undefined}
       inert={props.disabled}
     >
       <div class="panel-summary">
-        <h3 class="panel-title">{props.title}</h3>
+        <h3 class="panel-title" id={titleId}>
+          {props.title}
+        </h3>
         <span class="panel-hint">{props.hint}</span>
       </div>
       {props.children}
-    </div>
+    </section>
   );
 }
