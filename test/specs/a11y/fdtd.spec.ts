@@ -91,7 +91,7 @@ describe("Accessibility", () => {
       await addControlPanel.click();
 
       const controlPanelTab = await browser.$(
-        '//button[@aria-label="Open Control Panel in left sidebar."]',
+        '//button[@aria-label="Control Panel in left sidebar."]',
       );
       await controlPanelTab.waitForExist({ timeout: 5000 });
       await controlPanelTab.click();
@@ -111,7 +111,7 @@ describe("Accessibility", () => {
       await addFdtd.click();
 
       const fdtdTab = await browser.$(
-        '//button[@aria-label="Open FDTD in left sidebar."]',
+        '//button[@aria-label="FDTD in left sidebar."]',
       );
       await fdtdTab.waitForExist({ timeout: 5000 });
       await fdtdTab.click();

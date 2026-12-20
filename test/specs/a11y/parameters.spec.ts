@@ -95,7 +95,7 @@ describe("Accessibility", () => {
       await addParameters.click();
 
       const parametersTab = await browser.$(
-        '//button[@aria-label="Open Parameters in left sidebar."]',
+        '//button[@aria-label="Parameters in left sidebar."]',
       );
       await parametersTab.waitForExist({ timeout: 5000 });
       await parametersTab.click();

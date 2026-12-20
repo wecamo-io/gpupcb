@@ -94,7 +94,7 @@ describe("Accessibility", () => {
       await addButton.click();
 
       const activeTab = await browser.$(
-        '//button[@aria-label="Open Control Panel in left sidebar."]',
+        '//button[@aria-label="Control Panel in left sidebar."]',
       );
       await activeTab.waitForExist({ timeout: 5000 });
       await activeTab.click();
