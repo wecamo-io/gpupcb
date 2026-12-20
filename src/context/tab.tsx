@@ -4,6 +4,8 @@
 
 import { createContext, createSignal, ParentProps, useContext } from "solid-js";
 
+export type Sidebar = "left" | "right";
+
 export enum TabName {
   LoadFile = "Load File",
   ControlPanel = "Control Panel",
@@ -16,7 +18,6 @@ export const makeTabContext = () => {
   const [leftActiveTabs, setLeftActiveTabs] = createSignal<TabName[]>([
     TabName.LoadFile,
   ]);
-
   const [rightActiveTabs, setRightActiveTabs] = createSignal<TabName[]>([]);
 
   const addLeftActiveTab = (name: TabName) => {
@@ -39,6 +40,18 @@ export const makeTabContext = () => {
     setRightActiveTabs((prev) => prev.filter((tab) => tab !== name));
   };
 
+  // focus the tab added to one of the sidebars
+  const [focusRequest, setFocusRequest] = createSignal<{
+    name: TabName;
+    side: Sidebar;
+  } | null>(null);
+
+  const requestFocus = (name: TabName, side: Sidebar) => {
+    setFocusRequest({ name, side });
+  };
+
+  const clearFocusRequest = () => setFocusRequest(null);
+
   return {
     leftActiveTabs,
     rightActiveTabs,
@@ -46,6 +59,9 @@ export const makeTabContext = () => {
     removeLeftActiveTab,
     addRightActiveTab,
     removeRightActiveTab,
+    focusRequest,
+    requestFocus,
+    clearFocusRequest,
   };
 };
 
