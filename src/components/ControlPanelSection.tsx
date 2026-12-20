@@ -162,6 +162,10 @@ export function ControlPanelSection() {
               <button
                 type="button"
                 class="panel-button grid-setting"
+                aria-label={
+                  `${option}, ` +
+                  [index() + 1, index() + 1, index() + 1].join(" by ")
+                }
                 aria-pressed={density() === index() + 1}
                 onClick={() => handleSetGridDensity(index() + 1)}
               >
