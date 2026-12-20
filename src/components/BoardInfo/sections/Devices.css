@@ -11,3 +11,7 @@ input[name="devices-search"] {
     background: var(--secondary-background);
     color: inherit;
 }
+
+.devices-table-row:focus-visible {
+    outline-offset: -3px;
+}

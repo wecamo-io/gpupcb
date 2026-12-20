@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { createMemo, createSignal, For, Show } from "solid-js";
-import type { Board } from "../../../types";
+import type { Board, Device } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import InfoItem from "../../shared/InfoItem";
 import { createPagination } from "../../shared/pagination";
@@ -25,6 +25,10 @@ export default function DevicesSection(props: { board: Board }) {
       );
   });
   const pagination = createPagination(filteredDevices);
+
+  const speakableDevice = (device: Device, number: number): string => {
+    return `Device ${number}: ${device.reference}, layer ${device.layer}`;
+  };
 
   const stats = createMemo(() => {
     if (devices().length === 0) return null;
@@ -54,8 +58,13 @@ export default function DevicesSection(props: { board: Board }) {
               <InfoItem
                 label="Devices"
                 value={String(devicesStats().devices)}
+                focusable
               />
-              <InfoItem label="Layers" value={String(devicesStats().layers)} />
+              <InfoItem
+                label="Layers"
+                value={String(devicesStats().layers)}
+                focusable
+              />
             </div>
 
             <input
@@ -85,7 +94,11 @@ export default function DevicesSection(props: { board: Board }) {
               <tbody>
                 <For each={pagination.visible()}>
                   {({ device, number }) => (
-                    <tr>
+                    <tr
+                      class="devices-table-row"
+                      aria-label={speakableDevice(device, number)}
+                      tabIndex={0}
+                    >
                       <td>{number}</td>
                       <td>{device.reference}</td>
                       <td>{device.layer}</td>
