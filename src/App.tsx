@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { isTauri } from "@tauri-apps/api/core";
-import { createEffect, For, Show } from "solid-js";
+import { createEffect, For, onCleanup, onMount, Show } from "solid-js";
 import "./App.css";
 import logo from "./assets/logo.svg";
 import ErrorDisplay from "./components/ErrorDisplay";
@@ -12,10 +12,28 @@ import Sidebar from "./components/Sidebar";
 import Tab from "./components/Tab";
 import { useDragContext } from "./context/drag";
 import { useSidebarContext } from "./context/sidebar";
-import { TabName, useTabContext } from "./context/tab";
+import {
+  type Sidebar as SidebarSide,
+  TabName,
+  useTabContext,
+} from "./context/tab";
+
+const TAB_SHORTCUTS: Record<string, TabName> = {
+  Digit1: TabName.LoadFile,
+  Digit2: TabName.ControlPanel,
+  Digit3: TabName.FDTD,
+  Digit4: TabName.FDFD,
+  Digit5: TabName.Parameters,
+};
 
 function App() {
-  const { leftActiveTabs, rightActiveTabs } = useTabContext();
+  const {
+    leftActiveTabs,
+    rightActiveTabs,
+    addLeftActiveTab,
+    addRightActiveTab,
+    requestFocus,
+  } = useTabContext();
   const {
     isLeftSidebarOpen,
     isRightSidebarOpen,
@@ -64,6 +82,42 @@ function App() {
         });
       }
     }
+  });
+
+  const openTab = (name: TabName, side: SidebarSide) => {
+    if (side === "left") {
+      addLeftActiveTab(name);
+      setIsLeftSidebarOpen(true);
+    } else {
+      addRightActiveTab(name);
+      setIsRightSidebarOpen(true);
+    }
+
+    requestFocus(name, side);
+  };
+
+  // a11y shortcuts
+  // Ctrl+1-5 opens a tab in the left sidebar,
+  // Ctrl+Alt+1-5 opens it in the right one
+  onMount(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const modifierPressed = e.ctrlKey || e.metaKey;
+      if (!modifierPressed) return;
+
+      const name = TAB_SHORTCUTS[e.code];
+
+      if (!name) return;
+      if (e.repeat) return;
+
+      e.preventDefault();
+      openTab(name, e.altKey ? "right" : "left");
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    onCleanup(() => {
+      window.removeEventListener("keydown", handleKeyDown);
+    });
   });
 
   return (
