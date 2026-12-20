@@ -209,6 +209,7 @@ export function ParametersSection() {
         <InfoItem
           label="Standing Wave Ratio (SWR)"
           value={formatValue(parameters()?.standingWaveRatio)}
+          speakableLabel="Standing Wave Ratio"
           focusable
         />
         <InfoItem label="S Parameters" value="">
@@ -242,6 +243,7 @@ export function ParametersSection() {
         <InfoItem
           label="Power-Supply Rejection Ratio (PSRR)"
           value={formatValue(parameters()?.powerSupplyRejectionRatio, "dB")}
+          speakableLabel="Power Supply Rejection Ratio"
           focusable
         />
       </Card>

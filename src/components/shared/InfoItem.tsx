@@ -8,6 +8,7 @@ import "./InfoItem.css";
 export default function InfoItem(props: {
   label: string;
   value: string;
+  speakableLabel?: string;
   children?: JSXElement;
   focusable?: boolean;
 }) {
@@ -21,14 +22,16 @@ export default function InfoItem(props: {
 
   return (
     <dl class="info-item">
-      <dt class="info-label">{props.label}</dt>
+      <dt class="info-label" aria-label={props.speakableLabel}>
+        {props.label}
+      </dt>
       {props.children ? (
         <dd class="info-children">{props.children}</dd>
       ) : props.focusable ? (
         <dd
           class="info-value"
           tabIndex={0}
-          aria-label={`${props.label}: ${speakableValue(props.value)}`}
+          aria-label={`${props.speakableLabel ?? props.label}: ${speakableValue(props.value)}`}
         >
           {props.value}
         </dd>
