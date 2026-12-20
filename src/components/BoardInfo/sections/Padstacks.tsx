@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { createMemo, For, Show } from "solid-js";
-import type { Board, Padstack } from "../../../types";
+import type { Board, Pad, Padstack } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import ExpandableRow from "../../shared/ExpandableRow";
 import { createExpansion } from "../../shared/expansion";
@@ -13,6 +13,15 @@ import Table from "../../shared/Table";
 import "./Padstacks.css";
 
 function Pads(props: { padstack: Padstack }) {
+  const speakablePad = (pad: Pad): string =>
+    [
+      `layer ${pad.layer}`,
+      `shape ${pad.shape}`,
+      `size X ${pad.sizeX}`,
+      `size Y ${pad.sizeY}`,
+      `angle ${pad.angle}`,
+    ].join(", ");
+
   return (
     <div
       class="board-table-wrap"
@@ -34,7 +43,11 @@ function Pads(props: { padstack: Padstack }) {
         <tbody>
           <For each={props.padstack.pads}>
             {(pad) => (
-              <tr>
+              <tr
+                class="padstacks-table-row"
+                aria-label={speakablePad(pad)}
+                tabIndex={0}
+              >
                 <td>{pad.layer}</td>
                 <td>{pad.shape}</td>
                 <td>{pad.sizeX}</td>
@@ -54,6 +67,16 @@ export default function PadstacksSection(props: { board: Board }) {
 
   const padstacks = () => props.board.padstacks ?? [];
   const pagination = createPagination(padstacks);
+
+  const fmtPlural = (count: number, pluralName: string): string =>
+    `${count} ${count === 1 ? pluralName.slice(0, -1) : pluralName}`;
+
+  const speakablePadstack = (padstack: Padstack): string =>
+    [
+      `Padstack ${padstack.id}`,
+      `drill ${padstack.drill}`,
+      fmtPlural(padstack.pads.length, "pads"),
+    ].join(", ");
 
   const stats = createMemo(() => {
     if (padstacks().length === 0) return null;
@@ -86,15 +109,24 @@ export default function PadstacksSection(props: { board: Board }) {
               <InfoItem
                 label="Padstacks"
                 value={String(padstacksStats().padstacks)}
+                focusable
               />
-              <InfoItem label="Pads" value={String(padstacksStats().pads)} />
+              <InfoItem
+                label="Pads"
+                value={String(padstacksStats().pads)}
+                focusable
+              />
             </div>
 
             <Table ariaLabel="Padstacks" pagination={pagination}>
               <thead>
                 <tr>
                   <For each={["", "ID", "Drill", "Pads"]}>
-                    {(name) => <th scope="col">{name || <span class="visually-hidden">Expand</span>}</th>}
+                    {(name) => (
+                      <th scope="col">
+                        {name || <span class="visually-hidden">Expand</span>}
+                      </th>
+                    )}
                   </For>
                 </tr>
               </thead>
@@ -107,6 +139,7 @@ export default function PadstacksSection(props: { board: Board }) {
                       onToggle={() => expansion.toggle(padstack.id)}
                       colSpan={4}
                       details={<Pads padstack={padstack} />}
+                      ariaLabel={speakablePadstack(padstack)}
                     >
                       <td>{padstack.id}</td>
                       <td>{padstack.drill}</td>

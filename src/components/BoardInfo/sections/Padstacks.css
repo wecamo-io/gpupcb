@@ -1,3 +1,7 @@
 /* SPDX-FileCopyrightText: 2026 Wecamo <https://www.wecamo.io/> */
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
+
+.padstacks-table-row:focus-visible {
+    outline-offset: -3px;
+}
