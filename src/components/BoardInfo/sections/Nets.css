@@ -19,3 +19,7 @@ input[name="nets-search"] {
     text-transform: uppercase;
     color: var(--secondary-text-color);
 }
+
+.nets-table-row:focus-visible {
+    outline-offset: -3px;
+}

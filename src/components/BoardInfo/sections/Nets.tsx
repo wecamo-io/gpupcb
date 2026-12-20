@@ -12,11 +12,55 @@ import { createPagination } from "../../shared/pagination";
 import Table from "../../shared/Table.tsx";
 import "./Nets.css";
 
+const fmtPlural = (count: number, pluralName: string): string =>
+  `${count} ${count === 1 ? pluralName.slice(0, -1) : pluralName}`;
+
 function NetsTable(props: {
   title: string;
   columns: string[];
   rows: (string | number)[][];
 }) {
+  const fmtPolygon = (row: (string | number)[]): string => {
+    return [
+      `type ${row[1]}`,
+      `layer ${row[2]}`,
+      `start ${row[3]}`,
+      `${fmtPlural(row[4] as number, "lines")}`,
+      `${fmtPlural(row[5] as number, "curves")}`,
+    ].join(", ");
+  };
+
+  const fmtPolyvoid = (row: (string | number)[]): string => {
+    return [
+      `start ${row[1]}`,
+      `${fmtPlural(row[2] as number, "lines")}`,
+      `${fmtPlural(row[3] as number, "curves")}`,
+    ].join(", ");
+  };
+
+  const fmtPolyline = (row: (string | number)[]): string => {
+    return [
+      `layer ${row[1]}`,
+      `width ${row[2]}`,
+      `start ${row[3]}`,
+      `${fmtPlural(row[4] as number, "lines")}`,
+      `${fmtPlural(row[5] as number, "curves")}`,
+    ].join(", ");
+  };
+
+  const speakableRow = (row: (string | number)[]): string | undefined => {
+    switch (props.title) {
+      case "Polygons":
+        return fmtPolygon(row);
+      case "Polyvoids":
+        return fmtPolyvoid(row);
+      case "Polylines":
+        return fmtPolyline(row);
+      default:
+        return undefined;
+    }
+  };
+
   return (
     <Show when={props.rows.length > 0}>
       <div class="nets-table-title">
@@ -40,7 +84,11 @@ function NetsTable(props: {
           <tbody>
             <For each={props.rows}>
               {(row) => (
-                <tr>
+                <tr
+                  class="nets-table-row"
+                  aria-label={speakableRow(row)}
+                  tabIndex={0}
+                >
                   <For each={row}>{(value) => <td>{value}</td>}</For>
                 </tr>
               )}
@@ -109,6 +157,19 @@ export default function NetsSection(props: { board: Board }) {
   const hasShapes = (net: Net) =>
     net.polygons.length + net.polyvoids.length + net.polylines.length > 0;
 
+  const speakableNet = (net: Net, number: number): string =>
+    [
+      `Net ${number}: ${net.name}`,
+      fmtPlural(net.pins.length, "pins"),
+      fmtPlural(net.vias.length, "vias"),
+      fmtPlural(net.segments.length, "segments"),
+      fmtPlural(net.unroutedSegments.length, "unrouted segments"),
+      fmtPlural(net.arcs.length, "arcs"),
+      fmtPlural(net.polygons.length, "polygons"),
+      fmtPlural(net.polyvoids.length, "polyvoids"),
+      fmtPlural(net.polylines.length, "polylines"),
+    ].join(", ");
+
   const stats = createMemo(() => {
     if (nets().length === 0) return null;
 
@@ -136,10 +197,26 @@ export default function NetsSection(props: { board: Board }) {
         {(netsStats) => (
           <>
             <div class="info-grid">
-              <InfoItem label="Nets" value={String(netsStats().nets)} />
-              <InfoItem label="Pins" value={String(netsStats().pins)} />
-              <InfoItem label="Vias" value={String(netsStats().vias)} />
-              <InfoItem label="Segments" value={String(netsStats().segments)} />
+              <InfoItem
+                label="Nets"
+                value={String(netsStats().nets)}
+                focusable
+              />
+              <InfoItem
+                label="Pins"
+                value={String(netsStats().pins)}
+                focusable
+              />
+              <InfoItem
+                label="Vias"
+                value={String(netsStats().vias)}
+                focusable
+              />
+              <InfoItem
+                label="Segments"
+                value={String(netsStats().segments)}
+                focusable
+              />
             </div>
 
             <input
@@ -176,7 +253,11 @@ export default function NetsSection(props: { board: Board }) {
                       "Polylines",
                     ]}
                   >
-                    {(name) => <th scope="col">{name || <span class="visually-hidden">Expand</span>}</th>}
+                    {(name) => (
+                      <th scope="col">
+                        {name || <span class="visually-hidden">Expand</span>}
+                      </th>
+                    )}
                   </For>
                 </tr>
               </thead>
@@ -189,6 +270,7 @@ export default function NetsSection(props: { board: Board }) {
                       onToggle={() => expansion.toggle(number)}
                       colSpan={11}
                       details={<Nets net={net} />}
+                      ariaLabel={speakableNet(net, number)}
                     >
                       <td>{number}</td>
                       <td>{net.name}</td>
