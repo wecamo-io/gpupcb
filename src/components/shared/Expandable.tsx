@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { createSignal, type JSX } from "solid-js";
-import arrowRight from "../../assets/arrow-right.svg"
+import { createSignal, type JSX, Show } from "solid-js";
+import arrowRight from "../../assets/arrow-right.svg";
 import "./Expandable.css";
 
 export default function Expandable(props: {
@@ -11,12 +11,17 @@ export default function Expandable(props: {
   hint: JSX.Element;
   children: JSX.Element;
 }) {
-  const [isOpen, setIsOpen] = createSignal(false);
+  const [isOpen, setIsOpen] = createSignal<boolean>(false);
+  const [hasOpened, setHasOpened] = createSignal<boolean>(false);
 
   return (
     <details
       class="info-section"
-      onToggle={(e) => setIsOpen(e.currentTarget.open)}
+      onToggle={(e) => {
+        setIsOpen(e.currentTarget.open);
+
+        if (e.currentTarget.open) setHasOpened(true);
+      }}
     >
       <summary class="info-summary">
         <img
@@ -30,7 +35,9 @@ export default function Expandable(props: {
         <span class="info-hint">{props.hint}</span>
       </summary>
 
-      <div class="info-content">{props.children}</div>
+      <div class="info-content">
+        <Show when={hasOpened()}>{props.children}</Show>
+      </div>
     </details>
   );
 }

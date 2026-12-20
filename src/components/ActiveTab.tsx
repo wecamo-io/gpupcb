@@ -27,7 +27,7 @@ export default function ActiveTab(props: {
 
     if (request && request.name === props.tabName && request.side === side) {
       props.selectTab(props.tabName);
-      openButton.focus();
+      openButton.focus({ preventScroll: true });
       clearFocusRequest();
     }
   });
