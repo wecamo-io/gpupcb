@@ -52,7 +52,7 @@ export default function RendererCanvas() {
       aria-label={
         fileName()
           ? `Board visualization of ${fileName()}`
-          : "Board visualization. No board loaded."
+          : "Board visualization, no board loaded"
       }
     />
   );

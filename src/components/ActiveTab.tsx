@@ -59,7 +59,7 @@ export default function ActiveTab(props: {
       <button
         type="button"
         class="close-active-tab"
-        aria-label={`Close ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
+        aria-label={`Close ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar`}
         onClick={(e) => handleCloseActiveTab(e)}
       >
         <img src={x} alt="Close" width={12} height={12} />
@@ -68,7 +68,7 @@ export default function ActiveTab(props: {
         ref={openButton}
         type="button"
         class="open-active-tab"
-        aria-label={`${props.tabName} in ${props.isRight ? "right" : "left"} sidebar.`}
+        aria-label={`${props.tabName} in ${props.isRight ? "right" : "left"} sidebar`}
         onClick={() => props.selectTab(props.tabName)}
         onKeyDown={handleOnKeyDown}
       >

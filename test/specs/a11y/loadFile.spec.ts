@@ -43,7 +43,7 @@ describe("Accessibility", () => {
       const violations = await wcagScan();
 
       const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close Load File in right sidebar."]',
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close Load File in right sidebar"]',
       );
       await closeButton.click();
       await closeButton.waitForExist({ reverse: true, timeout: 5000 });

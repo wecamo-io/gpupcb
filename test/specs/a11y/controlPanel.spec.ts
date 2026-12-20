@@ -35,7 +35,7 @@ describe("Accessibility", () => {
       const violations = await wcagScan();
 
       const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close Control Panel in left sidebar."]',
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close Control Panel in left sidebar"]',
       );
       await closeButton.click();
       await closeButton.waitForExist({ reverse: true, timeout: 5000 });
@@ -65,7 +65,7 @@ describe("Accessibility", () => {
       const violations = await wcagScan();
 
       const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close Control Panel in right sidebar."]',
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close Control Panel in right sidebar"]',
       );
       await closeButton.click();
       await closeButton.waitForExist({ reverse: true, timeout: 5000 });
@@ -94,7 +94,7 @@ describe("Accessibility", () => {
       await addButton.click();
 
       const activeTab = await browser.$(
-        '//button[@aria-label="Control Panel in left sidebar."]',
+        '//button[@aria-label="Control Panel in left sidebar"]',
       );
       await activeTab.waitForExist({ timeout: 5000 });
       await activeTab.click();

@@ -35,7 +35,7 @@ describe("Accessibility", () => {
       const violations = await wcagScan();
 
       const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close Parameters in left sidebar."]',
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close Parameters in left sidebar"]',
       );
       await closeButton.click();
       await closeButton.waitForExist({ reverse: true, timeout: 5000 });
@@ -65,7 +65,7 @@ describe("Accessibility", () => {
       const violations = await wcagScan();
 
       const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close Parameters in right sidebar."]',
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close Parameters in right sidebar"]',
       );
       await closeButton.click();
       await closeButton.waitForExist({ reverse: true, timeout: 5000 });
@@ -95,7 +95,7 @@ describe("Accessibility", () => {
       await addParameters.click();
 
       const parametersTab = await browser.$(
-        '//button[@aria-label="Parameters in left sidebar."]',
+        '//button[@aria-label="Parameters in left sidebar"]',
       );
       await parametersTab.waitForExist({ timeout: 5000 });
       await parametersTab.click();

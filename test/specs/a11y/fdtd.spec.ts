@@ -35,7 +35,7 @@ describe("Accessibility", () => {
       const violations = await wcagScan();
 
       const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close FDTD in left sidebar."]',
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close FDTD in left sidebar"]',
       );
       await closeButton.click();
       await closeButton.waitForExist({ reverse: true, timeout: 5000 });
@@ -61,7 +61,7 @@ describe("Accessibility", () => {
       const violations = await wcagScan();
 
       const closeButton = await browser.$(
-        '//button[contains(@class, "close-active-tab") and @aria-label="Close FDTD in right sidebar."]',
+        '//button[contains(@class, "close-active-tab") and @aria-label="Close FDTD in right sidebar"]',
       );
       await closeButton.click();
       await closeButton.waitForExist({ reverse: true, timeout: 5000 });
@@ -91,7 +91,7 @@ describe("Accessibility", () => {
       await addControlPanel.click();
 
       const controlPanelTab = await browser.$(
-        '//button[@aria-label="Control Panel in left sidebar."]',
+        '//button[@aria-label="Control Panel in left sidebar"]',
       );
       await controlPanelTab.waitForExist({ timeout: 5000 });
       await controlPanelTab.click();
@@ -111,7 +111,7 @@ describe("Accessibility", () => {
       await addFdtd.click();
 
       const fdtdTab = await browser.$(
-        '//button[@aria-label="FDTD in left sidebar."]',
+        '//button[@aria-label="FDTD in left sidebar"]',
       );
       await fdtdTab.waitForExist({ timeout: 5000 });
       await fdtdTab.click();
