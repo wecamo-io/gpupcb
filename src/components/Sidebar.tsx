@@ -134,6 +134,36 @@ export default function Sidebar(props: {
     setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
   };
 
+  // a11y shortcuts
+  // Ctrl+9 / Ctrl+0 shrinks/grows the left sidebar,
+  // Ctrl+Alt+9 / Ctrl+Alt+0 grows/shrinks the right one
+  // hold Shift in the combination to shrink/grow it faster
+  onMount(() => {
+    const handleGlobalResizeKey = (e: KeyboardEvent) => {
+      if (
+        !(e.ctrlKey || e.metaKey) ||
+        (e.code !== "Digit9" && e.code !== "Digit0") ||
+        e.altKey !== !!props.isRight ||
+        !props.isOpen
+      )
+        return;
+
+      const step = e.shiftKey ? 64 : 16;
+      const grow = props.isRight ? e.code === "Digit9" : e.code === "Digit0";
+      const newWidth = calculatedWidth() + (grow ? step : -step);
+
+      e.preventDefault();
+
+      setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
+    };
+
+    window.addEventListener("keydown", handleGlobalResizeKey);
+
+    onCleanup(() => {
+      window.removeEventListener("keydown", handleGlobalResizeKey);
+    });
+  });
+
   const dragTab = (name: TabName, source: string) => {
     if (source === "tabs") {
       if (props.isRight) {
