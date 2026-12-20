@@ -12,11 +12,7 @@ import Sidebar from "./components/Sidebar";
 import Tab from "./components/Tab";
 import { useDragContext } from "./context/drag";
 import { useSidebarContext } from "./context/sidebar";
-import {
-  type Sidebar as SidebarSide,
-  TabName,
-  useTabContext,
-} from "./context/tab";
+import { TabName, useTabContext } from "./context/tab";
 
 const TAB_SHORTCUTS: Record<string, TabName> = {
   Digit1: TabName.LoadFile,
@@ -84,33 +80,40 @@ function App() {
     }
   });
 
-  const openTab = (name: TabName, side: SidebarSide) => {
-    if (side === "left") {
-      addLeftActiveTab(name);
-      setIsLeftSidebarOpen(true);
-    } else {
-      addRightActiveTab(name);
-      setIsRightSidebarOpen(true);
-    }
-
-    requestFocus(name, side);
-  };
-
   // a11y shortcuts
   // Ctrl+1-5 opens a tab in the left sidebar,
   // Ctrl+Alt+1-5 opens it in the right one
+  // Ctrl+s toggles left sidebar
+  // Ctrl+Alt+s toggles right sidebar
   onMount(() => {
+    const openTab = (name: TabName, side: SidebarSide) => {
+      if (side === "left") {
+        addLeftActiveTab(name);
+        setIsLeftSidebarOpen(true);
+      } else {
+        addRightActiveTab(name);
+        setIsRightSidebarOpen(true);
+      }
+
+      requestFocus(name, side);
+    };
+
     const handleKeyDown = (e: KeyboardEvent) => {
       const modifierPressed = e.ctrlKey || e.metaKey;
       if (!modifierPressed) return;
 
       const name = TAB_SHORTCUTS[e.code];
+      const isToggle = e.code === "KeyS";
 
-      if (!name) return;
-      if (e.repeat) return;
+      if ((!name && !isToggle) || e.repeat) return;
 
       e.preventDefault();
-      openTab(name, e.altKey ? "right" : "left");
+
+      if (name) {
+        openTab(name, e.altKey ? "right" : "left");
+      } else {
+        e.altKey ? toggleRightSidebar() : toggleLeftSidebar();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
