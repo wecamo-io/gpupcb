@@ -11,18 +11,29 @@ export default function InfoItem(props: {
   children?: JSXElement;
   focusable?: boolean;
 }) {
+  // screen readers read symbols as letters
+  const speakableValue = (text: string): string => {
+    return text
+      .replace(/\u03A9/g, " ohms")
+      .replace(/\bdB\b/g, "decibels")
+      .replace(/\bps\b/g, "picoseconds");
+  };
+
   return (
     <dl class="info-item">
       <dt class="info-label">{props.label}</dt>
       {props.children ? (
         <dd class="info-children">{props.children}</dd>
-      ) : (
-        <dd class="info-value" tabIndex={props.focusable ? 0 : undefined}>
-          {props.focusable && (
-            <span class="visually-hidden">{props.label}: </span>
-          )}
+      ) : props.focusable ? (
+        <dd
+          class="info-value"
+          tabIndex={0}
+          aria-label={`${props.label}: ${speakableValue(props.value)}`}
+        >
           {props.value}
         </dd>
+      ) : (
+        <dd class="info-value">{props.value}</dd>
       )}
     </dl>
   );
