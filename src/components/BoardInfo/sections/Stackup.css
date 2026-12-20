@@ -54,3 +54,7 @@
 .board-table.stackup-table {
     font-variant-numeric: tabular-nums;
 }
+
+.stackup-table tbody tr:focus-visible {
+    outline-offset: -3px;
+}
