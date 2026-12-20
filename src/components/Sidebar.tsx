@@ -22,7 +22,6 @@ import { ParametersSection } from "./ParametersSection";
 import "./Sidebar.css";
 
 const WIDTH_MIN = 256;
-const WIDTH_MAX = window.innerWidth / 2;
 
 export default function Sidebar(props: {
   isOpen: boolean;
@@ -67,7 +66,9 @@ export default function Sidebar(props: {
     });
   });
 
-  const calculatedWidth = () => Math.min(sidebarWidth(), windowWidth() / 2);
+  // half of the current window width, kept up to date on window resize
+  const maxWidth = () => windowWidth() / 2;
+  const calculatedWidth = () => Math.min(sidebarWidth(), maxWidth());
 
   const selectTab = (name: TabName) => {
     setSelectedTab(name);
@@ -97,9 +98,7 @@ export default function Sidebar(props: {
     const newWidth = startWidth + (props.isRight ? -diff : diff);
 
     // width between 256px and half of screen size
-    setSidebarWidth(
-      Math.max(WIDTH_MIN, Math.min(window.innerWidth / 2, newWidth)),
-    );
+    setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
   };
 
   const handleResizeEnd = () => {
@@ -121,10 +120,10 @@ export default function Sidebar(props: {
         newWidth = current - step;
         break;
       case "Home":
-        newWidth = 256;
+        newWidth = WIDTH_MIN;
         break;
       case "End":
-        newWidth = WIDTH_MAX;
+        newWidth = maxWidth();
         break;
       default:
         return;
@@ -132,9 +131,7 @@ export default function Sidebar(props: {
 
     e.preventDefault();
 
-    setSidebarWidth(
-      Math.max(WIDTH_MIN, Math.min(window.innerWidth / 2, newWidth)),
-    );
+    setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
   };
 
   const dragTab = (name: TabName, source: string) => {
@@ -257,7 +254,8 @@ export default function Sidebar(props: {
           aria-label={`Resize ${props.isRight ? "right" : "left"} sidebar`}
           aria-valuemin={WIDTH_MIN}
           aria-valuenow={Math.round(calculatedWidth())}
-          aria-valuemax={Math.round(WIDTH_MAX)}
+          aria-valuemax={Math.round(maxWidth())}
+          aria-valuetext={`${Math.round(calculatedWidth())} pixels`}
           onKeyDown={handleResizeKey}
           onPointerDown={handleResizeStart}
           onPointerMove={handleResize}
