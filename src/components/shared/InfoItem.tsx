@@ -19,7 +19,9 @@ export default function InfoItem(props: {
     return text
       .replace(/\u03A9/g, " ohms")
       .replace(/\bdB\b/g, "decibels")
-      .replace(/\bps\b/g, "picoseconds");
+      .replace(/\bps\b/g, "picoseconds")
+      .replace(/(\d) mm\b/g, "$1 millimeters")
+      .replace(/(\d) in\b/g, "$1 inches");
   };
 
   return (
