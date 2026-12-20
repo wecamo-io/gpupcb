@@ -12,7 +12,11 @@ import Sidebar from "./components/Sidebar";
 import Tab from "./components/Tab";
 import { useDragContext } from "./context/drag";
 import { useSidebarContext } from "./context/sidebar";
-import { TabName, useTabContext } from "./context/tab";
+import {
+  type Sidebar as SidebarSide,
+  TabName,
+  useTabContext,
+} from "./context/tab";
 
 const TAB_SHORTCUTS: Record<string, TabName> = {
   Digit1: TabName.LoadFile,
