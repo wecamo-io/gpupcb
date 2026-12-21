@@ -285,24 +285,26 @@ export default function Sidebar(props: {
         onDragLeave={handleDragLeave}
         onDrop={handleOnDrop}
       >
-        <div class="active-tabs">
-          <For each={TABS.filter((tab) => props.tabs.includes(tab.name))}>
-            {(tab) => (
-              <ActiveTab
-                tabName={tab.name}
-                isSelected={tab.name === selectedTab()}
-                tabs={props.tabs}
-                selectTab={selectTab}
-                closeTab={closeTab}
-                isRight={props.isRight}
-              />
-            )}
-          </For>
-        </div>
+        <div class="sidebar-content">
+          <div class="active-tabs">
+            <For each={TABS.filter((tab) => props.tabs.includes(tab.name))}>
+              {(tab) => (
+                <ActiveTab
+                  tabName={tab.name}
+                  isSelected={tab.name === selectedTab()}
+                  tabs={props.tabs}
+                  selectTab={selectTab}
+                  closeTab={closeTab}
+                  isRight={props.isRight}
+                />
+              )}
+            </For>
+          </div>
 
-        <Show when={selectedTab()}>
-          {(tab) => <>{TABS.find((t) => t.name === tab())?.content}</>}
-        </Show>
+          <Show when={selectedTab()}>
+            {(tab) => <>{TABS.find((t) => t.name === tab())?.content}</>}
+          </Show>
+        </div>
 
         <div
           class={`resize-handle ${props.isOpen && (props.isRight ? "right" : "left")}`}
