@@ -69,6 +69,7 @@ export default function ActiveTab(props: {
         type="button"
         class="open-active-tab"
         aria-label={`${props.tabName} in ${props.isRight ? "right" : "left"} sidebar`}
+        aria-current={props.isSelected ? "true" : undefined}
         onClick={() => props.selectTab(props.tabName)}
         onKeyDown={handleOnKeyDown}
       >
