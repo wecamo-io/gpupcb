@@ -42,7 +42,7 @@
     padding: 0;
     box-sizing: border-box;
 
-    scrollbar-color: #1e1e1e var(--primary-background);
+    scrollbar-color: var(--third-border-color) var(--primary-background);
     scrollbar-width: thin;
 }
 
@@ -98,7 +98,7 @@ footer {
 footer > a {
     color: var(--logo-color);
     filter: contrast(1.5) saturate(1.5);
-    text-decoration: none;
+    text-decoration: underline;
 }
 
 h1 {
