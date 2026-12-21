@@ -82,6 +82,7 @@ aside.drag-over {
 
 .active-tabs {
     display: flex;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--primary-border-color);
 }
 

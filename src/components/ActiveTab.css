@@ -9,6 +9,7 @@
     padding: 0.1rem 0.5rem;
     background: var(--primary-background);
     height: fit-content;
+    flex: 1 0 auto;
     display: flex;
     gap: 4px;
     cursor: grab;
@@ -26,13 +27,6 @@
     border-left: 1px solid var(--primary-text-color);
     border-bottom: 3px solid var(--primary-text-color);
     cursor: pointer;
-    flex: 0 1 auto;
-    min-width: 0;
-}
-
-.active-tab.closed {
-    flex: 0 1 auto;
-    min-width: 2rem;
 }
 
 .active-tab > span {
