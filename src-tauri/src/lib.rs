@@ -26,7 +26,7 @@ mod desktop;
 use desktop::commands::{
     add_simulation_entrypoint, get_crosstalk, get_differential_impedance,
     get_effective_dielectric_constant, get_psrr, get_s_parameters, get_skew,
-    get_standing_wave_ratio, get_wave_impedance, load_hyperlynx_file, set_frequency,
+    get_standing_wave_ratio, get_wave_impedance, load_hyperlynx_file, open_website, set_frequency,
     set_grid_density, set_time_step, set_visualization,
 };
 
@@ -60,7 +60,8 @@ pub fn run() {
             get_psrr,
             set_grid_density,
             set_visualization,
-            add_simulation_entrypoint
+            add_simulation_entrypoint,
+            open_website
         ])
         .setup(setup_handler)
         .on_window_event(on_window_event_handler)

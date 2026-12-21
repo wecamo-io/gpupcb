@@ -7,9 +7,11 @@ mod fdfd;
 mod fdtd;
 mod hyperlynx;
 mod parameters;
+mod website;
 
 pub use control_panel::{add_simulation_entrypoint, set_grid_density, set_visualization};
 pub use fdfd::set_frequency;
 pub use fdtd::set_time_step;
 pub use hyperlynx::load_hyperlynx_file;
 pub use parameters::*;
+pub use website::open_website;
