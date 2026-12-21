@@ -30,6 +30,20 @@ export default function LoadFileSection() {
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
   const [isLoading, setIsLoading] = createSignal<boolean>(false);
   let dropZoneRef: HTMLLabelElement | undefined;
+  let warningsRef!: HTMLDivElement;
+
+  const dismissWarning = (index: number) => {
+    removeWarning(index);
+
+    // dismissed warning takes the focus with itself
+    // redirect this focus onto another warning message
+    // if there are no any warnings left then redirect onto drop zone
+    const closeButtons =
+      warningsRef.querySelectorAll<HTMLButtonElement>(".close-warning");
+    const next = closeButtons[Math.min(index, closeButtons.length - 1)];
+
+    (next ?? dropZoneRef)?.focus();
+  };
 
   // DRAGGING FUNCTIONS UTILS
 
@@ -273,12 +287,12 @@ export default function LoadFileSection() {
         {fileName() ? `Loaded ${fileName()}` : ""}
       </div>
 
-      <div aria-live="assertive">
+      <div ref={warningsRef} aria-live="assertive">
         <For each={warnings()}>
           {(message, index) => (
             <Warning
               message={message}
-              handleClose={() => removeWarning(index())}
+              handleClose={() => dismissWarning(index())}
             />
           )}
         </For>
