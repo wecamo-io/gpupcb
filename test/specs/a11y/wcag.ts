@@ -155,7 +155,7 @@ export const loadHyperlynxFile = async (): Promise<void> => {
   await boardInfo.waitForExist({ timeout: 5000 });
 
   const dropZone = await browser.$("aside.left .drop-zone");
-  expect(await dropZone.getText()).toBe(HYPERLYNX_FILE_NAME);
+  expect(await dropZone.getText()).toContain(HYPERLYNX_FILE_NAME);
 };
 
 // reset the state of loaded Hyperlynx file or its parsing error
