@@ -25,6 +25,8 @@
 }
 
 input[name="timestep-number"] {
+    width: calc(4ch + 1.2rem + 2px);
+    max-width: 100%;
     padding: 0.4rem 0.6rem;
     text-align: center;
     border: 1px solid var(--third-border-color);
@@ -144,6 +146,7 @@ input[name="timestep-range"]:active::-moz-range-thumb {
 .simulation-runner {
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     justify-content: end;
     gap: 1rem;
     padding: 0 1rem 1rem;
