@@ -121,6 +121,10 @@ button:hover {
     cursor: pointer;
 }
 
+*::placeholder {
+    color: var(--secondary-text-color);
+}
+
 *:focus-visible {
     outline: 3px solid var(--logo-color);
     z-index: 999;
