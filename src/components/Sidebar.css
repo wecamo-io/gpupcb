@@ -6,9 +6,9 @@ aside.left,
 aside.right {
     height: 100%;
     text-align: center;
-    position: relative;
+    position: absolute;
+    top: 0;
     background-color: var(--primary-background);
-    position: relative;
     overflow: hidden;
     overflow-y: auto;
     z-index: 10;
@@ -113,4 +113,20 @@ aside.drag-over {
 
 .resizing {
     cursor: col-resize;
+}
+
+@media (max-width: 36rem) {
+    /*cannot resize when screen is narrow*/
+    .resize-handle.left,
+    .resize-handle.right {
+        display: none;
+    }
+
+    .sidebar-toggle.left {
+        top: 30%;
+    }
+
+    .sidebar-toggle.right {
+        top: 70%;
+    }
 }

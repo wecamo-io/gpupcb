@@ -12,6 +12,7 @@ import {
   onMount,
 } from "solid-js";
 import { useDragContext } from "../context/drag";
+import { useSidebarContext } from "../context/sidebar";
 import { TabName, useTabContext } from "../context/tab";
 import { ariaShortcuts } from "../shortcuts";
 import ActiveTab from "./ActiveTab";
@@ -47,6 +48,7 @@ export default function Sidebar(props: {
     requestFocus,
   } = useTabContext();
   const { handleDragOverOtherSidebar } = useDragContext();
+  const { isNarrow } = useSidebarContext();
 
   const [selectedTab, setSelectedTab] = createSignal<TabName | null>(
     leftActiveTabs()[0] ? leftActiveTabs()[0] : null,
@@ -73,6 +75,10 @@ export default function Sidebar(props: {
   // half of the current window width, kept up to date on window resize
   const maxWidth = () => windowWidth() / 2;
   const calculatedWidth = () => Math.min(sidebarWidth(), maxWidth());
+  // on narrow screens
+  // leave space for toggle button
+  const cssWidth = () =>
+    isNarrow() ? "calc(100% - 2rem)" : `${calculatedWidth()}px`;
 
   const selectTab = (name: TabName) => {
     setSelectedTab(name);
@@ -159,7 +165,8 @@ export default function Sidebar(props: {
         !(e.ctrlKey || e.metaKey) ||
         (e.code !== "Digit9" && e.code !== "Digit0") ||
         e.altKey !== !!props.isRight ||
-        !props.isOpen
+        !props.isOpen ||
+        isNarrow() // cannot resize on narrow screen
       )
         return;
 
@@ -262,16 +269,16 @@ export default function Sidebar(props: {
         ref={sidebar}
         class={`${props.isOpen ? "open" : "closed"} ${props.isRight ? "right" : "left"} ${isResizing() && "resizing"}`}
         style={{
-          width: `${calculatedWidth()}px`,
+          width: cssWidth(),
           left: props.isRight
             ? "auto"
             : props.isOpen
               ? "0"
-              : `-${calculatedWidth()}px`,
+              : `calc(-1 * ${cssWidth()})`,
           right: props.isRight
             ? props.isOpen
               ? "0"
-              : `-${calculatedWidth()}px`
+              : `calc(-1 * ${cssWidth()})`
             : "auto",
         }}
         onDragOver={handleDragOver}
@@ -325,16 +332,8 @@ export default function Sidebar(props: {
         aria-expanded={props.isOpen}
         aria-keyshortcuts={ariaShortcuts(["s"], props.isRight)}
         style={{
-          left: props.isRight
-            ? "auto"
-            : props.isOpen
-              ? `${calculatedWidth()}px`
-              : "0",
-          right: props.isRight
-            ? props.isOpen
-              ? `${calculatedWidth()}px`
-              : "0"
-            : "auto",
+          left: props.isRight ? "auto" : props.isOpen ? cssWidth() : "0",
+          right: props.isRight ? (props.isOpen ? cssWidth() : "0") : "auto",
           transition: isResizing()
             ? "none"
             : props.isRight

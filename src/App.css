@@ -58,20 +58,23 @@ body {
 
 .container {
     height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
     border-bottom: 1px solid var(--primary-border-color);
-    height: var(--header-height);
+    min-height: var(--header-height);
+    flex-shrink: 0;
     display: flex;
     align-items: flex-end;
     background-color: var(--primary-background);
 }
 
 main {
-    display: flex;
-    justify-content: space-between;
-    height: calc(100% - var(--header-height) - var(--footer-height));
+    position: relative;
+    flex: 1;
+    min-height: 0;
     background-color: black;
 }
 
@@ -83,6 +86,7 @@ main.native {
 
 footer {
     height: var(--footer-height);
+    flex-shrink: 0;
     border-top: 1px solid var(--primary-border-color);
     display: flex;
     align-items: center;
@@ -100,7 +104,7 @@ footer > a {
 h1 {
     letter-spacing: 1rem;
     width: 16rem;
-    height: 100%;
+    align-self: stretch;
     display: grid;
     place-items: center;
     font-size: 2rem;
@@ -132,4 +136,32 @@ button:hover {
     width: 1px;
     height: 1px;
     overflow: hidden;
+}
+
+@media (max-width: 36rem) {
+    body {
+        overflow: hidden auto;
+    }
+
+    .container {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    h1 {
+        width: 100%;
+        padding: 0.5rem 0;
+        border-right: none;
+    }
+
+    main {
+        flex: 1 0 auto;
+        min-height: min(100vh, 20rem);
+        overflow: hidden;
+    }
 }

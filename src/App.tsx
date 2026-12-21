@@ -28,6 +28,7 @@ function App() {
     requestFocus,
   } = useTabContext();
   const {
+    isNarrow,
     isLeftSidebarOpen,
     isRightSidebarOpen,
     setIsLeftSidebarOpen,
@@ -57,8 +58,11 @@ function App() {
         });
       }
 
-      setIsLeftSidebarOpen(true);
-      setIsRightSidebarOpen(true);
+      // both sidebars do not fit on narrow screens
+      if (!isNarrow()) {
+        setIsLeftSidebarOpen(true);
+        setIsRightSidebarOpen(true);
+      }
     } else {
       const previous = previousSidebarStates();
 
