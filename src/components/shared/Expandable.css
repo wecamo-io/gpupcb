@@ -31,6 +31,8 @@
 }
 
 .info-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-weight: 600;
 }
 

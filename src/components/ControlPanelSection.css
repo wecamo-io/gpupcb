@@ -20,7 +20,7 @@
 
 .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
     gap: 0.5rem;
     padding-top: 0.5rem;
 }
@@ -65,6 +65,7 @@
 .panel-button {
     padding: 0.5rem;
     width: 100%;
+    overflow-wrap: anywhere;
     border: 2px solid var(--secondary-border-color);
     background: var(--secondary-background);
     color: var(--secondary-text-color);
@@ -86,7 +87,7 @@
 
 .panel-options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
     gap: 0.5rem;
     padding-top: 0.5rem;
     font-size: 2rem;
