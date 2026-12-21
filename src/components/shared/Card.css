@@ -16,13 +16,15 @@
 
 .panel-summary {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
     padding: 0.6rem 0.8rem;
 }
 
 .panel-title {
-    min-width: 0;
+    flex-shrink: 0;
+    max-width: 100%;
     overflow-wrap: anywhere;
     font-size: 1rem;
     font-weight: 600;
@@ -30,7 +32,7 @@
 
 .panel-hint {
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     text-align: right;
     margin-left: auto;
     font-size: 0.75rem;
