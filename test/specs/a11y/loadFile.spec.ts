@@ -171,7 +171,7 @@ describe("Accessibility", () => {
       expect(await browser.$(".board-info").isExisting()).toBe(false);
 
       // ensure screen readers notice the error
-      expect(await parseError.getAttribute("role")).toBe("alert");
+      expect(await parseError.getAttribute("role")).toBe("alertdialog");
 
       // search for violations of WCAG
       const violations = await wcagScan();
