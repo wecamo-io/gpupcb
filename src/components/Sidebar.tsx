@@ -156,14 +156,14 @@ export default function Sidebar(props: {
   };
 
   // a11y shortcuts
-  // Ctrl+9 / Ctrl+0 shrinks/grows the left sidebar,
-  // Ctrl+Alt+9 / Ctrl+Alt+0 grows/shrinks the right one
+  // Ctrl+7 / Ctrl+8 shrinks/grows the left sidebar,
+  // Ctrl+Alt+7 / Ctrl+Alt+8 grows/shrinks the right one
   // hold Shift in the combination to shrink/grow it faster
   onMount(() => {
     const handleGlobalResizeKey = (e: KeyboardEvent) => {
       if (
         !(e.ctrlKey || e.metaKey) ||
-        (e.code !== "Digit9" && e.code !== "Digit0") ||
+        (e.code !== "Digit7" && e.code !== "Digit8") ||
         e.altKey !== !!props.isRight ||
         !props.isOpen ||
         isNarrow() // cannot resize on narrow screen
@@ -171,7 +171,7 @@ export default function Sidebar(props: {
         return;
 
       const step = e.shiftKey ? 64 : 16;
-      const grow = props.isRight ? e.code === "Digit9" : e.code === "Digit0";
+      const grow = props.isRight ? e.code === "Digit7" : e.code === "Digit8";
       const newWidth = calculatedWidth() + (grow ? step : -step);
 
       e.preventDefault();
@@ -311,7 +311,7 @@ export default function Sidebar(props: {
           tabIndex={0}
           aria-orientation="vertical"
           aria-label={`Resize ${props.isRight ? "right" : "left"} sidebar`}
-          aria-keyshortcuts={ariaShortcuts(["9", "0"], props.isRight)}
+          aria-keyshortcuts={ariaShortcuts(["7", "8"], props.isRight)}
           aria-valuemin={WIDTH_MIN}
           aria-valuenow={Math.round(calculatedWidth())}
           aria-valuemax={Math.round(maxWidth())}
