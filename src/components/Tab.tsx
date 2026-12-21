@@ -5,6 +5,7 @@
 import { useDragContext } from "../context/drag";
 import { useSidebarContext } from "../context/sidebar";
 import { type Sidebar, TabName, useTabContext } from "../context/tab";
+import { ariaShortcuts, TAB_SHORTCUTS } from "../shortcuts";
 import SectionAffilliation from "./SectionAffilliation";
 import "./Tab.css";
 
@@ -64,6 +65,7 @@ export default function Tab(props: { name: TabName }) {
         type="button"
         class="tab-open"
         aria-describedby={ARIA_DESCRIBEDBY[props.name]}
+        aria-keyshortcuts={ariaShortcuts([TAB_SHORTCUTS[props.name]])}
         onClick={addToLeftSidebar}
       >
         {props.name}
