@@ -13,6 +13,7 @@ import {
 } from "solid-js";
 import { useDragContext } from "../context/drag";
 import { TabName, useTabContext } from "../context/tab";
+import { ariaShortcuts } from "../shortcuts";
 import ActiveTab from "./ActiveTab";
 import { ControlPanelSection } from "./ControlPanelSection";
 import { FDFDSection } from "./FDFDSection";
@@ -282,6 +283,7 @@ export default function Sidebar(props: {
           tabIndex={0}
           aria-orientation="vertical"
           aria-label={`Resize ${props.isRight ? "right" : "left"} sidebar`}
+          aria-keyshortcuts={ariaShortcuts(["9", "0"], props.isRight)}
           aria-valuemin={WIDTH_MIN}
           aria-valuenow={Math.round(calculatedWidth())}
           aria-valuemax={Math.round(maxWidth())}
@@ -299,6 +301,7 @@ export default function Sidebar(props: {
         class={`sidebar-toggle ${props.isRight ? "right" : "left"}`}
         aria-label={`${props.isOpen ? "Close" : "Open"} ${props.isRight ? "right" : "left"} sidebar`}
         aria-expanded={props.isOpen}
+        aria-keyshortcuts={ariaShortcuts(["s"], props.isRight)}
         style={{
           left: props.isRight
             ? "auto"
