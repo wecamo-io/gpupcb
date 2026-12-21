@@ -7,7 +7,7 @@ input[name="nets-search"] {
     box-sizing: border-box;
     margin-top: 0.5rem;
     padding: 0.4rem 0.6rem;
-    border: 1px solid var(--secondary-border-color);
+    border: 1px solid var(--third-border-color);
     background: var(--secondary-background);
     color: inherit;
 }
