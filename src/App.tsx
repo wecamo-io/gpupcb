@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { isTauri } from "@tauri-apps/api/core";
+import { invoke, isTauri } from "@tauri-apps/api/core";
 import { createEffect, For, onCleanup, onMount, Show } from "solid-js";
 import "./App.css";
 import logo from "./assets/logo.svg";
@@ -43,6 +43,17 @@ function App() {
     isDraggingOverOtherSidebar,
     setIsDraggingOverOtherSidebar,
   } = useDragContext();
+
+  // link opening version for Desktop
+  const handleWebsiteClick = async (e: MouseEvent) => {
+    if (!isTauri()) return;
+
+    e.preventDefault();
+
+    try {
+      await invoke("open_website");
+    } catch (_giterror) {}
+  };
 
   createEffect(() => {
     if (isDragging()) {
@@ -155,7 +166,11 @@ function App() {
       </main>
       <footer>
         <span>{new Date().getFullYear()} GPUPCB by&nbsp;</span>
-        <a href="https://www.wecamo.io/" target="_blank">
+        <a
+          href="https://www.wecamo.io/"
+          target="_blank"
+          onClick={handleWebsiteClick}
+        >
           Wecamo
         </a>
       </footer>
