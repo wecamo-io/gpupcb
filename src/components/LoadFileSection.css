@@ -26,7 +26,14 @@ input[name="hyperlynx-file"] {
 }
 
 .drop-zone p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
     color: var(--secondary-text-color);
+}
+
+.drop-zone .drop-zone-hint {
+    font-size: 0.75rem;
 }
 
 .drop-zone.is-being-dragged-over {

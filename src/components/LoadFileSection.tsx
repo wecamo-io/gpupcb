@@ -280,6 +280,14 @@ export default function LoadFileSection() {
         <p onDragOver={(e) => handleDragging(e, true)}>
           {fileName() ?? "Click or drag the file here"}
         </p>
+        <Show when={fileName()}>
+          <p
+            class="drop-zone-hint"
+            onDragOver={(e) => handleDragging(e, true)}
+          >
+            Click or drag to replace the file
+          </p>
+        </Show>
       </label>
       <input type="file" name="hyperlynx-file" aria-label="Hyperlynx file" />
 
