@@ -49,6 +49,8 @@ export function ControlPanelSection() {
     removeSimulationEntrypoint,
   } = useBoardContext();
   const { selectedMethod, handleSetSelectedMethod } = useSimulationContext();
+  let searchInput!: HTMLInputElement;
+  let netsList!: HTMLDivElement;
 
   const handleSetGridDensity = async (value: number) => {
     const result = isTauri()
@@ -98,6 +100,24 @@ export function ControlPanelSection() {
     }
   };
 
+  const handleRemoveChip = (
+    chip: HTMLButtonElement,
+    method: Method,
+    entrypoint: Entrypoint,
+  ) => {
+    removeSimulationEntrypoint(method, entrypoint);
+    setEntrypointStatus(
+      `Removed ${entrypoint.net} ${pinLabel(entrypoint)} from ${method}`,
+    );
+
+    // after closing active tab focus closest sibling
+    // if there are not any then focus search input
+    const sibling = (chip.nextElementSibling ??
+      chip.previousElementSibling) as HTMLButtonElement | null;
+
+    (sibling ?? searchInput).focus();
+  };
+
   const handleOnKeyDown = (
     e: KeyboardEvent,
     method: Method,
@@ -137,6 +157,17 @@ export function ControlPanelSection() {
   };
 
   const pagination = createPagination(nets);
+
+  const showMoreNets = () => {
+    pagination.showMore();
+
+    // focus first of newly added nets after show more button unmounts
+    if (pagination.remaining() === 0) {
+      const firstNewIndex = pagination.visible().length;
+
+      netsList.children[firstNewIndex]?.querySelector("summary")?.focus();
+    }
+  };
 
   const pinLabel = ({ pin }: Entrypoint): string =>
     `${pin.componentReference} (${pin.x}, ${pin.y})`;
@@ -249,12 +280,13 @@ export function ControlPanelSection() {
                           class="entrypoint-chip"
                           title="Remove"
                           aria-label={`Remove ${entrypoint.net} ${pinLabel(entrypoint)} from ${method}`}
-                          onClick={() => {
-                            removeSimulationEntrypoint(method, entrypoint);
-                            setEntrypointStatus(
-                              `Removed ${entrypoint.net} ${pinLabel(entrypoint)} from ${method}`,
-                            );
-                          }}
+                          onClick={(e) =>
+                            handleRemoveChip(
+                              e.currentTarget,
+                              method,
+                              entrypoint,
+                            )
+                          }
                         >
                           <span class="entrypoint-chip-text">
                             {entrypoint.net}: {pinLabel(entrypoint)}
@@ -275,6 +307,7 @@ export function ControlPanelSection() {
           </div>
 
           <input
+            ref={searchInput}
             name="panel-search"
             type="search"
             placeholder="Search nets or components"
@@ -296,7 +329,7 @@ export function ControlPanelSection() {
               : `${nets().length} ${nets().length === 1 ? "net" : "nets"} match`}
           </div>
 
-          <div class="entrypoint-nets">
+          <div ref={netsList} class="entrypoint-nets">
             <For
               each={pagination.visible()}
               fallback={<p class="board-empty">No pins match</p>}
@@ -363,7 +396,7 @@ export function ControlPanelSection() {
             </For>
             <ShowMore
               remaining={pagination.remaining()}
-              onClick={pagination.showMore}
+              onClick={showMoreNets}
             />
           </div>
         </div>
