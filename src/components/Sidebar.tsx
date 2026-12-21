@@ -44,6 +44,7 @@ export default function Sidebar(props: {
     addRightActiveTab,
     removeLeftActiveTab,
     removeRightActiveTab,
+    requestFocus,
   } = useTabContext();
   const { handleDragOverOtherSidebar } = useDragContext();
 
@@ -53,6 +54,8 @@ export default function Sidebar(props: {
   const [sidebarWidth, setSidebarWidth] = createSignal<number>(WIDTH_MIN);
   const [isResizing, setIsResizing] = createSignal<boolean>(false);
   const [windowWidth, setWindowWidth] = createSignal(window.innerWidth);
+  let sidebar!: HTMLElement;
+  let toggleButton!: HTMLButtonElement;
 
   // calculate the maximum width on main window resize
   onMount(() => {
@@ -77,7 +80,18 @@ export default function Sidebar(props: {
 
   const closeTab = (name: TabName) => {
     props.isRight ? removeRightActiveTab(name) : removeLeftActiveTab(name);
+
+    // closed tab takes the focus with it
+    // so hand it over to the selected one
+    const selected = selectedTab();
+
+    if (selected) {
+      requestFocus(selected, props.isRight ? "right" : "left");
+    } else {
+      toggleButton.focus();
+    }
   };
+
   selectTab;
   let startX = 0;
   let startWidth = 0;
@@ -236,9 +250,16 @@ export default function Sidebar(props: {
     }
   });
 
+  createEffect(() => {
+    if (!props.isOpen && sidebar.contains(document.activeElement)) {
+      toggleButton.focus();
+    }
+  });
+
   return (
     <>
       <aside
+        ref={sidebar}
         class={`${props.isOpen ? "open" : "closed"} ${props.isRight ? "right" : "left"} ${isResizing() && "resizing"}`}
         style={{
           width: `${calculatedWidth()}px`,
@@ -297,6 +318,7 @@ export default function Sidebar(props: {
       </aside>
 
       <button
+        ref={toggleButton}
         type="button"
         class={`sidebar-toggle ${props.isRight ? "right" : "left"}`}
         aria-label={`${props.isOpen ? "Close" : "Open"} ${props.isRight ? "right" : "left"} sidebar`}
