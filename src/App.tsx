@@ -17,14 +17,7 @@ import {
   TabName,
   useTabContext,
 } from "./context/tab";
-
-const TAB_SHORTCUTS: Record<string, TabName> = {
-  Digit1: TabName.LoadFile,
-  Digit2: TabName.ControlPanel,
-  Digit3: TabName.FDTD,
-  Digit4: TabName.FDFD,
-  Digit5: TabName.Parameters,
-};
+import { getTabName } from "./shortcuts";
 
 function App() {
   const {
@@ -106,7 +99,7 @@ function App() {
       const modifierPressed = e.ctrlKey || e.metaKey;
       if (!modifierPressed) return;
 
-      const name = TAB_SHORTCUTS[e.code];
+      const name: TabName | undefined = getTabName(e.code);
       const isToggle = e.code === "KeyS";
 
       if ((!name && !isToggle) || e.repeat) return;
