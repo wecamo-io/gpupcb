@@ -103,6 +103,7 @@
 .open-active-tab:focus-visible::after {
     outline: 3px solid var(--logo-color);
     outline-offset: -2px;
+    z-index: 999;
 }
 
 .active-tab.closed .open-active-tab {
