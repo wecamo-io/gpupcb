@@ -11,13 +11,6 @@
     "tauri": "tauri",
     "test:a11y": "tauri build --debug --no-bundle --features wdio --config src-tauri/tauri.wdio.conf.json && wdio run wdio.conf.ts"
   },
-  "pnpm" : {
-    "onlyBuiltDependencies": [
-      "edgedriver",
-      "esbuild",
-      "geckodriver"
-    ]
-  },
   "license": "GPL-3.0-only",
   "dependencies": {
     "@tauri-apps/api": "^2",
