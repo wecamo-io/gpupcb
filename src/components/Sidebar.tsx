@@ -98,7 +98,6 @@ export default function Sidebar(props: {
     }
   };
 
-  selectTab;
   let startX = 0;
   let startWidth = 0;
 
@@ -176,7 +175,9 @@ export default function Sidebar(props: {
 
       e.preventDefault();
 
+      setIsResizing(true);
       setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
+      requestAnimationFrame(() => setIsResizing(false));
     };
 
     window.addEventListener("keydown", handleGlobalResizeKey);
