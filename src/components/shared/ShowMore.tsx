@@ -11,7 +11,7 @@ export default function ShowMore(props: {
 }) {
   return (
     <Show when={props.remaining > 0}>
-      <button class="show-more" type="button" onClick={() => props.onClick()}>
+      <button type="button" class="show-more" onClick={() => props.onClick()}>
         Show more ({props.remaining} left)
       </button>
     </Show>

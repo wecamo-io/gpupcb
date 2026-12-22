@@ -12,7 +12,9 @@ import {
   onMount,
 } from "solid-js";
 import { useDragContext } from "../context/drag";
-import { Sections, useTabContext } from "../context/tab";
+import { useSidebarContext } from "../context/sidebar";
+import { TabName, useTabContext } from "../context/tab";
+import { ariaShortcuts } from "../shortcuts";
 import ActiveTab from "./ActiveTab";
 import { ControlPanelSection } from "./ControlPanelSection";
 import { FDFDSection } from "./FDFDSection";
@@ -21,18 +23,20 @@ import LoadFileSection from "./LoadFileSection";
 import { ParametersSection } from "./ParametersSection";
 import "./Sidebar.css";
 
+const WIDTH_MIN = 256;
+
 export default function Sidebar(props: {
   isOpen: boolean;
-  tabs: Sections[];
+  tabs: TabName[];
   toggleSidebar: () => void;
   isRight?: boolean;
 }) {
-  const TABS: { name: Sections; content: JSXElement }[] = [
-    { name: Sections.LoadFile, content: <LoadFileSection /> },
-    { name: Sections.ControlPanel, content: <ControlPanelSection /> },
-    { name: Sections.FDTD, content: <FDTDSection /> },
-    { name: Sections.FDFD, content: <FDFDSection /> },
-    { name: Sections.Parameters, content: <ParametersSection /> },
+  const TABS: { name: TabName; content: JSXElement }[] = [
+    { name: TabName.LoadFile, content: <LoadFileSection /> },
+    { name: TabName.ControlPanel, content: <ControlPanelSection /> },
+    { name: TabName.FDTD, content: <FDTDSection /> },
+    { name: TabName.FDFD, content: <FDFDSection /> },
+    { name: TabName.Parameters, content: <ParametersSection /> },
   ];
 
   const {
@@ -41,15 +45,19 @@ export default function Sidebar(props: {
     addRightActiveTab,
     removeLeftActiveTab,
     removeRightActiveTab,
+    requestFocus,
   } = useTabContext();
   const { handleDragOverOtherSidebar } = useDragContext();
+  const { isNarrow } = useSidebarContext();
 
-  const [selectedTab, setSelectedTab] = createSignal<Sections | null>(
+  const [selectedTab, setSelectedTab] = createSignal<TabName | null>(
     leftActiveTabs()[0] ? leftActiveTabs()[0] : null,
   );
-  const [sidebarWidth, setSidebarWidth] = createSignal<number>(256);
+  const [sidebarWidth, setSidebarWidth] = createSignal<number>(WIDTH_MIN);
   const [isResizing, setIsResizing] = createSignal<boolean>(false);
   const [windowWidth, setWindowWidth] = createSignal(window.innerWidth);
+  let sidebar!: HTMLElement;
+  let toggleButton!: HTMLButtonElement;
 
   // calculate the maximum width on main window resize
   onMount(() => {
@@ -64,16 +72,32 @@ export default function Sidebar(props: {
     });
   });
 
-  const calculatedWidth = () => Math.min(sidebarWidth(), windowWidth() / 2);
+  // half of the current window width, kept up to date on window resize
+  const maxWidth = () => windowWidth() / 2;
+  const calculatedWidth = () => Math.min(sidebarWidth(), maxWidth());
+  // on narrow screens
+  // leave space for toggle button
+  const cssWidth = () =>
+    isNarrow() ? "calc(100% - 2rem)" : `${calculatedWidth()}px`;
 
-  const selectTab = (name: Sections) => {
+  const selectTab = (name: TabName) => {
     setSelectedTab(name);
   };
 
-  const closeTab = (name: Sections) => {
+  const closeTab = (name: TabName) => {
     props.isRight ? removeRightActiveTab(name) : removeLeftActiveTab(name);
+
+    // closed tab takes the focus with it
+    // so hand it over to the selected one
+    const selected = selectedTab();
+
+    if (selected) {
+      requestFocus(selected, props.isRight ? "right" : "left");
+    } else {
+      toggleButton.focus();
+    }
   };
-  selectTab;
+
   let startX = 0;
   let startWidth = 0;
 
@@ -94,14 +118,76 @@ export default function Sidebar(props: {
     const newWidth = startWidth + (props.isRight ? -diff : diff);
 
     // width between 256px and half of screen size
-    setSidebarWidth(Math.max(256, Math.min(window.innerWidth / 2, newWidth)));
+    setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
   };
 
   const handleResizeEnd = () => {
     setIsResizing(false);
   };
 
-  const dragTab = (name: Sections, source: string) => {
+  const handleResizeKey = (e: KeyboardEvent) => {
+    const step = e.shiftKey ? 64 : 16;
+    const growKey = props.isRight ? "ArrowLeft" : "ArrowRight";
+    const shrinkKey = props.isRight ? "ArrowRight" : "ArrowLeft";
+    const current = calculatedWidth();
+
+    let newWidth: number;
+    switch (e.key) {
+      case growKey:
+        newWidth = current + step;
+        break;
+      case shrinkKey:
+        newWidth = current - step;
+        break;
+      case "Home":
+        newWidth = WIDTH_MIN;
+        break;
+      case "End":
+        newWidth = maxWidth();
+        break;
+      default:
+        return;
+    }
+
+    e.preventDefault();
+
+    setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
+  };
+
+  // a11y shortcuts
+  // Ctrl+7 / Ctrl+8 shrinks/grows the left sidebar,
+  // Ctrl+Alt+7 / Ctrl+Alt+8 grows/shrinks the right one
+  // hold Shift in the combination to shrink/grow it faster
+  onMount(() => {
+    const handleGlobalResizeKey = (e: KeyboardEvent) => {
+      if (
+        !(e.ctrlKey || e.metaKey) ||
+        (e.code !== "Digit7" && e.code !== "Digit8") ||
+        e.altKey !== !!props.isRight ||
+        !props.isOpen ||
+        isNarrow() // cannot resize on narrow screen
+      )
+        return;
+
+      const step = e.shiftKey ? 64 : 16;
+      const grow = props.isRight ? e.code === "Digit7" : e.code === "Digit8";
+      const newWidth = calculatedWidth() + (grow ? step : -step);
+
+      e.preventDefault();
+
+      setIsResizing(true);
+      setSidebarWidth(Math.max(WIDTH_MIN, Math.min(maxWidth(), newWidth)));
+      requestAnimationFrame(() => setIsResizing(false));
+    };
+
+    window.addEventListener("keydown", handleGlobalResizeKey);
+
+    onCleanup(() => {
+      window.removeEventListener("keydown", handleGlobalResizeKey);
+    });
+  });
+
+  const dragTab = (name: TabName, source: string) => {
     if (source === "tabs") {
       if (props.isRight) {
         addRightActiveTab(name);
@@ -153,7 +239,7 @@ export default function Sidebar(props: {
     e.preventDefault();
     e.currentTarget.classList.remove("drag-over");
 
-    const data = e.dataTransfer?.getData("text/plain") as Sections;
+    const data = e.dataTransfer?.getData("text/plain") as TabName;
 
     if (data) {
       const { name, source } = JSON.parse(data);
@@ -172,47 +258,68 @@ export default function Sidebar(props: {
     }
   });
 
+  createEffect(() => {
+    if (!props.isOpen && sidebar.contains(document.activeElement)) {
+      toggleButton.focus();
+    }
+  });
+
   return (
     <>
       <aside
+        ref={sidebar}
         class={`${props.isOpen ? "open" : "closed"} ${props.isRight ? "right" : "left"} ${isResizing() && "resizing"}`}
         style={{
-          width: `${calculatedWidth()}px`,
+          width: cssWidth(),
           left: props.isRight
             ? "auto"
             : props.isOpen
               ? "0"
-              : `-${calculatedWidth()}px`,
+              : `calc(-1 * ${cssWidth()})`,
           right: props.isRight
             ? props.isOpen
               ? "0"
-              : `-${calculatedWidth()}px`
+              : `calc(-1 * ${cssWidth()})`
             : "auto",
         }}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleOnDrop}
       >
-        <div class="active-tabs">
-          <For each={TABS.filter((tab) => props.tabs.includes(tab.name))}>
-            {(tab) => (
-              <ActiveTab
-                tabName={tab.name}
-                isSelected={tab.name === selectedTab()}
-                tabs={props.tabs}
-                selectTab={selectTab}
-                closeTab={closeTab}
-              />
-            )}
-          </For>
-        </div>
+        <div class="sidebar-content">
+          <div class="active-tabs">
+            <For each={TABS.filter((tab) => props.tabs.includes(tab.name))}>
+              {(tab) => (
+                <ActiveTab
+                  tabName={tab.name}
+                  isSelected={tab.name === selectedTab()}
+                  tabs={props.tabs}
+                  selectTab={selectTab}
+                  closeTab={closeTab}
+                  isRight={props.isRight}
+                />
+              )}
+            </For>
+          </div>
 
-        <Show when={selectedTab()}>
-          {(tab) => <>{TABS.find((t) => t.name === tab())?.content}</>}
-        </Show>
+          <Show when={selectedTab()}>
+            {(tab) => <>{TABS.find((t) => t.name === tab())?.content}</>}
+          </Show>
+        </div>
 
         <div
           class={`resize-handle ${props.isOpen && (props.isRight ? "right" : "left")}`}
+          data-sidebar-handle={props.isRight ? "right" : "left"}
+          role="separator"
+          tabIndex={0}
+          aria-orientation="vertical"
+          aria-label={`Resize ${props.isRight ? "right" : "left"} sidebar`}
+          aria-keyshortcuts={ariaShortcuts(["7", "8"], props.isRight)}
+          aria-valuemin={WIDTH_MIN}
+          aria-valuenow={Math.round(calculatedWidth())}
+          aria-valuemax={Math.round(maxWidth())}
+          aria-valuetext={`${Math.round(calculatedWidth())} pixels`}
+          onKeyDown={handleResizeKey}
           onPointerDown={handleResizeStart}
           onPointerMove={handleResize}
           onPointerUp={handleResizeEnd}
@@ -221,25 +328,20 @@ export default function Sidebar(props: {
       </aside>
 
       <button
+        ref={toggleButton}
+        type="button"
         class={`sidebar-toggle ${props.isRight ? "right" : "left"}`}
+        aria-label={`${props.isOpen ? "Close" : "Open"} ${props.isRight ? "right" : "left"} sidebar`}
+        aria-expanded={props.isOpen}
+        aria-keyshortcuts={ariaShortcuts(["s"], props.isRight)}
         style={{
-          left: props.isRight
-            ? "auto"
-            : props.isOpen
-              ? `${calculatedWidth()}px`
-              : "0",
-          right: props.isRight
-            ? props.isOpen
-              ? `${calculatedWidth()}px`
-              : "0"
-            : "auto",
-          transition: props.isRight
-            ? isResizing()
-              ? "right 0s"
-              : "right 0.1s"
-            : isResizing()
-              ? "left 0s"
-              : "left 0.1s",
+          left: props.isRight ? "auto" : props.isOpen ? cssWidth() : "0",
+          right: props.isRight ? (props.isOpen ? cssWidth() : "0") : "auto",
+          transition: isResizing()
+            ? "none"
+            : props.isRight
+              ? "right 0.3s ease"
+              : "left 0.3s ease",
         }}
         onClick={props.toggleSidebar}
       >

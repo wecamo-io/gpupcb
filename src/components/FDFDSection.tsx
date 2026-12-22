@@ -17,11 +17,33 @@ const MAX: number = 100;
 export function FDFDSection() {
   const [frequency, setFrequency] = createSignal<number>(0);
   const [isRunning, setIsRunning] = createSignal<boolean>(false);
+  const [frequencyStatus, setFrequencyStatus] = createSignal<string>("");
   const { board } = useBoardContext();
   const { selectedMethod } = useSimulationContext();
 
+  let startButton!: HTMLButtonElement;
+  let stopButton!: HTMLButtonElement;
+
+  const startSimulation = () => {
+    setIsRunning(true);
+    stopButton?.focus();
+  };
+
+  const stopSimulation = () => {
+    setIsRunning(false);
+    startButton?.focus();
+  };
+
   const isDisabled = (): boolean =>
     !board() || selectedMethod() !== Method.FDFD;
+
+  const hint = (): string => {
+    if (!board()) return "No board";
+
+    if (selectedMethod() !== Method.FDFD) return "Select FDFD method";
+
+    return isRunning() ? "Simulation running" : "Start simulation";
+  };
 
   const forwardFrequency = async (input: HTMLInputElement) => {
     const value = Number(input.value);
@@ -34,43 +56,63 @@ export function FDFDSection() {
     input.value = String(clamped);
 
     const result = isTauri()
-      ? await invoke<number>("set_freqeuency", { value: clamped })
+      ? await invoke<number>("set_frequency", { value: clamped })
       : set_frequency_with_wasm(clamped);
 
     setFrequency(result);
+    setFrequencyStatus(`Frequency ${result} Hz`);
   };
 
   return (
-    <section class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}>
-      <Card
-        title="FDFD Simulation Runner"
-        hint={isRunning() ? "Simulation Running" : "Start Simulation"}
-      >
+    <section
+      class={`fdfd-panel ${isDisabled() ? "no-board" : ""}`}
+      aria-label="FDFD simulation"
+    >
+      <Card title="FDFD Simulation Runner" hint={hint()}>
         <div class="simulation-runner">
           <button
+            type="button"
             class="runner-button"
-            onClick={() => setIsRunning(false)}
+            aria-label="Stop simulation"
+            ref={stopButton}
+            onClick={stopSimulation}
             disabled={isDisabled() || !isRunning()}
           >
             X
           </button>
           <button
+            type="button"
             class="runner-button"
-            onClick={() => setIsRunning(true)}
+            aria-label="Start simulation"
+            ref={startButton}
+            onClick={startSimulation}
             disabled={isDisabled() || isRunning()}
           >
             ▶
           </button>
         </div>
+
+        <div role="status" class="visually-hidden">
+          {isRunning() ? "Simulation running" : "Simulation stopped"}
+        </div>
+
+        <div role="status" class="visually-hidden">
+          {frequencyStatus()}
+        </div>
+
         <InfoItem label="Frequency" value="">
           <div class="fdfd-value-setting">
             <input
               type="number"
-              id="frequency-number"
+              name="frequency-number"
+              aria-label="Frequency"
               min={MIN}
               max={MAX}
               onInput={(e) => setFrequency(Number(e.target.value))}
               onBlur={(e) => forwardFrequency(e.currentTarget)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") forwardFrequency(e.currentTarget);
+              }}
               value={frequency()}
               disabled={isDisabled()}
             />
@@ -80,7 +122,8 @@ export function FDFDSection() {
             </div>
             <input
               type="range"
-              id="frequency-range"
+              name="frequency-range"
+              aria-label="Frequency"
               min={MIN}
               max={MAX}
               onInput={(e) => forwardFrequency(e.currentTarget)}

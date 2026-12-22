@@ -3,12 +3,11 @@
 // SPDX-License-Identifier: GPL 3.0
 
 import { createMemo, createSignal, For, Show } from "solid-js";
-import type { Board } from "../../../types";
+import type { Board, Device } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import InfoItem from "../../shared/InfoItem";
 import { createPagination } from "../../shared/pagination";
-import ShowMore from "../../shared/ShowMore";
-import "../../shared/Table.css";
+import Table from "../../shared/Table";
 import "./Devices.css";
 
 export default function DevicesSection(props: { board: Board }) {
@@ -26,6 +25,10 @@ export default function DevicesSection(props: { board: Board }) {
       );
   });
   const pagination = createPagination(filteredDevices);
+
+  const speakableDevice = (device: Device, number: number): string => {
+    return `Device ${number}: ${device.reference}, layer ${device.layer}`;
+  };
 
   const stats = createMemo(() => {
     if (devices().length === 0) return null;
@@ -55,14 +58,20 @@ export default function DevicesSection(props: { board: Board }) {
               <InfoItem
                 label="Devices"
                 value={String(devicesStats().devices)}
+                focusable
               />
-              <InfoItem label="Layers" value={String(devicesStats().layers)} />
+              <InfoItem
+                label="Layers"
+                value={String(devicesStats().layers)}
+                focusable
+              />
             </div>
 
             <input
-              class="devices-search"
+              name="devices-search"
               type="search"
               placeholder="Search devices"
+              aria-label="Search devices"
               value={search()}
               onInput={(e) => {
                 setSearch(e.currentTarget.value);
@@ -70,33 +79,34 @@ export default function DevicesSection(props: { board: Board }) {
               }}
             />
 
-            <div class="board-table-wrap">
-              <table class="board-table">
-                <thead>
-                  <tr>
-                    <For each={["", "Reference", "Layer"]}>
-                      {(name) => <th>{name}</th>}
-                    </For>
-                  </tr>
-                </thead>
-                <tbody>
-                  <For each={pagination.visible()}>
-                    {({ device, number }) => (
-                      <tr>
-                        <td>{number}</td>
-                        <td>{device.reference}</td>
-                        <td>{device.layer}</td>
-                      </tr>
-                    )}
-                  </For>
-                </tbody>
-              </table>
-
-              <ShowMore
-                remaining={pagination.remaining()}
-                onClick={pagination.showMore}
-              />
+            <div role="status" class="visually-hidden">
+              {`${filteredDevices().length} ${filteredDevices().length === 1 ? "device" : "devices"} found`}
             </div>
+
+            <Table ariaLabel="Devices" pagination={pagination}>
+              <thead>
+                <tr>
+                  <For each={["#", "Reference", "Layer"]}>
+                    {(name) => <th scope="col">{name}</th>}
+                  </For>
+                </tr>
+              </thead>
+              <tbody>
+                <For each={pagination.visible()}>
+                  {({ device, number }) => (
+                    <tr
+                      class="devices-table-row"
+                      aria-label={speakableDevice(device, number)}
+                      tabIndex={0}
+                    >
+                      <td>{number}</td>
+                      <td>{device.reference}</td>
+                      <td>{device.layer}</td>
+                    </tr>
+                  )}
+                </For>
+              </tbody>
+            </Table>
           </>
         )}
       </Show>

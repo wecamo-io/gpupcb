@@ -2,9 +2,18 @@
 /* */
 /* SPDX-License-Identifier: GPL 3.0 */
 
-.row-clickable:hover {
+.row:focus-visible {
+    outline-offset: -3px;
+}
+
+.row.row-clickable:hover {
     cursor: pointer;
     background: var(--secondary-background);
+}
+
+.row-toggle {
+    background: none;
+    border: 0;
 }
 
 .row-details {

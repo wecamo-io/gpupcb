@@ -15,7 +15,9 @@
       {
         "title": "GPUPCB",
         "maximized": true,
-        "transparent": true
+        "transparent": true,
+        "dragDropEnabled": false,
+        "zoomHotkeysEnabled": true
       }
     ],
     "security": {

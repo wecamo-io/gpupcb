@@ -18,6 +18,7 @@ import {
 import "./ParametersSection.css";
 import Card from "./shared/Card";
 import InfoItem from "./shared/InfoItem";
+import Table from "./shared/Table";
 import "./shared/Table.css";
 
 type SParameter = [number, number];
@@ -60,6 +61,12 @@ export function ParametersSection() {
     const sign = imaginary < 0 ? "-" : "+";
 
     return `${real.toFixed(3)} ${sign} ${Math.abs(imaginary).toFixed(3)}i`;
+  };
+
+  const sParametersLabel = (): string => {
+    const sParam = parameters()?.sParameters;
+
+    return `S parameters: S11 ${formatComplex(sParam?.s11)}, S21 ${formatComplex(sParam?.s21)}, S12 ${formatComplex(sParam?.s12)}, S22 ${formatComplex(sParam?.s22)}`;
   };
 
   const getSimulationParameters = async (): Promise<SimulationResults> => {
@@ -149,73 +156,96 @@ export function ParametersSection() {
   );
 
   return (
-    <section class={`parameters ${!!board() ? "" : "no-board"}`}>
-      <Card title="Transmission Lines" hint={!!board() ? "" : "No board set"}>
+    <section
+      class={`parameters ${!!board() ? "" : "no-board"}`}
+      aria-label="Parameters"
+    >
+      <Card
+        title="Transmission Lines"
+        hint={!!board() ? "" : "No board set"}
+        focusable
+      >
         <InfoItem
           label="Wave Impedance"
           value={formatValue(parameters()?.waveImpedance, "\u03A9")}
-        ></InfoItem>
+          focusable
+        />
         <InfoItem
           label="Differential Impedance"
           value={formatValue(parameters()?.differentialImpedance, "\u03A9")}
-        ></InfoItem>
+          focusable
+        />
         <InfoItem
           label="Effective Dielectric Constant"
           value={formatValue(parameters()?.effectiveDielectricConstant)}
-        ></InfoItem>
+          focusable
+        />
       </Card>
 
       <Card
         title="Electromagnetic Compatibility (EMC)"
         hint={!!board() ? "" : "No board set"}
+        speakableTitle="Electromagnetic Compatibility"
+        focusable
       >
         <InfoItem
           label="Crosstalk"
           value={formatValue(parameters()?.crosstalk, "dB")}
-        ></InfoItem>
+          focusable
+        />
       </Card>
 
       <Card
         title="High Speed Signal Integrity (SI)"
         hint={!!board() ? "" : "No board set"}
+        speakableTitle="High Speed Signal Integrity"
+        focusable
       >
         <InfoItem
           label="Skew"
           value={formatValue(parameters()?.skew, "ps")}
-        ></InfoItem>
+          focusable
+        />
         <InfoItem
           label="Standing Wave Ratio (SWR)"
           value={formatValue(parameters()?.standingWaveRatio)}
-        ></InfoItem>
+          speakableLabel="Standing Wave Ratio"
+          focusable
+        />
         <InfoItem label="S Parameters" value="">
-          <div class="board-table-wrap">
-            <table class="board-table board-table-nested">
-              <thead>
-                <tr>
-                  <th>S11</th>
-                  <th>S21</th>
-                  <th>S12</th>
-                  <th>S22</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{formatComplex(parameters()?.sParameters.s11)}</td>
-                  <td>{formatComplex(parameters()?.sParameters.s21)}</td>
-                  <td>{formatComplex(parameters()?.sParameters.s12)}</td>
-                  <td>{formatComplex(parameters()?.sParameters.s22)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <Table tableClass="board-table-nested" ariaLabel={sParametersLabel()}>
+            <thead>
+              <tr>
+                <th scope="col">S11</th>
+                <th scope="col">S21</th>
+                <th scope="col">S12</th>
+                <th scope="col">S22</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{formatComplex(parameters()?.sParameters.s11)}</td>
+                <td>{formatComplex(parameters()?.sParameters.s21)}</td>
+                <td>{formatComplex(parameters()?.sParameters.s12)}</td>
+                <td>{formatComplex(parameters()?.sParameters.s22)}</td>
+              </tr>
+            </tbody>
+          </Table>
         </InfoItem>
       </Card>
 
-      <Card title="Power Integrity (PI)" hint={!!board() ? "" : "No board set"}>
+      <Card
+        title="Power Integrity (PI)"
+        hint={!!board() ? "" : "No board set"}
+        speakableTitle="Power Integrity"
+        focusable
+      >
         <InfoItem
           label="Power-Supply Rejection Ratio (PSRR)"
           value={formatValue(parameters()?.powerSupplyRejectionRatio, "dB")}
-        ></InfoItem>
+          speakableLabel="Power Supply Rejection Ratio"
+          focusable
+        />
       </Card>
     </section>
   );

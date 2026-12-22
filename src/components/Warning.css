@@ -24,8 +24,9 @@
     position: absolute;
     top: 1rem;
     right: 1rem;
+    min-height: 24px;
+    min-width: 24px;
 }
 .close-warning:hover {
-    background: none;
     opacity: 0.8;
 }

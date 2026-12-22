@@ -6,10 +6,11 @@ import "./Loading.css";
 
 export default function Loading() {
   return (
-    <div class="loading">
-      <span class="loading-dot" />
-      <span class="loading-dot" />
-      <span class="loading-dot" />
+    <div class="loading" role="status">
+      <span class="visually-hidden">Loading file</span>
+      <span class="loading-dot" aria-hidden="true" />
+      <span class="loading-dot" aria-hidden="true" />
+      <span class="loading-dot" aria-hidden="true" />
     </div>
   );
 }

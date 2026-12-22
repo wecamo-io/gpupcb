@@ -18,8 +18,12 @@ export default function InfoSection(props: { board: Board }) {
       }
     >
       <div class="info-grid">
-        <InfoItem label="HyperLynx version" value={props.board.version} />
-        <InfoItem label="Units" value={props.board.units} />
+        <InfoItem
+          label="HyperLynx version"
+          value={props.board.version}
+          focusable
+        />
+        <InfoItem label="Units" value={props.board.units} focusable />
       </div>
     </Expandable>
   );

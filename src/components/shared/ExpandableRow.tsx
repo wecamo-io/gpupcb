@@ -13,22 +13,32 @@ export default function ExpandableRow(props: {
   colSpan: number;
   details: JSX.Element;
   children: JSX.Element;
+  ariaLabel?: string;
 }) {
   return (
     <>
       <tr
-        classList={{ "row-clickable": props.expandable }}
+        class={`row ${props.expandable ? "row-clickable" : ""}`}
+        aria-label={props.ariaLabel}
+        tabIndex={0}
         onClick={() => props.expandable && props.onToggle()}
       >
         <td>
           <Show when={props.expandable}>
-            <img
-              src={arrowRight}
-              alt="expand"
-              height={10}
-              width={10}
-              style={{ rotate: props.expanded ? "90deg" : "0deg" }}
-            />
+            <button
+              type="button"
+              class="row-toggle"
+              aria-label={props.expanded ? "Hide details" : "Show details"}
+              aria-expanded={props.expanded}
+            >
+              <img
+                src={arrowRight}
+                alt=""
+                height={10}
+                width={10}
+                style={{ rotate: props.expanded ? "90deg" : "0deg" }}
+              />
+            </button>
           </Show>
         </td>
         {props.children}
