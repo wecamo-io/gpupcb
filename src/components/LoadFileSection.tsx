@@ -30,6 +30,20 @@ export default function LoadFileSection() {
   const [isDragging, setIsDragging] = createSignal<boolean>(false);
   const [isLoading, setIsLoading] = createSignal<boolean>(false);
   let dropZoneRef: HTMLLabelElement | undefined;
+  let warningsRef!: HTMLDivElement;
+
+  const dismissWarning = (index: number) => {
+    removeWarning(index);
+
+    // dismissed warning takes the focus with itself
+    // redirect this focus onto another warning message
+    // if there are no any warnings left then redirect onto drop zone
+    const closeButtons =
+      warningsRef.querySelectorAll<HTMLButtonElement>(".close-warning");
+    const next = closeButtons[Math.min(index, closeButtons.length - 1)];
+
+    (next ?? dropZoneRef)?.focus();
+  };
 
   // DRAGGING FUNCTIONS UTILS
 
@@ -93,13 +107,15 @@ export default function LoadFileSection() {
         } else if (payload.type === "drop") {
           if (!isOverDropZone(payload.position)) return;
 
-          clear();
-
           const path = payload.paths[0];
+
           if (!path) {
-            setIsLoading(false);
+            setIsDragging(false);
+
             return;
           }
+
+          clear();
 
           if (!path.toLowerCase().endsWith(".hyp")) {
             extensionError();
@@ -129,11 +145,15 @@ export default function LoadFileSection() {
     e.preventDefault();
     e.stopPropagation();
 
-    clear();
-
     const file = e.dataTransfer?.files[0];
 
-    if (!file) return;
+    // keep current board when dropped item is not a file
+    if (!file) {
+      setIsDragging(false);
+      return;
+    }
+
+    clear();
 
     // Validate file extension
     if (!isValidHyperlynxFile(file)) {
@@ -155,10 +175,8 @@ export default function LoadFileSection() {
     }
   };
 
-  const selectHyperlynxFile = async (e: MouseEvent) => {
+  const selectHyperlynxFile = async (e: Event) => {
     e.preventDefault();
-
-    clear();
 
     try {
       // desktop file selection
@@ -174,7 +192,10 @@ export default function LoadFileSection() {
           ],
         });
 
+        // keep current board when file selection is cancelled
         if (!path) return;
+
+        clear();
 
         const result = await invoke<Board>("load_hyperlynx_file", {
           path,
@@ -193,6 +214,8 @@ export default function LoadFileSection() {
           const file = input.files?.[0];
           if (!file) return;
 
+          clear();
+
           try {
             // Validate extension
             if (!isValidHyperlynxFile(file)) {
@@ -209,6 +232,8 @@ export default function LoadFileSection() {
           } catch (error) {
             setBoard(null);
             setError(error as HyperlynxParseError);
+          } finally {
+            setIsLoading(false);
           }
         };
 
@@ -223,23 +248,31 @@ export default function LoadFileSection() {
   };
 
   return (
-    <section id="file-loading">
+    <section class="file-loading" aria-label="Load file">
+      <h3 class="visually-hidden">Load file</h3>
       <Show when={isLoading()}>
         <Loading />
       </Show>
 
       <label
         ref={dropZoneRef}
-        class={isDragging() ? "is-being-dragged-over" : ""}
-        for="hyperlynx-file"
+        class={`drop-zone ${isDragging() ? "is-being-dragged-over" : ""}`}
         onDragOver={(e) => handleDragging(e, true)}
         onDragLeave={(e) => handleDragging(e, false)}
         onClick={selectHyperlynxFile}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectHyperlynxFile(e);
+          }
+        }}
         onDrop={dropHyperlynxFile}
+        role="button"
+        tabIndex={0}
       >
         <img
           src={insertFileHere}
-          alt="Insert File Here"
+          alt="" // screen readers read the text inside p tag here
           width={48}
           height={48}
           onDragOver={(e) => handleDragging(e, true)}
@@ -247,17 +280,31 @@ export default function LoadFileSection() {
         <p onDragOver={(e) => handleDragging(e, true)}>
           {fileName() ?? "Click or drag the file here"}
         </p>
+        <Show when={fileName()}>
+          <p
+            class="drop-zone-hint"
+            onDragOver={(e) => handleDragging(e, true)}
+          >
+            Click or drag to replace the file
+          </p>
+        </Show>
       </label>
-      <input type="file" name="hyperlynx-file" id="hyperlynx-file" />
+      <input type="file" name="hyperlynx-file" aria-label="Hyperlynx file" />
 
-      <For each={warnings()}>
-        {(message, index) => (
-          <Warning
-            message={message}
-            handleClose={() => removeWarning(index())}
-          />
-        )}
-      </For>
+      <div role="status" class="visually-hidden">
+        {fileName() ? `Loaded ${fileName()}` : ""}
+      </div>
+
+      <div ref={warningsRef} aria-live="assertive">
+        <For each={warnings()}>
+          {(message, index) => (
+            <Warning
+              message={message}
+              handleClose={() => dismissWarning(index())}
+            />
+          )}
+        </For>
+      </div>
 
       <Show when={board()}>
         <BoardInfo board={board} />

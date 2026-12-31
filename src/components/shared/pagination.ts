@@ -4,9 +4,16 @@
 
 import { createSignal } from "solid-js";
 
+export interface Pagination<T> {
+  visible: () => T[];
+  remaining: () => number;
+  showMore: () => number;
+  reset: () => 128;
+}
+
 const PAGE_SIZE = 128;
 
-export function createPagination<T>(items: () => T[]) {
+export function createPagination<T>(items: () => T[]): Pagination<T> {
   const [limit, setLimit] = createSignal(PAGE_SIZE);
 
   return {

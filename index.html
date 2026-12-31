@@ -20,5 +20,9 @@
     <div id="root"></div>
 
     <script src="/src/index.tsx" type="module"></script>
+    <!-- Import WebdriverIO Tauri plugin (required for testing) -->
+    <script type="module">
+      import '@wdio/tauri-plugin';
+    </script>
   </body>
 </html>

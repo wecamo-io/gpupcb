@@ -2,24 +2,49 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
+import { createEffect } from "solid-js";
+import x from "../assets/x.svg";
 import { useDragContext } from "../context/drag";
-import { Sections } from "../context/tab";
+import { TabName, useTabContext } from "../context/tab";
 import "./ActiveTab.css";
 
 export default function ActiveTab(props: {
-  tabName: Sections;
+  tabName: TabName;
   isSelected: boolean;
-  tabs: Sections[];
-  selectTab: (name: Sections) => void;
-  closeTab: (name: Sections) => void;
+  tabs: TabName[];
+  selectTab: (name: TabName) => void;
+  closeTab: (name: TabName) => void;
+  isRight?: boolean;
 }) {
   const { handleDragStart, handleDragEnd } = useDragContext();
+  const { focusRequest, clearFocusRequest } = useTabContext();
+  let openButton!: HTMLButtonElement;
+
+  // focus on the freshly added tab
+  createEffect(() => {
+    const side = props.isRight ? "right" : "left";
+    const request = focusRequest();
+
+    if (request && request.name === props.tabName && request.side === side) {
+      props.selectTab(props.tabName);
+      openButton.focus({ preventScroll: true });
+      clearFocusRequest();
+    }
+  });
 
   const handleCloseActiveTab = (e: MouseEvent) => {
     e.stopPropagation();
     props.closeTab(props.tabName);
 
     if (props.isSelected) props.selectTab(props.tabs[0]);
+  };
+
+  const handleOnKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+
+      props.selectTab(props.tabName);
+    }
   };
 
   return (
@@ -31,10 +56,25 @@ export default function ActiveTab(props: {
       onDragStart={(e) => handleDragStart(e, props.tabName, "sidebar")}
       onDragEnd={handleDragEnd}
     >
-      <button class="close-active-tab" onClick={(e) => handleCloseActiveTab(e)}>
-        X
+      <button
+        type="button"
+        class="close-active-tab"
+        aria-label={`Close ${props.tabName} in ${props.isRight ? "right" : "left"} sidebar`}
+        onClick={(e) => handleCloseActiveTab(e)}
+      >
+        <img src={x} alt="Close" width={12} height={12} />
       </button>
-      <span>{props.tabName}</span>
+      <button
+        ref={openButton}
+        type="button"
+        class="open-active-tab"
+        aria-label={`${props.tabName} in ${props.isRight ? "right" : "left"} sidebar`}
+        aria-current={props.isSelected ? "true" : undefined}
+        onClick={() => props.selectTab(props.tabName)}
+        onKeyDown={handleOnKeyDown}
+      >
+        {props.tabName}
+      </button>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL 3.0
 
-import { Show } from "solid-js";
+import { createEffect, onCleanup, onMount, Show } from "solid-js";
 import { useBoardContext } from "../context/board";
 import "./ErrorDisplay.css";
 
@@ -14,13 +14,54 @@ export interface HyperlynxParseError {
 }
 
 export default function ErrorDisplay() {
-  const { error } = useBoardContext();
+  const { error, setError } = useBoardContext();
+  let dialog: HTMLDialogElement | undefined;
+
+  const handleClose = () => {
+    if (!error()) return;
+
+    setError(null);
+    // move focus to start of the GUI
+    document.querySelector<HTMLButtonElement>("button")?.focus();
+  };
+
+  onMount(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    onCleanup(() => {
+      window.removeEventListener("keydown", handleKeyDown);
+    });
+  });
+
+  // modal makes everything outside of the dialog not focusable
+  createEffect(() => {
+    if (error() && !dialog?.open) dialog?.showModal();
+  });
 
   return (
     <Show when={error()}>
-      <div class="parse-error">
+      <dialog
+        ref={dialog}
+        class="parse-error"
+        role="alertdialog"
+        aria-label="File loading error"
+        aria-describedby="parse-error-data"
+        onClose={handleClose}
+      >
+        <button
+          type="button"
+          class="close-error"
+          aria-label="Close error"
+          onClick={handleClose}
+        >
+          x
+        </button>
         <div class="parse-error-details">
-          <div class="error-data">
+          <div class="error-data" id="parse-error-data">
             <span>
               Line: <strong>{error()!.line}</strong>
             </span>
@@ -34,7 +75,7 @@ export default function ErrorDisplay() {
             <pre>{error()!.inner}</pre>
           </div>
         </div>
-      </div>
+      </dialog>
     </Show>
   );
 }

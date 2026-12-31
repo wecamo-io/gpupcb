@@ -38,6 +38,9 @@ renderer = { path = "../crates/renderer/" }
 tauri = { version = "2", features = ["macos-private-api"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2.7.1"
+open = "5.4.5"
+tauri-plugin-wdio = { version = "1", optional = true }
+tauri-plugin-wdio-webdriver = { version = "1", optional = true } # required for native macOS testing
 
 # dependencies to load when in browser
 [target.'cfg(target_arch = "wasm32")'.dependencies]
@@ -50,6 +53,10 @@ web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.18"
 webkit2gtk = "2.0"
+
+# dependencies to load when running a11y tests
+[features]
+wdio = ["tauri-plugin-wdio", "tauri-plugin-wdio-webdriver"]
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]

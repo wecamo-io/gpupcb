@@ -16,6 +16,7 @@
 
 .info-summary {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
     padding: 0.6rem 0.8rem;
@@ -26,14 +27,21 @@
     background: rgb(from var(--primary-text-color) r g b / 5%);
 }
 
+.info-summary:focus-visible {
+    outline-offset: -3px;
+}
+
 .info-title {
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-weight: 600;
 }
 
 .info-hint {
     min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
+    overflow-wrap: break-word;
+    text-align: right;
     margin-left: auto;
     font-size: 0.75rem;
     color: var(--secondary-text-color);

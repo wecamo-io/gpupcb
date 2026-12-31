@@ -6,7 +6,7 @@ import { createEffect, createMemo, For, Show } from "solid-js";
 import type { Board, Perimeter } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import InfoItem from "../../shared/InfoItem";
-import "../../shared/Table.css";
+import Table from "../../shared/Table";
 import "./Outline.css";
 
 const CANVAS_WIDTH = 600;
@@ -17,6 +17,22 @@ export default function OutlineSection(props: { board: Board }) {
   const outline = () => props.board.outline ?? [];
   const fmt = (n: number) => n.toFixed(4);
   const unit = () => (props.board.units === "metric" ? "mm" : "in");
+
+  const speakableUnit = (): string =>
+    props.board.units === "metric" ? "millimeters" : "inches";
+
+  const speakablePoint = (x: number, y: number): string =>
+    `x ${fmt(x)}, y ${fmt(y)}`;
+
+  const speakablePerimeter = (p: Perimeter, index: number): string => {
+    const type = p.type === "segment" ? "Line" : "Arc";
+    const center =
+      p.type === "segment"
+        ? ""
+        : `, center ${speakablePoint(p.type.arc.xc, p.type.arc.yc)}`;
+
+    return `${type} ${index + 1}: start ${speakablePoint(p.x1, p.y1)}, end ${speakablePoint(p.x2, p.y2)}${center}`;
+  };
 
   const drawOutline = (
     canvas: HTMLCanvasElement,
@@ -95,9 +111,16 @@ export default function OutlineSection(props: { board: Board }) {
       title="Outline"
       hint={
         <Show when={stats()} fallback="empty">
-          {(outlineStats) =>
-            `${fmt(outlineStats().width)} × ${fmt(outlineStats().height)} ${unit()}`
-          }
+          {(outlineStats) => (
+            <>
+              <span aria-hidden="true">
+                {`${fmt(outlineStats().width)} × ${fmt(outlineStats().height)} ${unit()}`}
+              </span>
+              <span class="visually-hidden">
+                {`${fmt(outlineStats().width)} by ${fmt(outlineStats().height)} ${speakableUnit()}`}
+              </span>
+            </>
+          )}
         </Show>
       }
     >
@@ -111,15 +134,20 @@ export default function OutlineSection(props: { board: Board }) {
               <InfoItem
                 label="Width"
                 value={`${fmt(outlineStats().width)} ${unit()}`}
+                focusable
               />
               <InfoItem
                 label="Height"
                 value={`${fmt(outlineStats().height)} ${unit()}`}
+                focusable
               />
             </div>
 
             <canvas
               class="outline-preview"
+              role="img"
+              tabIndex={0}
+              aria-label={`Board outline preview: ${fmt(outlineStats().width)} by ${fmt(outlineStats().height)} ${speakableUnit()}, ${outline().filter((p) => p.type === "segment").length} line segments and ${outline().filter((p) => p.type !== "segment").length} arcs`}
               width={CANVAS_WIDTH}
               height={CANVAS_HEIGHT}
               ref={(canvas) =>
@@ -129,26 +157,51 @@ export default function OutlineSection(props: { board: Board }) {
               }
             />
 
-            <div class="board-table-wrap">
-              <table class="board-table outline-table">
+            <Table tableClass="outline-table" ariaLabel="Outline segments">
+              <thead>
                 <tr>
-                  <For each={["", "Type", "Start", "End", "Center"]}>
-                    {(name) => <th>{name}</th>}
+                  <For each={["#", "Type", "Start", "End", "Center"]}>
+                    {(name) => (
+                      <th
+                        scope="col"
+                        aria-label={name === "#" ? "Number" : undefined}
+                      >
+                        {name}
+                      </th>
+                    )}
                   </For>
                 </tr>
+              </thead>
 
+              <tbody>
                 <For each={outline()}>
                   {(perimeter, index) => (
-                    <tr>
+                    <tr
+                      tabIndex={0}
+                      aria-label={speakablePerimeter(perimeter, index())}
+                    >
                       <td>{index() + 1}</td>
                       <td>{perimeter.type === "segment" ? "Line" : "Arc"}</td>
-                      <td>
+                      <td
+                        aria-label={speakablePoint(perimeter.x1, perimeter.y1)}
+                      >
                         {fmt(perimeter.x1)}, {fmt(perimeter.y1)}
                       </td>
-                      <td>
+                      <td
+                        aria-label={speakablePoint(perimeter.x2, perimeter.y2)}
+                      >
                         {fmt(perimeter.x2)}, {fmt(perimeter.y2)}
                       </td>
-                      <td>
+                      <td
+                        aria-label={
+                          perimeter.type === "segment"
+                            ? "not applicable"
+                            : speakablePoint(
+                                perimeter.type.arc.xc,
+                                perimeter.type.arc.yc,
+                              )
+                        }
+                      >
                         {perimeter.type === "segment"
                           ? "—"
                           : `${fmt(perimeter.type.arc.xc)}, ${fmt(perimeter.type.arc.yc)}`}
@@ -156,8 +209,8 @@ export default function OutlineSection(props: { board: Board }) {
                     </tr>
                   )}
                 </For>
-              </table>
-            </div>
+              </tbody>
+            </Table>
           </>
         )}
       </Show>

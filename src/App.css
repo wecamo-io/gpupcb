@@ -23,11 +23,13 @@
     --logo-color: #ff5500;
     --primary-background: #191b1e;
     --secondary-background: #24272b;
-    --error-background: #ef444412;
+    --error-background: #281e21;
     --primary-text-color: #e6e8eb;
     --secondary-text-color: #a0a6ae;
-    --primary-border-color: #41464d;
-    --secondary-border-color: #30353b;
+    --third-text-color: #f5f5f5;
+    --primary-border-color: #626a75;
+    --secondary-border-color: #555d66;
+    --third-border-color: #7a8189;
     --error-border-color: #ef444459;
     --warning-color: #f59e0b;
     --warning-background: #f59e0b10;
@@ -40,7 +42,7 @@
     padding: 0;
     box-sizing: border-box;
 
-    scrollbar-color: #1e1e1e var(--primary-background);
+    scrollbar-color: var(--third-border-color) var(--primary-background);
     scrollbar-width: thin;
 }
 
@@ -56,20 +58,23 @@ body {
 
 .container {
     height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 header {
     border-bottom: 1px solid var(--primary-border-color);
-    height: var(--header-height);
+    min-height: var(--header-height);
+    flex-shrink: 0;
     display: flex;
     align-items: flex-end;
     background-color: var(--primary-background);
 }
 
 main {
-    display: flex;
-    justify-content: space-between;
-    height: calc(100% - var(--header-height) - var(--footer-height));
+    position: relative;
+    flex: 1;
+    min-height: 0;
     background-color: black;
 }
 
@@ -81,24 +86,25 @@ main.native {
 
 footer {
     height: var(--footer-height);
+    flex-shrink: 0;
     border-top: 1px solid var(--primary-border-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: gray;
+    color: var(--secondary-text-color);
     background-color: var(--primary-background);
 }
 
 footer > a {
     color: var(--logo-color);
     filter: contrast(1.5) saturate(1.5);
-    text-decoration: none;
+    text-decoration: underline;
 }
 
 h1 {
     letter-spacing: 1rem;
     width: 16rem;
-    height: 100%;
+    align-self: stretch;
     display: grid;
     place-items: center;
     font-size: 2rem;
@@ -113,5 +119,53 @@ h1 > img {
 
 button:hover {
     cursor: pointer;
-    background-color: #4e4e4e;
+}
+
+*::placeholder {
+    color: var(--secondary-text-color);
+}
+
+*:focus-visible {
+    outline: 3px solid var(--logo-color);
+    z-index: 999;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+@media (max-width: 36rem) {
+    body {
+        overflow: hidden auto;
+    }
+
+    .container {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    h1 {
+        width: 100%;
+        padding: 0.5rem 0;
+        border-right: none;
+    }
+
+    main {
+        flex: 1 0 auto;
+        min-height: min(100vh, 20rem);
+        overflow: hidden;
+    }
 }

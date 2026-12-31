@@ -7,12 +7,31 @@
   border: 1px solid var(--error-border-color);
   border-radius: 0.6rem;
   background: var(--error-background);
-  color: var(--text-color);
-  position: absolute;
+  color: var(--primary-text-color);
+  position: fixed;
   left: 1rem;
   right: 1rem;
   bottom: calc(var(--footer-height) + 1rem);
   top: calc(var(--header-height) + 1rem);
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+
+.close-error {
+  background: none;
+  border: none;
+  color: var(--primary-text-color);
+  font-size: 1rem;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  min-height: 24px;
+  min-width: 24px;
+}
+.close-error:hover {
+  opacity: 0.8;
 }
 
 .parse-error-details {
@@ -49,4 +68,12 @@
   font-size: 12px;
   line-height: 1.5;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .parse-error {
+    top: 1rem;
+    bottom: 1rem;
+  }
 }

@@ -26,3 +26,6 @@ rustc-ice-*.txt
 # tauri
 node_modules
 dist
+
+# wdio
+logs

@@ -7,20 +7,17 @@
     border-left: 1px solid var(--primary-border-color);
     border-bottom: 3px solid var(--primary-border-color);
     padding: 0.1rem 0.5rem;
-    font-size: 1rem;
     background: var(--primary-background);
-    color: var(--primary-text-color);
     height: fit-content;
-    font-style: italic;
-    color: var(--primary-border-color);
+    flex: 1 0 auto;
     display: flex;
     gap: 4px;
     cursor: grab;
-    user-select: none;
+    position: relative;
 }
 
 .active-tab:active {
-  cursor: grabbing;
+    cursor: grabbing;
 }
 
 .active-tab.open {
@@ -30,13 +27,6 @@
     border-left: 1px solid var(--primary-text-color);
     border-bottom: 3px solid var(--primary-text-color);
     cursor: pointer;
-    flex: 0 1 auto;
-    min-width: 0;
-}
-
-.active-tab.closed {
-  flex: 0 1 auto;
-  min-width: 2rem;
 }
 
 .active-tab > span {
@@ -52,7 +42,13 @@
     background: none;
     border: none;
     color: var(--primary-border-color);
+    min-width: 24px;
+    min-height: 24px;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
+    position: relative;
+    z-index: 2;
 }
 .close-active-tab:hover {
     background: none;
@@ -65,4 +61,56 @@
 
 .active-tab.open > .close-active-tab:hover {
     color: var(--primary-background);
+}
+
+.active-tab.closed .close-active-tab img {
+    opacity: 0.4;
+}
+.active-tab.closed .close-active-tab:hover img {
+    opacity: 0.6;
+}
+
+.close-active-tab:hover img {
+    opacity: 0.6;
+}
+
+.open-active-tab {
+    min-width: 24px;
+    min-height: 24px;
+    border: none;
+    background: none;
+    padding: 0.1rem 0;
+    font-size: 1rem;
+    cursor: grab;
+    user-select: none;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.open-active-tab:active {
+    cursor: grabbing;
+}
+
+.open-active-tab::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.open-active-tab:focus-visible {
+    outline: none;
+}
+.open-active-tab:focus-visible::after {
+    outline: 3px solid var(--logo-color);
+    outline-offset: -2px;
+    z-index: 999;
+}
+
+.active-tab.closed .open-active-tab {
+    font-style: italic;
+    color: var(--secondary-text-color);
+}
+
+.active-tab.open .open-active-tab {
+    color: var(--third-text-color);
 }

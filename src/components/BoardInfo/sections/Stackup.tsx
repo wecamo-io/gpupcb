@@ -6,7 +6,7 @@ import { createMemo, For, Show } from "solid-js";
 import type { Board, Layer } from "../../../types";
 import Expandable from "../../shared/Expandable";
 import InfoItem from "../../shared/InfoItem";
-import "../../shared/Table.css";
+import Table from "../../shared/Table";
 import "./Stackup.css";
 
 export default function StackupSection(props: { board: Board }) {
@@ -31,6 +31,17 @@ export default function StackupSection(props: { board: Board }) {
     }
   };
 
+  const speakableUnit = (): string =>
+    props.board.units === "metric" ? "millimeters" : "inches";
+
+  const speakableProperties = (layer: Layer): string =>
+    getProperties(layer)
+      .replace("ε", "dielectric constant")
+      .replace("ρ", "resistivity");
+
+  const speakableLayer = (layer: Layer, index: number): string =>
+    `Layer ${index + 1}: ${layer.layerName}, type ${getLayerKind(layer)}, material ${getMaterial(layer)}, thickness ${fmt(layer.thickness)} ${speakableUnit()}, ${speakableProperties(layer)}`;
+
   const stats = createMemo(() => {
     if (stackup().length === 0) return null;
 
@@ -52,9 +63,16 @@ export default function StackupSection(props: { board: Board }) {
       title="Stackup"
       hint={
         <Show when={stats()} fallback="empty">
-          {(stackupStats) =>
-            `${stackupStats().layers} layers · ${fmt(stackupStats().thickness)} ${unit()}`
-          }
+          {(stackupStats) => (
+            <>
+              <span aria-hidden="true">
+                {`${stackupStats().layers} layers · ${fmt(stackupStats().thickness)} ${unit()}`}
+              </span>
+              <span class="visually-hidden">
+                {`${stackupStats().layers} layers, ${fmt(stackupStats().thickness)} ${speakableUnit()}`}
+              </span>
+            </>
+          )}
         </Show>
       }
     >
@@ -65,20 +83,47 @@ export default function StackupSection(props: { board: Board }) {
         {(stackupStats) => (
           <>
             <div class="info-grid">
-              <InfoItem label="Layers" value={String(stackupStats().layers)} />
-              <InfoItem label="Signal" value={String(stackupStats().signal)} />
-              <InfoItem label="Plane" value={String(stackupStats().plane)} />
+              <InfoItem
+                label="Layers"
+                value={String(stackupStats().layers)}
+                focusable
+              />
+              <InfoItem
+                label="Signal"
+                speakableLabel="Signal layers"
+                value={String(stackupStats().signal)}
+                focusable
+              />
+              <InfoItem
+                label="Plane"
+                speakableLabel="Plane layers"
+                value={String(stackupStats().plane)}
+                focusable
+              />
               <InfoItem
                 label="Dielectric"
+                speakableLabel="Dielectric layers"
                 value={String(stackupStats().dielectric)}
+                focusable
               />
               <InfoItem
                 label="Total thickness"
                 value={`${fmt(stackupStats().thickness)} ${unit()}`}
+                focusable
               />
             </div>
 
-            <div class="stackup-preview">
+            <div
+              class="stackup-preview"
+              role="img"
+              tabIndex={0}
+              aria-label={`Stackup preview, top to bottom: ${stackup()
+                .map(
+                  (layer) =>
+                    `${layer.layerName} ${fmt(layer.thickness)} ${speakableUnit()}`,
+                )
+                .join(", ")}`}
+            >
               <For each={stackup()}>
                 {(layer) => (
                   <div class={`stackup-bar stackup-bar-${getLayerKind(layer)}`}>
@@ -91,12 +136,12 @@ export default function StackupSection(props: { board: Board }) {
               </For>
             </div>
 
-            <div class="board-table-wrap">
-              <table class="board-table stackup-table">
+            <Table tableClass="stackup-table" ariaLabel="Stackup layers">
+              <thead>
                 <tr>
                   <For
                     each={[
-                      "",
+                      "#",
                       "Name",
                       "Type",
                       "Material",
@@ -104,26 +149,42 @@ export default function StackupSection(props: { board: Board }) {
                       "Properties",
                     ]}
                   >
-                    {(name) => <th>{name}</th>}
+                    {(name) => (
+                      <th
+                        scope="col"
+                        aria-label={name === "#" ? "Number" : undefined}
+                      >
+                        {name}
+                      </th>
+                    )}
                   </For>
                 </tr>
+              </thead>
 
+              <tbody>
                 <For each={stackup()}>
                   {(layer, index) => (
-                    <tr>
+                    <tr
+                      tabIndex={0}
+                      aria-label={speakableLayer(layer, index())}
+                    >
                       <td>{index() + 1}</td>
                       <td>{layer.layerName}</td>
                       <td class="stackup-kind">{getLayerKind(layer)}</td>
                       <td>{getMaterial(layer)}</td>
-                      <td>
+                      <td
+                        aria-label={`${fmt(layer.thickness)} ${speakableUnit()}`}
+                      >
                         {fmt(layer.thickness)} {unit()}
                       </td>
-                      <td>{getProperties(layer)}</td>
+                      <td aria-label={speakableProperties(layer)}>
+                        {getProperties(layer)}
+                      </td>
                     </tr>
                   )}
                 </For>
-              </table>
-            </div>
+              </tbody>
+            </Table>
           </>
         )}
       </Show>

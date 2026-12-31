@@ -16,3 +16,7 @@
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
 }
+
+.outline-table tbody tr:focus-visible {
+    outline-offset: -3px;
+}

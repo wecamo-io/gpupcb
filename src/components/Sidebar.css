@@ -6,12 +6,17 @@ aside.left,
 aside.right {
     height: 100%;
     text-align: center;
-    position: relative;
+    position: absolute;
+    top: 0;
     background-color: var(--primary-background);
-    position: relative;
     overflow: hidden;
-    overflow-y: auto;
     z-index: 10;
+}
+
+.sidebar-content {
+    position: relative;
+    height: 100%;
+    overflow-y: auto;
 }
 
 aside.left {
@@ -24,13 +29,32 @@ aside.right {
     transition: right 0.1s ease;
 }
 
-aside.drag-over {
-    background-color: var(--secondary-background);
+aside {
+    transition:
+        left 0.3s ease,
+        right 0.3s ease,
+        visibility 0s linear 0s;
+    visibility: visible;
 }
 
-aside.closed #load-file {
-  opacity: 0;
-  pointer-events: none;
+aside.closed {
+    visibility: hidden;
+    transition:
+        left 0.3s ease,
+        right 0.3s ease,
+        visibility 0s linear 0.3s;
+}
+
+aside.open {
+    visibility: visible;
+    transition:
+        left 0.3s ease,
+        right 0.3s ease,
+        visibility 0s linear 0s;
+}
+
+aside.drag-over {
+    background-color: var(--secondary-background);
 }
 
 .sidebar-toggle.left,
@@ -50,19 +74,20 @@ aside.closed #load-file {
 }
 
 .sidebar-toggle.left {
-  right: -2rem;
-  border-radius: 0 0.5rem 0.5rem 0;
-  border-left: none;
+    right: -2rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    border-left: none;
 }
 
 .sidebar-toggle.right {
-  left: -2rem;
-  border-radius: 0.5rem 0 0 0.5rem;
-  border-right: none;
+    left: -2rem;
+    border-radius: 0.5rem 0 0 0.5rem;
+    border-right: none;
 }
 
 .active-tabs {
     display: flex;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--primary-border-color);
 }
 
@@ -76,18 +101,38 @@ aside.closed #load-file {
 }
 
 .resize-handle.left {
-  right: -2px;
+    right: -2px;
 }
 
 .resize-handle.right {
-  left: -2px;
+    left: -2px;
 }
 
 .resize-handle:hover,
 .resizing .resize-handle {
-  background: none;
+    background: none;
+}
+
+.resize-handle:focus-visible {
+    outline-offset: -3px;
 }
 
 .resizing {
-  cursor: col-resize;
+    cursor: col-resize;
+}
+
+@media (max-width: 36rem) {
+    /*cannot resize when screen is narrow*/
+    .resize-handle.left,
+    .resize-handle.right {
+        display: none;
+    }
+
+    .sidebar-toggle.left {
+        top: 30%;
+    }
+
+    .sidebar-toggle.right {
+        top: 70%;
+    }
 }

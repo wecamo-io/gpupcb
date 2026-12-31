@@ -4,8 +4,8 @@
 
 .renderer-canvas {
   position: absolute;
-  top: var(--header-height);
+  top: 0;
   left: 0;
   width: 100%;
-  height: calc(100% - var(--header-height) - var(--footer-height));
+  height: 100%;
 }

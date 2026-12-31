@@ -9,8 +9,19 @@
     padding: 2rem;
 }
 
-.parameters.no-board {
-    opacity: 50%;
+.parameters .info-item,
+.parameters .board-table-wrap {
+    border-color: var(--third-border-color);
+}
+
+.parameters.no-board .panel-card,
+.parameters.no-board .info-item {
+    border-style: dashed;
+}
+
+.parameters.no-board .panel-hint {
+    color: var(--warning-text-color);
+    font-weight: 600;
 }
 
 .parameters > .panel-card > .info-item {

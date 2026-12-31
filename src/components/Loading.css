@@ -18,7 +18,8 @@
     height: 0.75rem;
     border-radius: 50%;
     background: var(--primary-text-color);
-    animation: loading-pulse 1s ease-in-out infinite;
+    /* stop after 4 cycles of pulsing to match WCAG 2.2.2 */
+    animation: loading-pulse 1s ease-in-out 4;
 }
 
 .loading-dot:nth-child(2) {
@@ -29,8 +30,15 @@
     animation-delay: 0.4s;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .loading-dot {
+        animation: none;
+    }
+}
+
 @keyframes loading-pulse {
-    0%, 100% {
+    0%,
+    100% {
         transform: scale(0.5);
         opacity: 0.5;
     }
